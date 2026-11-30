@@ -26,11 +26,73 @@ public class Laser : MonoBehaviour
     AudioClip _clipDestello, _clipAura;
     float _inicio;
 
+    // luz de gemas
+    // Las gemas arrancan apagadas. La que toca el laser se prende entera con su color (y una luz chica alrededor).
+    [Header("Gemas")]
+    [SerializeField] float brilloGema = 4f;
+    [SerializeField] float luzGema = 2f;
+    [SerializeField] float velocidadGema = 3f;
+    class Gema { public Material[] mats; public Color color; public Light luz; public float t; }
+    readonly Dictionary<GameObject, Gema> _gemas = new();
+
     private void Start()
     {
         _clipDestello = Resources.Load<AudioClip>("Sounds/Niveles/Destello gema");
         _clipAura = Resources.Load<AudioClip>("Sounds/Niveles/AuraGema");
         _inicio = Time.time;
+
+        foreach (var c in FindObjectsByType<Collider>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            if (IsObjectMirror(c.gameObject)) PrepararGema(c.gameObject);
+    }
+
+    void PrepararGema(GameObject go)
+    {
+        if (_gemas.ContainsKey(go)) return;
+        var mats = new List<Material>();
+        Color color = Color.black;
+        foreach (var r in go.GetComponentsInChildren<Renderer>(true))
+            foreach (var m in r.materials)
+            {
+                m.EnableKeyword("_EMISSION");
+                m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+                if (color.maxColorComponent < 0.05f)
+                {
+                    if (m.HasProperty("_EmissionColor") && m.GetColor("_EmissionColor").maxColorComponent > 0.05f) color = m.GetColor("_EmissionColor");
+                    else if (m.HasProperty("_BaseColor")) color = m.GetColor("_BaseColor");
+                    else if (m.HasProperty("_Color")) color = m.GetColor("_Color");
+                }
+                mats.Add(m);
+            }
+        if (mats.Count == 0) return;
+        float max = Mathf.Max(color.maxColorComponent, 0.0001f);
+        color = new Color(color.r / max, color.g / max, color.b / max);   // el tono, a brillo completo
+
+        var luzGo = new GameObject("Luz gema");
+        luzGo.transform.SetParent(go.transform, false);
+        var luz = luzGo.AddComponent<Light>();
+        luz.type = LightType.Point; luz.color = color; luz.range = 1.5f; luz.intensity = 0f; luz.shadows = LightShadows.None;
+
+        var g = new Gema { mats = mats.ToArray(), color = color, luz = luz };
+        _gemas[go] = g;
+        AplicarGema(g);
+    }
+
+    void AplicarGema(Gema g)
+    {
+        foreach (var m in g.mats) if (m.HasProperty("_EmissionColor")) m.SetColor("_EmissionColor", g.color * (brilloGema * g.t));
+        if (g.luz) { g.luz.intensity = luzGema * g.t; g.luz.enabled = g.t > 0.01f; }
+    }
+
+    void ActualizarLuzGemas()
+    {
+        foreach (var kv in _gemas)
+        {
+            var g = kv.Value;
+            float objetivo = _gemasTocadas.Contains(kv.Key) ? 1f : 0f;
+            if (Mathf.Approximately(g.t, objetivo)) continue;
+            g.t = Mathf.MoveTowards(g.t, objetivo, Time.deltaTime * velocidadGema);
+            AplicarGema(g);
+        }
     }
 
     private void Update()
@@ -49,6 +111,7 @@ public class Laser : MonoBehaviour
         line.SetPositions(_linePoints.ToArray());
 
         ActualizarSonidoGemas();
+        ActualizarLuzGemas();
     }
 
     void ActualizarSonidoGemas()

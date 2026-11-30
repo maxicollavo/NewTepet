@@ -26,7 +26,9 @@ public class PyramidAnimations : MonoBehaviour
     [Tooltip("Total duration of the forward-and-back interaction motion")]
     public float interactDuration = 0.5f;
 
-    private Vector3 initialLocalPosition;
+    [Header("Posicion")]
+    [Tooltip("Donde flota la piramide respecto del brazo. Se puede mover en Play para probar; despues copiar el valor al Transform")]
+    public Vector3 initialLocalPosition;
     private Quaternion initialLocalRotation;
     private float floatingFactor = 1f;
 

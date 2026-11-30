@@ -8,7 +8,7 @@ public class FollowMouseClick : MonoBehaviour
     LineRenderer lineRenderer;
 
     private Camera cam;
-    float fixedZ;
+    Plane pared;   // la pared del jeroglifico (el Trail esta parado sobre ella, mirando igual que la pared)
 
     private bool onPause;
 
@@ -37,7 +37,7 @@ public class FollowMouseClick : MonoBehaviour
     private IEnumerator Start()
     {
         cam = Camera.main;
-        fixedZ = transform.position.z;
+        pared = new Plane(transform.forward, transform.position);
         lineRenderer.positionCount = 2;
 
         yield return null; // espera un frame
@@ -52,11 +52,9 @@ public class FollowMouseClick : MonoBehaviour
         if (Input.GetMouseButton(0))
         {
             lineRenderer.enabled = true;
-            Vector3 mousePos = Input.mousePosition;
-            mousePos.z = Mathf.Abs(cam.transform.position.z - fixedZ);
-
-            Vector3 worldPos = cam.ScreenToWorldPoint(mousePos);
-            worldPos.z = fixedZ;
+            Ray rayo = cam.ScreenPointToRay(Input.mousePosition);
+            if (!pared.Raycast(rayo, out float dist)) return;   // funciona con paredes rectas o en diagonal (nivel 2)
+            Vector3 worldPos = rayo.GetPoint(dist);
 
             transform.position = worldPos;
 
