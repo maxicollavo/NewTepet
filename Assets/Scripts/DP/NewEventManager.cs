@@ -20,6 +20,7 @@ public class NewEventManager : MonoBehaviour
     #region Ring Level
     public static event Action OnEnableElevatorButton;
     public static event Action OnElevatorButtonPressed;
+    public static event Action LvlFour_OnPuzzleSolved;
     #endregion
 
     public static void TriggerCinematic() => CameraOnCinematic?.Invoke();
@@ -31,6 +32,7 @@ public class NewEventManager : MonoBehaviour
     public static void TriggerEnableElevatorButton() => OnEnableElevatorButton?.Invoke();
     public static void TriggerElevatorButtonPressed() => OnElevatorButtonPressed?.Invoke();
     public static void TriggerPickeable() => OnPickeable?.Invoke();
+    public static void TriggerLevelFourPuzzleSolved() => LvlFour_OnPuzzleSolved?.Invoke();
 
     public static void TriggerFreeze(bool state)
     {
