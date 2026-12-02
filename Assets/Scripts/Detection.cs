@@ -21,12 +21,14 @@ public class Detection : MonoBehaviour
     {
         NewEventManager.OnPaused += TriggerPause;
         NewEventManager.OnEnableElevatorButton += OnChangeInteractionDistance;
+        NewEventManager.OnElevatorButtonPressed += OnChangeInteractionDistance;
     }
 
     private void OnDisable()
     {
         NewEventManager.OnPaused -= TriggerPause;
         NewEventManager.OnEnableElevatorButton -= OnChangeInteractionDistance;
+        NewEventManager.OnElevatorButtonPressed -= OnChangeInteractionDistance;
     }
 
     private void TriggerPause(bool state)
@@ -97,9 +99,12 @@ public class Detection : MonoBehaviour
         lastInteractor = currentInteractor;
     }
 
+    private bool changeDistanteState = false;
+
     private void OnChangeInteractionDistance()
     {
-        ChangeInteractionDistance(false);
+        changeDistanteState = !changeDistanteState;
+        ChangeInteractionDistance(changeDistanteState);
     }
 
     private void ChangeInteractionDistance(bool state)
