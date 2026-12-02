@@ -52,5 +52,6 @@ public enum GameEventTypes
     OnPuzzle,
     OnPickeable,
     OnObjectPlaced,
-    OnDoorOpen
+    OnDoorOpen,
+    OnLaserDone
 }

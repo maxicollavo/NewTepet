@@ -192,5 +192,7 @@ public class RingPuzzleManager : MonoBehaviour
         yield return StartCoroutine(controller.ExitPuzzle(false));
 
         controller.enabled = false;
+
+        EventManager.Instance.Dispatch(GameEventTypes.OnLaserDone, this, EventArgs.Empty);
     }
 }

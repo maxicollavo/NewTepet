@@ -6463,6 +6463,9 @@ MonoBehaviour:
   maxDistance: 64
   maxBounces: 128
   surfaceOffset: 0.01
+  brilloGema: 4
+  luzGema: 2
+  velocidadGema: 3
 --- !u!120 &10339324
 LineRenderer:
   serializedVersion: 2
@@ -710765,8 +710768,9 @@ GameObject:
   - component: {fileID: 935439374}
   - component: {fileID: 935439373}
   - component: {fileID: 935439372}
+  - component: {fileID: 935439378}
   m_Layer: 0
-  m_Name: Winner (1)
+  m_Name: Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -710829,7 +710833,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 18.143208, y: 4.1258736, z: 18.143208}
   m_Center: {x: 0, y: 0.63155544, z: 0}
@@ -710900,6 +710904,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3758299811005536053}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &935439378
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 935439371}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c50a95b0eb8f204192da4d1f7dda583, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &935737199
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -958583,7 +958599,7 @@ Transform:
   m_GameObject: {fileID: 1243014340}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -1, z: -0, w: -0.0000057518473}
-  m_LocalPosition: {x: 173, y: 2.86, z: 254.88}
+  m_LocalPosition: {x: 180, y: -6.86, z: -132.22}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1100756,7 +1100772,7 @@ GameObject:
   - component: {fileID: 1396820570}
   - component: {fileID: 1396820573}
   m_Layer: 20
-  m_Name: Winner
+  m_Name: Goal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1100823,11 +1100839,11 @@ Transform:
   m_GameObject: {fileID: 1396820568}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -53.47464, y: 8.142648, z: 5.1532545}
-  m_LocalScale: {x: 1.0637908, y: 1.0637908, z: 1.0637908}
+  m_LocalPosition: {x: 5.0043225, y: 99.54977, z: 0.91192883}
+  m_LocalScale: {x: 1.5660534, y: 1.5660534, z: 1.5660534}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 3758299811005536053}
+  m_Father: {fileID: 1182943797309170464}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!64 &1396820573
 MeshCollider:
@@ -1665192,6 +1665208,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1396820572}
   - {fileID: 3758299811005536053}
   m_Father: {fileID: 543450653261603158}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1672867,11 +1672884,10 @@ Transform:
   m_GameObject: {fileID: 7479901587567335740}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 83.72671, y: 87.562614, z: -6.6744046}
-  m_LocalScale: {x: 1.4721442, y: 1.4721442, z: 1.4721442}
+  m_LocalPosition: {x: 63.8, y: 70.1, z: 0.2}
+  m_LocalScale: {x: 1.003708, y: 1.003708, z: 1.003708}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1396820572}
   - {fileID: 935439377}
   m_Father: {fileID: 1182943797309170464}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
