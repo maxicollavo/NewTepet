@@ -20,13 +20,13 @@ public class Detection : MonoBehaviour
     private void OnEnable()
     {
         NewEventManager.OnPaused += TriggerPause;
-        NewEventManager.OnActivateElevatorButton += OnChangeInteractionDistance;
+        NewEventManager.OnEnableElevatorButton += OnChangeInteractionDistance;
     }
 
     private void OnDisable()
     {
         NewEventManager.OnPaused -= TriggerPause;
-        NewEventManager.OnActivateElevatorButton -= OnChangeInteractionDistance;
+        NewEventManager.OnEnableElevatorButton -= OnChangeInteractionDistance;
     }
 
     private void TriggerPause(bool state)

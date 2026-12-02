@@ -5,12 +5,14 @@ using UnityEngine;
 public class ActivateElevator : MonoBehaviour, Interactor
 {
     Outline outline;
+    BoxCollider coll;
     [SerializeField] List<GameObject> boundaries;
     [SerializeField] Animator activateElevator;
 
     private void Awake()
     {
         outline = GetComponent<Outline>();
+        coll = GetComponent<BoxCollider>();
     }
 
     private void Start()
@@ -43,12 +45,9 @@ public class ActivateElevator : MonoBehaviour, Interactor
 
     public void Interact()
     {
-        Debug.Log("Toco en: " + gameObject.name, this);
-        foreach (GameObject go in boundaries)
-        {
-            go.SetActive(true);
-        }
-
+        StartCoroutine(BoundariesOff());
+        NewEventManager.TriggerElevatorButtonPressed();
         activateElevator.SetTrigger("Activate");
+        coll.enabled = false;
     }
 }

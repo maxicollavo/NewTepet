@@ -14,12 +14,12 @@ public class ButtonBehaviour : MonoBehaviour
 
     private void OnEnable()
     {
-        NewEventManager.OnActivateElevatorButton += ButtonReaction;
+        NewEventManager.OnEnableElevatorButton += ButtonReaction;
     }
 
     private void OnDisable()
     {
-        NewEventManager.OnActivateElevatorButton -= ButtonReaction;
+        NewEventManager.OnEnableElevatorButton -= ButtonReaction;
     }
 
     private void ButtonReaction()

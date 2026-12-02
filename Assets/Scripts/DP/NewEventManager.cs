@@ -18,7 +18,8 @@ public class NewEventManager : MonoBehaviour
     public static event Action OnPickeable;
 
     #region Ring Level
-    public static event Action OnActivateElevatorButton;
+    public static event Action OnEnableElevatorButton;
+    public static event Action OnElevatorButtonPressed;
     #endregion
 
     public static void TriggerCinematic() => CameraOnCinematic?.Invoke();
@@ -27,7 +28,8 @@ public class NewEventManager : MonoBehaviour
     public static void TriggerDoorOpen() => OnDoorOpen?.Invoke();
     public static void TriggerPause(bool state) => OnPaused?.Invoke(state);
     public static void TriggerChangeRoom(Vector3 position, Quaternion rotation) => OnChangeRoom?.Invoke(position, rotation);
-    public static void ActivateLaserButton() => OnActivateElevatorButton?.Invoke();
+    public static void TriggerEnableElevatorButton() => OnEnableElevatorButton?.Invoke();
+    public static void TriggerElevatorButtonPressed() => OnElevatorButtonPressed?.Invoke();
     public static void TriggerPickeable() => OnPickeable?.Invoke();
 
     public static void TriggerFreeze(bool state)

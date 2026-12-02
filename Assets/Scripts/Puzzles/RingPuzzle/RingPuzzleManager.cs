@@ -188,6 +188,6 @@ public class RingPuzzleManager : MonoBehaviour
 
         controller.enabled = false;
 
-        NewEventManager.ActivateLaserButton();
+        NewEventManager.TriggerEnableElevatorButton();
     }
 }

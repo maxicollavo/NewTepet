@@ -6,7 +6,7 @@ public class Laser : MonoBehaviour
     [Header("Settings")]
     public LayerMask mirrorMask;
     public LayerMask winnerMask;
-    public LineRenderer line;
+    private LineRenderer line;
     public float maxDistance = 128;
     public int maxBounces = 128;
 
@@ -35,6 +35,11 @@ public class Laser : MonoBehaviour
     class Gema { public Material[] mats; public Color color; public Light luz; public float t; }
     readonly Dictionary<GameObject, Gema> _gemas = new();
 
+    private void Awake()
+    {
+        line = GetComponent<LineRenderer>();
+    }
+
     private void Start()
     {
         _clipDestello = Resources.Load<AudioClip>("Sounds/Niveles/Destello gema");
@@ -43,6 +48,21 @@ public class Laser : MonoBehaviour
 
         foreach (var c in FindObjectsByType<Collider>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             if (IsObjectMirror(c.gameObject)) PrepararGema(c.gameObject);
+    }
+
+    private void OnEnable()
+    {
+        NewEventManager.OnElevatorButtonPressed += DeactivateLaser;
+    }
+
+    private void OnDisable()
+    {
+        NewEventManager.OnElevatorButtonPressed -= DeactivateLaser;
+    }
+
+    private void DeactivateLaser()
+    {
+        this.gameObject.SetActive(false);
     }
 
     void PrepararGema(GameObject go)
