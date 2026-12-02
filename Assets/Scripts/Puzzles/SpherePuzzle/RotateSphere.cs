@@ -17,14 +17,15 @@ public class RotateSphere : MonoBehaviour, Interactor
     private int fillCounter;
     public GameObject uiPuzzle;
     public float proximityTolerance;
-    Animator animator;
 
     [Header("Rotación")]
     private Transform pivot;
     Animator anim;
+    private bool isRotating;
+    private int currentAllImageIndex = 0;
 
     [Header("Cinemachine")]
-    [SerializeField] private GameObject puzzleCamera;
+    [SerializeField] GameObject CM_PuzzleCamera;
 
     [Header("Puzzle")]
     [SerializeField] private SpherePuzzleManager puzzleManager;
@@ -63,8 +64,6 @@ public class RotateSphere : MonoBehaviour, Interactor
         }
 
         fillMat = renderer.materials[1];
-
-        //SetSphereMaterials(SphereStates.Idle);
     }
 
     private void Awake()
@@ -72,7 +71,6 @@ public class RotateSphere : MonoBehaviour, Interactor
         outline = GetComponent<Outline>();
         pivot = GetComponent<Transform>();
         anim = GetComponent<Animator>();
-        animator = GetComponent<Animator>();
 
         if (interactionColliders == null || interactionColliders.Length == 0)
         {
@@ -83,28 +81,46 @@ public class RotateSphere : MonoBehaviour, Interactor
     private void Start()
     {
         outline.enabled = false;
-        animator.enabled = false;
 
         winImagePoints = winImagePoints.OrderBy(p => p.name).ToArray();
         fillMat.SetFloat("_FillAmount", emptyFillAmount);
+    }
+
+    private Quaternion GetTargetRotationForImage(Transform targetImage)
+    {
+        Vector3 desiredDir = CM_PuzzleCamera.transform.position - pivot.position;
+        desiredDir.y = 0;
+        desiredDir.Normalize();
+
+        Vector3 currentDir = targetImage.position - pivot.position;
+        currentDir.y = 0;
+        currentDir.Normalize();
+
+        Quaternion neededRotation = Quaternion.FromToRotation(currentDir, desiredDir);
+        return neededRotation * pivot.rotation;
     }
 
     private void Update()
     {
         if (!onPuzzle || hasWon || isTransitioning) return;
 
-        if (Input.GetKey(KeyCode.A))
+        if (!isRotating)
         {
-            pivot.Rotate(Vector3.up, -rotationSensitivity, Space.World);
-        }
-        else if (Input.GetKey(KeyCode.D))
-        {
-            pivot.Rotate(Vector3.up, rotationSensitivity, Space.World);
-        }
+            if (Input.GetKeyDown(KeyCode.A))
+            {
+                int nextIndex = (currentAllImageIndex - 1 + allImages.Length) % allImages.Length;
+                StartCoroutine(RotateToImageCoroutine(nextIndex));
+            }
+            else if (Input.GetKeyDown(KeyCode.D))
+            {
+                int nextIndex = (currentAllImageIndex + 1) % allImages.Length;
+                StartCoroutine(RotateToImageCoroutine(nextIndex));
+            }
 
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            CheckFrontImage();
+            if (Input.GetKeyDown(KeyCode.Space))
+            {
+                CheckFrontImage();
+            }
         }
 
         if (Input.GetMouseButtonDown(1))
@@ -113,18 +129,38 @@ public class RotateSphere : MonoBehaviour, Interactor
         }
     }
 
+    private IEnumerator RotateToImageCoroutine(int targetIndex)
+    {
+        isRotating = true;
+        currentAllImageIndex = targetIndex;
+
+        Quaternion startRotation = pivot.rotation;
+        Quaternion targetRotation = GetTargetRotationForImage(allImages[targetIndex]);
+
+        float elapsed = 0f;
+
+        while (elapsed < rotationDuration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.SmoothStep(0f, 1f, elapsed / rotationDuration);
+            pivot.rotation = Quaternion.Slerp(startRotation, targetRotation, t);
+            yield return null;
+        }
+
+        pivot.rotation = targetRotation;
+        isRotating = false;
+    }
+
     public void Aiming()
     {
         if (!canUse || onPuzzle || hasWon || isTransitioning) return;
 
         EnableOutline();
-        Debug.Log("Apunta");
     }
 
     public void EnableOutline()
     {
         outline.enabled = true;
-        Debug.Log("Enciende outline");
         UIManager.Instance.ChangeCursor(true);
     }
 
@@ -166,6 +202,13 @@ public class RotateSphere : MonoBehaviour, Interactor
 
         yield return new WaitForSeconds(1.5f);
 
+        if (allImages != null && allImages.Length > 0)
+        {
+            Transform closest = GetClosestImage();
+            int detectedIndex = Array.IndexOf(allImages, closest);
+            currentAllImageIndex = detectedIndex >= 0 ? detectedIndex : 0;
+        }
+
         uiPuzzle.SetActive(true);
 
         NewEventManager.TriggerPuzzle();
@@ -175,7 +218,7 @@ public class RotateSphere : MonoBehaviour, Interactor
 
     private IEnumerator ExitPuzzleCoroutine()
     {
-        if (isTransitioning || !onPuzzle) yield break;
+        if (isTransitioning || !onPuzzle || isRotating) yield break;
 
         isTransitioning = true;
         onPuzzle = false;
@@ -194,11 +237,8 @@ public class RotateSphere : MonoBehaviour, Interactor
 
         NewEventManager.TriggerGameplay();
 
-
         isTransitioning = false;
     }
-
-    [SerializeField] GameObject CM_PuzzleCamera;
 
     private void TurnPuzzleCamera(bool state)
     {
@@ -226,10 +266,8 @@ public class RotateSphere : MonoBehaviour, Interactor
 
         mimicSphere.SetBool("CanStart", false);
 
-        // Opcional: si querés salir automáticamente de la cámara del puzzle al ganar
         TurnPuzzleCamera(false);
         NewEventManager.TriggerGameplay();
-
     }
 
     public enum SphereStates
@@ -288,7 +326,7 @@ public class RotateSphere : MonoBehaviour, Interactor
 
         foreach (var image in allImages)
         {
-            float distance = Vector3.Distance(image.position, puzzleCamera.transform.position);
+            float distance = Vector3.Distance(image.position, CM_PuzzleCamera.transform.position);
 
             if (distance < closestDistance)
             {
@@ -303,23 +341,14 @@ public class RotateSphere : MonoBehaviour, Interactor
     private void RotateAndCenterCurrentImage()
     {
         var currentImage = GetClosestImage();
-
-        Vector3 direccionDeseada = puzzleCamera.transform.position - this.transform.position;
-        direccionDeseada.y = 0;
-        direccionDeseada.Normalize();
-
-        Vector3 direccionActual = currentImage.position - this.transform.position;
-        direccionActual.y = 0;
-        direccionActual.Normalize();
-
-        Quaternion rotacionNecesaria = Quaternion.FromToRotation(direccionActual, direccionDeseada);
-
-        this.transform.rotation = rotacionNecesaria * this.transform.rotation;
+        pivot.rotation = GetTargetRotationForImage(currentImage);
     }
 
     private Coroutine fillRoutine;
     [Header("Sphere Settings")]
-    [SerializeField] private float rotationSensitivity = 3f;
+    [SerializeField] private float rotationDuration = 0.35f;
+    [SerializeField] private float loseSpinDuration = 1.2f;
+    [SerializeField] private int loseSpinTurns = 3;
     [SerializeField] float shaderLerpDuration;
 
     private void CheckFillAmount()
@@ -357,13 +386,12 @@ public class RotateSphere : MonoBehaviour, Interactor
 
         while (!Mathf.Approximately(start, target))
         {
-            start = Mathf.MoveTowards(start, target, speed * 2 *Time.deltaTime);
+            start = Mathf.MoveTowards(start, target, speed * 2 * Time.deltaTime);
             fillMat.SetFloat("_FillAmount", start);
             yield return null;
         }
 
         fillMat.SetFloat("_FillAmount", target);
-
     }
 
     private void CheckFrontImage()
@@ -373,9 +401,7 @@ public class RotateSphere : MonoBehaviour, Interactor
         RotateAndCenterCurrentImage();
 
         Transform currentImage = winImagePoints[currentImageIndex];
-        float distance = Vector3.Distance(puzzleCamera.transform.position, currentImage.position);
-
-        Debug.Log($"La distancia de la {currentImage} es de {distance}");
+        float distance = Vector3.Distance(CM_PuzzleCamera.transform.position, currentImage.position);
 
         if (distance < proximityTolerance)
         {
@@ -400,14 +426,45 @@ public class RotateSphere : MonoBehaviour, Interactor
 
     public IEnumerator FailedAttemptCoroutine()
     {
+        isRotating = true;
         canUse = false;
-        animator.enabled = true;
-        anim.SetBool("Lose", true);
         currentImageIndex = 0;
         fillCounter = 0;
-        yield return new WaitForSeconds(1f);
-        anim.SetBool("Lose", false);
+
+        int randomIndex = UnityEngine.Random.Range(0, allImages.Length);
+        if (allImages.Length > 1 && randomIndex == currentAllImageIndex)
+        {
+            randomIndex = (randomIndex + 1) % allImages.Length;
+        }
+
+        currentAllImageIndex = randomIndex;
+
+        Quaternion startRotation = pivot.rotation;
+        Quaternion targetRotation = GetTargetRotationForImage(allImages[randomIndex]);
+
+        float direction = UnityEngine.Random.value > 0.5f ? 1f : -1f;
+
+        Vector3 startForward = startRotation * Vector3.forward;
+        Vector3 targetForward = targetRotation * Vector3.forward;
+        float signedDelta = Vector3.SignedAngle(startForward, targetForward, Vector3.up);
+
+        if (direction > 0f && signedDelta < 0f) signedDelta += 360f;
+        if (direction < 0f && signedDelta > 0f) signedDelta -= 360f;
+
+        float totalAngle = signedDelta + (360f * loseSpinTurns * direction);
+
+        float elapsed = 0f;
+        while (elapsed < loseSpinDuration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.SmoothStep(0f, 1f, elapsed / loseSpinDuration);
+            float currentAngle = Mathf.Lerp(0f, totalAngle, t);
+            pivot.rotation = Quaternion.AngleAxis(currentAngle, Vector3.up) * startRotation;
+            yield return null;
+        }
+
+        pivot.rotation = targetRotation;
         canUse = true;
-        animator.enabled = false;
+        isRotating = false;
     }
 }
