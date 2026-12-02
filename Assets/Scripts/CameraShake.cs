@@ -1,6 +1,5 @@
 using UnityEngine;
 using Unity.Cinemachine;
-using System;
 
 public class CameraShake : MonoBehaviour
 {
@@ -10,18 +9,19 @@ public class CameraShake : MonoBehaviour
     private Vector3 originalOffset;
     private bool initialized = false;
 
-    void Awake()
+    private void Awake()
     {
         TryInit();
-
-        EventManager.Instance.Register(GameEventTypes.OnDoorOpen, OnTriggerShake);
-
     }
 
-    private void OnDestroy()
+    private void OnEnable()
     {
-        EventManager.Instance.Unregister(GameEventTypes.OnDoorOpen, OnTriggerShake);
+        NewEventManager.OnDoorOpen += OnTriggerShake;
+    }
 
+    private void OnDisable()
+    {
+        NewEventManager.OnDoorOpen -= OnTriggerShake;
     }
 
     private void TryInit()
@@ -37,7 +37,7 @@ public class CameraShake : MonoBehaviour
         }
     }
 
-    private void OnTriggerShake(object sender, EventArgs e)
+    private void OnTriggerShake()
     {
         TriggerShake(1f, 0.02f);
     }
@@ -51,13 +51,13 @@ public class CameraShake : MonoBehaviour
         shakeTime = duration;
     }
 
-    void Update()
+    private void Update()
     {
         if (!initialized) return;
 
         if (shakeTime > 0)
         {
-            cameraOffset.Offset = originalOffset + UnityEngine.Random.insideUnitSphere * shakeMagnitude;
+            cameraOffset.Offset = originalOffset + Random.insideUnitSphere * shakeMagnitude;
             shakeTime -= Time.deltaTime;
         }
         else

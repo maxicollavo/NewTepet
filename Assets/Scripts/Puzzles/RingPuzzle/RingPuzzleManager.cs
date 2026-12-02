@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using UnityEngine;
 
@@ -8,7 +7,6 @@ public class RingPuzzleManager : MonoBehaviour
     public RingPuzzleController controller;
 
     [SerializeField] private Ring[] rings;
-    private float seconds = 0.25f;
 
     [HideInInspector] public bool canInteract { get; set; }
     [HideInInspector] public bool isRotating { get; private set; }
@@ -17,7 +15,6 @@ public class RingPuzzleManager : MonoBehaviour
     private int currentSelectedRing = -1;
 
     [SerializeField] AudioSource rotationSound;
-
 
     [SerializeField] Laser laser;
     private bool hasWon;
@@ -33,8 +30,6 @@ public class RingPuzzleManager : MonoBehaviour
             Destroy(gameObject);
         }
     }
-
-    private int lightCounter = 0;
 
     private IEnumerator BlinkRingsForWin(float totalDuration, int loops)
     {
@@ -193,6 +188,6 @@ public class RingPuzzleManager : MonoBehaviour
 
         controller.enabled = false;
 
-        EventManager.Instance.Dispatch(GameEventTypes.OnLaserDone, this, EventArgs.Empty);
+        NewEventManager.ActivateLaserButton();
     }
 }

@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -16,6 +15,7 @@ public class PieceBoxOnWin : MonoBehaviour
     Transform originalLookAt;
     [SerializeField] AudioSource WinBoxSound;
     [SerializeField] AudioSource WinSound;
+
     void Start()
     {
         manager.HieroglyphCompletedAction += Win;
@@ -30,19 +30,19 @@ public class PieceBoxOnWin : MonoBehaviour
 
     private IEnumerator Cinematic()
     {
-        EventManager.Instance.Dispatch(GameEventTypes.OnCinematic, this, EventArgs.Empty); // Ocultamos el cursor o HUD
-        cinematicCam.gameObject.SetActive(true);             // Activamos la cámara de cinemática
+        NewEventManager.TriggerCinematic();
+        cinematicCam.gameObject.SetActive(true);
 
         yield return new WaitForSeconds(GameManager.Instance.CameraTransitionTime);
 
-        AudioManager.Instance.PlaySound("SlideClick");       // Reproducimos sonido de desbloqueo
-        boxAnim.SetTrigger("Open");                          // Disparamos animación
-        AudioManager.Instance.PlaySound("OpenBox");          // Reproducimos sonido de apertura
+        AudioManager.Instance.PlaySound("SlideClick");
+        boxAnim.SetTrigger("Open");
+        AudioManager.Instance.PlaySound("OpenBox");
 
         yield return new WaitForSeconds(1f);
 
-        cinematicCam.gameObject.SetActive(false);            // Apagamos la cámara de cinemática
-        pieceColl.enabled = true;                            // Activamos el collider de la pieza recompensa
-        EventManager.Instance.Dispatch(GameEventTypes.OnGameplay, this, EventArgs.Empty); // Restauramos el HUD/cursor
+        cinematicCam.gameObject.SetActive(false);
+        pieceColl.enabled = true;
+        NewEventManager.TriggerGameplay();
     }
 }

@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class ButtonBehaviour : MonoBehaviour
@@ -13,24 +12,18 @@ public class ButtonBehaviour : MonoBehaviour
         coll = GetComponent<BoxCollider>();
     }
 
-    private void Start()
+    private void OnEnable()
     {
-        EventManager.Instance.Register(GameEventTypes.OnLaserDone, OnButtonReaction);
+        NewEventManager.OnActivateElevatorButton += ButtonReaction;
     }
 
-    private void OnDestroy()
+    private void OnDisable()
     {
-        EventManager.Instance.Unregister(GameEventTypes.OnLaserDone, OnButtonReaction);
-    }
-
-    private void OnButtonReaction(object sender, EventArgs e)
-    {
-        ButtonReaction();
+        NewEventManager.OnActivateElevatorButton -= ButtonReaction;
     }
 
     private void ButtonReaction()
     {
-        /*Cambio de material del botón*/
         if (ColorUtility.TryParseHtmlString(newColor, out Color nuevoColor))
         {
             Material mat = matRenderer.material;
@@ -45,7 +38,6 @@ public class ButtonBehaviour : MonoBehaviour
             Debug.LogWarning("Código hexadecimal no válido: " + newColor);
         }
 
-        /*Activación de box collider*/
         coll.enabled = true;
     }
 }

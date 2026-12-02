@@ -9,7 +9,6 @@ public class ColumnInteractManager : MonoBehaviour
     public Dictionary<InteriorPieceSelector, bool> interiorPieceSelected = new Dictionary<InteriorPieceSelector, bool>();
     public Action<ColumnInteractManager> OnWinAction;
 
-    [SerializeField] float rotationSpeed = 50f;
     [SerializeField] float alignThreshold;
     [SerializeField] float winThreshold;
     [SerializeField] EnterColumnPuzzle enterPuzzle;
@@ -36,7 +35,6 @@ public class ColumnInteractManager : MonoBehaviour
     [Header("VFX Alpha")]
     [SerializeField] private float alphaLerpSpeed;
     [SerializeField] private float targetAlpha;
-    private float currentAlpha = 0f;
 
     private InteriorPieceSelector previousPiece;
     private List<InteriorPieceSelector> fadingPieces = new List<InteriorPieceSelector>();
@@ -216,7 +214,6 @@ public class ColumnInteractManager : MonoBehaviour
     private void CutVFX()
     {
         isRotating = false;
-        currentAlpha = 0f;
         ApplyVFXAlpha(0f);
     }
 
@@ -318,6 +315,5 @@ public class ColumnInteractManager : MonoBehaviour
         }
 
         rotatingPiece = null;
-        currentAlpha = 0f;
     }
 }

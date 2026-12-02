@@ -1,6 +1,3 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class CheckLevelThree : MonoBehaviour, IEnter
@@ -21,7 +18,7 @@ public class CheckLevelThree : MonoBehaviour, IEnter
         {
             doorSound.Play();
             openDoorAnim.SetTrigger("Open");
-            EventManager.Instance.Dispatch(GameEventTypes.OnDoorOpen, this, EventArgs.Empty);
+            NewEventManager.TriggerDoorOpen();
         }
 
         hasBeenActivated = true;

@@ -22,7 +22,6 @@ public class HieroglyficManager : MonoBehaviour
     [SerializeField] OwlManager owlManager;
     [SerializeField] AudioSource OpenTramp3DSound;
 
-
     private bool hasEndedCinematic;
     public ParticleSystem rocksParticle;
     public GameObject RockGO;
@@ -62,7 +61,7 @@ public class HieroglyficManager : MonoBehaviour
     private IEnumerator Cinematic()
     {
         OpenTramp3DSound.Play();
-        EventManager.Instance.Dispatch(GameEventTypes.OnCinematic, this, EventArgs.Empty);
+        NewEventManager.TriggerCinematic();
         originalLookAt = cam.LookAt;
         cam.LookAt = lookAtTarget;
         cam.gameObject.SetActive(true);
@@ -76,7 +75,6 @@ public class HieroglyficManager : MonoBehaviour
         yield return new WaitForSeconds(1.5f);
         cinematic.Play();
         AudioManager.Instance.PlaySound("OpenTramp");
-        //rocksParticle.Play();
         RockGO.gameObject.SetActive(true);
         yield return new WaitForSeconds(0.5f);
 
@@ -96,6 +94,6 @@ public class HieroglyficManager : MonoBehaviour
 
         yield return new WaitForSeconds(1.5f);
         hasEndedCinematic = true;
-        EventManager.Instance.Dispatch(GameEventTypes.OnGameplay, this, EventArgs.Empty);
+        NewEventManager.TriggerGameplay();
     }
 }

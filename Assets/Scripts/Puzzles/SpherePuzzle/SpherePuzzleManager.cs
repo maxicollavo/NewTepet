@@ -66,12 +66,13 @@ public class SpherePuzzleManager : MonoBehaviour
         else
         {
             openDoor.SetTrigger("Open");
-            EventManager.Instance.Dispatch(GameEventTypes.OnDoorOpen, this, EventArgs.Empty);
+            NewEventManager.TriggerDoorOpen();
             WinSound.Play();
         }
 
         yield return new WaitForSeconds(1f);
         mimicAnim.SetBool("CanStart", false);
-        EventManager.Instance.Dispatch(GameEventTypes.OnGameplay, this, EventArgs.Empty);
+        NewEventManager.TriggerGameplay();
+
     }
 }

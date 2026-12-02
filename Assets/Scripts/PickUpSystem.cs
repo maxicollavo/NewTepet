@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using UnityEngine;
 
@@ -67,7 +66,7 @@ public class PickUpSystem : MonoBehaviour, Interactor
     public void Interact()
     {
         if (isInspecting) return;
-        EventManager.Instance.Dispatch(GameEventTypes.OnPickeable, this, EventArgs.Empty);
+        NewEventManager.TriggerPickeable();
         hasReachedInspectionPoint = false;
         originalPosition = pickeable.transform.position;
         originalRotation = pickeable.transform.rotation;
@@ -113,7 +112,7 @@ public class PickUpSystem : MonoBehaviour, Interactor
             rb.isKinematic = false;
         }
 
-        EventManager.Instance.Dispatch(GameEventTypes.OnGameplay, this, EventArgs.Empty);
+        NewEventManager.TriggerGameplay();
     }
 
     public void Aiming()

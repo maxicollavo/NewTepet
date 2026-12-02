@@ -1,29 +1,28 @@
-using System;
 using UnityEngine;
 
 public class CameraBehaviour : MonoBehaviour
 {
-    private void Awake()
+    private void OnEnable()
     {
-        EventManager.Instance.Register(GameEventTypes.OnCinematic, CursorDisabled);
-        EventManager.Instance.Register(GameEventTypes.OnGameplay, CursorDisabled);
-        EventManager.Instance.Register(GameEventTypes.OnPuzzle, CursorEnabled);
+        NewEventManager.CameraOnCinematic += CursorDisabled;
+        NewEventManager.CameraOnGameplay += CursorDisabled;
+        NewEventManager.CameraOnPuzzle += CursorEnabled;
     }
 
-    private void OnDestroy()
+    private void OnDisable()
     {
-        EventManager.Instance.Unregister(GameEventTypes.OnCinematic, CursorDisabled);
-        EventManager.Instance.Unregister(GameEventTypes.OnGameplay, CursorDisabled);
-        EventManager.Instance.Unregister(GameEventTypes.OnPuzzle, CursorEnabled);
+        NewEventManager.CameraOnCinematic -= CursorDisabled;
+        NewEventManager.CameraOnGameplay -= CursorDisabled;
+        NewEventManager.CameraOnPuzzle -= CursorEnabled;
     }
 
-    void CursorEnabled(object sender, EventArgs e)
+    private void CursorEnabled()
     {
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
     }
 
-    void CursorDisabled(object sender, EventArgs e)
+    private void CursorDisabled()
     {
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;

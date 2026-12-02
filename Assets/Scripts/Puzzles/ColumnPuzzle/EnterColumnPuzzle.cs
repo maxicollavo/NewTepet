@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -49,19 +48,18 @@ public class EnterColumnPuzzle : MonoBehaviour, Interactor
 
     public void EnterPuzzle(bool state)
     {
-
         EnterPuzzleCamera(state);
         EnableColumnColliders(state);
 
         if (state)
         {
-            EventManager.Instance.Dispatch(GameEventTypes.OnPuzzle, this, EventArgs.Empty);
+            NewEventManager.TriggerPuzzle();
             columnInteractManager.canRotate = true;
             ColumnUI.SetActive(true);
         }
         else
         {
-            EventManager.Instance.Dispatch(GameEventTypes.OnGameplay, this, EventArgs.Empty);
+            NewEventManager.TriggerGameplay();
             columnInteractManager.canRotate = false;
 
             columnInteractManager.ClearSelection();

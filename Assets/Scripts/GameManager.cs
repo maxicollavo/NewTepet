@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
@@ -48,7 +47,7 @@ public class GameManager : MonoBehaviour
         CinemachineCore.BlendCreatedEvent.AddListener(OnBlendCreated);
         CinemachineCore.BlendFinishedEvent.AddListener(OnBlendFinished);
 
-        EventManager.Instance.Dispatch(GameEventTypes.OnGameplay, this, EventArgs.Empty);
+        NewEventManager.TriggerGameplay();
 
         Time.timeScale = 1;
     }
@@ -67,17 +66,14 @@ public class GameManager : MonoBehaviour
         bool isPlayerCamA = evtParams.Blend.CamA == playerCam as ICinemachineCamera;
         bool isPlayerCamB = evtParams.Blend.CamB == playerCam as ICinemachineCamera;
 
-        // Si no participa la cámara del jugador, no nos interesa
         if (!isPlayerCamA && !isPlayerCamB)
             return;
 
-        // La otra cámara involucrada en el blend
         CinemachineCamera otherCamera = isPlayerCamA ? camB : camA;
 
         if (otherCamera == null)
             return;
 
-        // Solo reproducimos el sonido si la otra cámara es una cámara de puzzle
         PuzzleDefiner definer = otherCamera.GetComponent<PuzzleDefiner>();
 
         if (definer == null)
@@ -170,7 +166,7 @@ public class GameManager : MonoBehaviour
     {
         SetGameplayElementsActive(true, true);
         FPController.enabled = true;
-        EventManager.Instance.Dispatch(GameEventTypes.OnGameplay, this, EventArgs.Empty);
+        NewEventManager.TriggerGameplay();
     }
 
     private void SetGameplayElementsActive(bool active, bool requiresHand)

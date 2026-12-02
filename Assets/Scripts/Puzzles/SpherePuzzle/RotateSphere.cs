@@ -168,7 +168,7 @@ public class RotateSphere : MonoBehaviour, Interactor
 
         uiPuzzle.SetActive(true);
 
-        EventManager.Instance.Dispatch(GameEventTypes.OnPuzzle, this, EventArgs.Empty);
+        NewEventManager.TriggerPuzzle();
 
         isTransitioning = false;
     }
@@ -192,7 +192,8 @@ public class RotateSphere : MonoBehaviour, Interactor
             SetInteractionColliders(true);
         }
 
-        EventManager.Instance.Dispatch(GameEventTypes.OnGameplay, this, EventArgs.Empty);
+        NewEventManager.TriggerGameplay();
+
 
         isTransitioning = false;
     }
@@ -227,7 +228,8 @@ public class RotateSphere : MonoBehaviour, Interactor
 
         // Opcional: si querés salir automáticamente de la cámara del puzzle al ganar
         TurnPuzzleCamera(false);
-        EventManager.Instance.Dispatch(GameEventTypes.OnGameplay, this, EventArgs.Empty);
+        NewEventManager.TriggerGameplay();
+
     }
 
     public enum SphereStates

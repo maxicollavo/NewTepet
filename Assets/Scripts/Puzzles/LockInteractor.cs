@@ -19,7 +19,7 @@ public class LockInteractor : MonoBehaviour, Interactor
 
     public void LockDisabled()
     {
-        EventManager.Instance.Dispatch(GameEventTypes.OnGameplay, this, EventArgs.Empty);
+        NewEventManager.TriggerGameplay();
         OnLock = false;
         playerCam.SetActive(true);
         lockCam.SetActive(false);
@@ -27,7 +27,7 @@ public class LockInteractor : MonoBehaviour, Interactor
 
     public void Interact()
     {
-        EventManager.Instance.Dispatch(GameEventTypes.OnPuzzle, this, EventArgs.Empty);
+        NewEventManager.TriggerPuzzle();
         DisableOutline();
         OnLock = true;
         lockCam.SetActive(true);

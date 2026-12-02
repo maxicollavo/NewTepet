@@ -46,12 +46,13 @@ public class C_PyramidGrab : MonoBehaviour
     {
         pickPyramidTimeline.Play();
         AudioManager.Instance.PlaySound("Grab");
-        EventManager.Instance.Dispatch(GameEventTypes.OnCinematic, this, EventArgs.Empty);
+        NewEventManager.TriggerCinematic();
     }
 
     public void CallOnGameplay()
     {
-        EventManager.Instance.Dispatch(GameEventTypes.OnGameplay, this, EventArgs.Empty);
+        NewEventManager.TriggerGameplay();
+
     }
 
     public void PlayDoorSound()

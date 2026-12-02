@@ -119,7 +119,7 @@ public class TrackerManager : MonoBehaviour
 
         yield return new WaitForSeconds(GameManager.Instance.CameraTransitionTime);
 
-        EventManager.Instance.Dispatch(GameEventTypes.OnPuzzle, this, EventArgs.Empty);
+        NewEventManager.TriggerPuzzle();
         if (trail != null)
             trail.gameObject.SetActive(true);
         if (uiHieroglyph != null)
@@ -151,7 +151,7 @@ public class TrackerManager : MonoBehaviour
         if (!hasWon && interactorCollider != null)
             interactorCollider.enabled = true;
 
-        EventManager.Instance.Dispatch(GameEventTypes.OnGameplay, this, EventArgs.Empty);
+        NewEventManager.TriggerGameplay();
 
         isTransitioning = false;
     }

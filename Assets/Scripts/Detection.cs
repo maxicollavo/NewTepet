@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 
 public class Detection : MonoBehaviour
@@ -6,6 +5,8 @@ public class Detection : MonoBehaviour
     public float playerReach = 10f;
 
     float interactDistance = 5f;
+    float originalInteractDistance = 5f;
+    float newInteractDistance = 3f;
 
     private bool onClick;
 
@@ -19,11 +20,13 @@ public class Detection : MonoBehaviour
     private void OnEnable()
     {
         NewEventManager.OnPaused += TriggerPause;
+        NewEventManager.OnActivateElevatorButton += OnChangeInteractionDistance;
     }
 
     private void OnDisable()
     {
         NewEventManager.OnPaused -= TriggerPause;
+        NewEventManager.OnActivateElevatorButton -= OnChangeInteractionDistance;
     }
 
     private void TriggerPause(bool state)
@@ -42,6 +45,7 @@ public class Detection : MonoBehaviour
 
         onClick = false;
     }
+
     void Detect()
     {
         RaycastHit hit;
@@ -91,5 +95,22 @@ public class Detection : MonoBehaviour
 
         lastReadeable = currentReadeable;
         lastInteractor = currentInteractor;
+    }
+
+    private void OnChangeInteractionDistance()
+    {
+        ChangeInteractionDistance(false);
+    }
+
+    private void ChangeInteractionDistance(bool state)
+    {
+        if (state)
+        {
+            interactDistance = newInteractDistance;
+        }
+        else
+        {
+            interactDistance = originalInteractDistance;
+        }
     }
 }

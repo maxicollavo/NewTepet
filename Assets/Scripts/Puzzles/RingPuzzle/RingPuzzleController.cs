@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using UnityEngine;
 
@@ -65,7 +64,7 @@ public class RingPuzzleController : MonoBehaviour, Interactor
         yield return new WaitForSeconds(1.5f);
         RingPuzzleManager.Instance.canInteract = true;
         if (uiRingPuzzle != null) uiRingPuzzle.SetActive(true);
-        EventManager.Instance.Dispatch(GameEventTypes.OnPuzzle, this, EventArgs.Empty);
+        NewEventManager.TriggerPuzzle();
     }
 
     public IEnumerator ExitPuzzle(bool enableCollider = true)
@@ -80,6 +79,6 @@ public class RingPuzzleController : MonoBehaviour, Interactor
         coll.enabled = enableCollider;
         onPuzzle = false;
 
-        EventManager.Instance.Dispatch(GameEventTypes.OnGameplay, this, EventArgs.Empty);
+        NewEventManager.TriggerGameplay();
     }
 }

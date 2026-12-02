@@ -42,7 +42,6 @@ public class BoardPuzzleManager : MonoBehaviour
     private bool canInteract = false;
     private bool canGoBack;
     private bool pieceOnBoard;
-    [SerializeField] bool isFirstTime = true;
     [SerializeField] bool pieceIsRequired;
 
     [SerializeField] ObjectsToPick requiredObj;
@@ -99,7 +98,6 @@ public class BoardPuzzleManager : MonoBehaviour
             previousState = currentState;
         }
 
-
         if (!canGoBack) return;
 
         if (currentState && Input.GetKeyDown(KeyCode.Mouse1))
@@ -132,8 +130,6 @@ public class BoardPuzzleManager : MonoBehaviour
         StartCoroutine(CannotEnter(interactor));
     }
 
-    [SerializeField] private bool needsPiece = true;
-
     public IEnumerator EnterPuzzleCoroutine()
     {
         if (!pieceOnBoard && pieceInHand != null)
@@ -156,8 +152,7 @@ public class BoardPuzzleManager : MonoBehaviour
             canGoBack = true;
             canInteract = true;
             PickedObjData.Instance.MarkAsThrowed(requiredObj, false);
-            isFirstTime = false;
-            EventManager.Instance.Dispatch(GameEventTypes.OnPuzzle, this, EventArgs.Empty);
+            NewEventManager.TriggerPuzzle();
             CanInteractWithPuzzle();
         }
     }
@@ -166,6 +161,7 @@ public class BoardPuzzleManager : MonoBehaviour
     {
         HandsManager.Instance.SetPose(HandPose.Puzzle);
     }
+
     public void RotateArmsToGameplay()
     {
         HandsManager.Instance.SetPose(HandPose.Gameplay);
@@ -198,7 +194,7 @@ public class BoardPuzzleManager : MonoBehaviour
         movePiece.enabled = false;
         OnPuzzle = false;
         TurnPuzzleCamera(OnPuzzle);
-        EventManager.Instance.Dispatch(GameEventTypes.OnGameplay, this, EventArgs.Empty);
+        NewEventManager.TriggerGameplay();
         StartCoroutine(ExitPuzzleCoroutine());
     }
 
@@ -257,7 +253,6 @@ public class BoardPuzzleManager : MonoBehaviour
             StartCoroutine(CannotMove(button));
         }
     }
-
 
     void GetSelectedPiece(BoardPiece piece)
     {

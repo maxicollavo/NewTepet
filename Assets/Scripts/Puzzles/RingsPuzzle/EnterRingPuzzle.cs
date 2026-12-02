@@ -46,7 +46,7 @@ public class EnterRingPuzzle : MonoBehaviour, Interactor
         TurnPuzzleCamera(true);
         DisableOutline();
         yield return new WaitForSeconds(1.5f);
-        EventManager.Instance.Dispatch(GameEventTypes.OnPuzzle, this, EventArgs.Empty);
+        NewEventManager.TriggerPuzzle();
     }
 
     private void TurnPuzzleCamera(bool state)

@@ -11,7 +11,6 @@ public class ParabolaController : MonoBehaviour
     public float Speed = 1;
 
     private Vector3 dynamicEndPosition;
-    private bool usingDynamicEnd = false;
 
     [SerializeField] private Transform endPoint;
 
@@ -40,13 +39,9 @@ public class ParabolaController : MonoBehaviour
     [SerializeField] private Transform startPoint;
     [SerializeField] private Transform midPoint;
 
-    [SerializeField] private float arcHeight = 1.5f;
-
     private Vector3 originalStartLocalPos;
     private Vector3 originalMidLocalPos;
     private Vector3 originalEndLocalPos;
-
-    private bool restorePointsOnFinish = false;
 
     // NUEVO:
     // Este es el objeto que el controller general va a mover.
@@ -154,7 +149,6 @@ public class ParabolaController : MonoBehaviour
         animationTime = float.MaxValue;
         Animation = false;
 
-        usingDynamicEnd = false;
         currentMoveObj = null;
     }
 
@@ -257,8 +251,6 @@ public class ParabolaController : MonoBehaviour
         currentMoveObj.SetParent(null, true);
 
         RefreshTransforms(Speed);
-
-        usingDynamicEnd = false;
 
         animationTime = 0f;
         currentMoveObj.position = parabolaFly.Points[0].position;

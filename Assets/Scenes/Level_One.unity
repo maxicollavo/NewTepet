@@ -337,50 +337,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 89125bb128f3599409e8e67a4eb3045f, type: 3}
   m_PrefabInstance: {fileID: 1063972}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1823913
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1823914}
-  - component: {fileID: 1823915}
-  m_Layer: 0
-  m_Name: EventManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1823914
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1823913}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -323.016, y: -1.7608373, z: -155.22493}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1580862476}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1823915
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1823913}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5d18cb0f13f8dfb42a4fc2d831c01e57, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &2145779
 GameObject:
   m_ObjectHideFlags: 0
@@ -71496,7 +71452,7 @@ GameObject:
   - component: {fileID: 126593301}
   - component: {fileID: 126593302}
   m_Layer: 2
-  m_Name: Interactor
+  m_Name: InteractorForTutorial
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -112465,7 +112421,6 @@ MonoBehaviour:
   - {fileID: 1118649838}
   interactorCollider: {fileID: 36285920}
   CM_PuzzleCamera: {fileID: 990229982}
-  isFirstTime: 0
   pieceIsRequired: 0
   requiredObj: 0
   uiBoardPuzzle: {fileID: 1843872992}
@@ -112473,7 +112428,6 @@ MonoBehaviour:
   definer: {fileID: 0}
   pieceInHand: {fileID: 0}
   piecePivot: {fileID: 0}
-  needsPiece: 1
 --- !u!23 &169354102
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -154598,7 +154552,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56780322898c23d43a00021acc88e788, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rotationSpeed: 75
   alignThreshold: 25
   winThreshold: 5
   enterPuzzle: {fileID: 962070027}
@@ -626994,7 +626947,6 @@ MonoBehaviour:
   Animation: 0
   startPoint: {fileID: 1468175897}
   midPoint: {fileID: 433655432}
-  arcHeight: 1.5
 --- !u!1 &835167699
 GameObject:
   m_ObjectHideFlags: 0
@@ -710833,7 +710785,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 18.143208, y: 4.1258736, z: 18.143208}
   m_Center: {x: 0, y: 0.63155544, z: 0}
@@ -958599,7 +958551,7 @@ Transform:
   m_GameObject: {fileID: 1243014340}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -1, z: -0, w: -0.0000057518473}
-  m_LocalPosition: {x: 180, y: -6.86, z: -132.22}
+  m_LocalPosition: {x: 172.81, y: 1.91, z: 255.58}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1254223,7 +1254175,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1600673506}
-  - {fileID: 1823914}
   - {fileID: 867053600}
   - {fileID: 1811727839}
   - {fileID: 1730281198}
@@ -1339029,7 +1338980,6 @@ MonoBehaviour:
   - {fileID: 814340391}
   interactorCollider: {fileID: 1077213603}
   CM_PuzzleCamera: {fileID: 601596046}
-  isFirstTime: 1
   pieceIsRequired: 1
   requiredObj: 0
   uiBoardPuzzle: {fileID: 1843872992}
@@ -1339037,7 +1338987,6 @@ MonoBehaviour:
   definer: {fileID: 601596049}
   pieceInHand: {fileID: 663169664}
   piecePivot: {fileID: 713972845}
-  needsPiece: 1
 --- !u!114 &1719674622
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1376167,7 +1376116,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56780322898c23d43a00021acc88e788, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rotationSpeed: 75
   alignThreshold: 25
   winThreshold: 5
   enterPuzzle: {fileID: 1908661350}

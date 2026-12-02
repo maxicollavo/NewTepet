@@ -37,7 +37,7 @@ public class MimicInteraction : MonoBehaviour, Interactor
         DisableOutline();
         coll.enabled = false;
         TurnCamera(true);
-        EventManager.Instance.Dispatch(GameEventTypes.OnCinematic, this, EventArgs.Empty);
+        NewEventManager.TriggerCinematic();
         yield return new WaitForSeconds(GameManager.Instance.CameraTransitionTime);
         anim.SetTrigger("OnInteract");
         yield return new WaitForSeconds(7f);

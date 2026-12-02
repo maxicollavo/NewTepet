@@ -1,9 +1,7 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
-using UnityEngine.Playables;
 
 public class LevelThreeHieroglyficsOnWin : MonoBehaviour
 {
@@ -25,9 +23,6 @@ public class LevelThreeHieroglyficsOnWin : MonoBehaviour
     [SerializeField] OwlManager owlManager;
 
     private bool hasEndedCinematic;
-    //public ParticleSystem rocksParticle;
-    //public GameObject RockGO;
-
 
     private void Start()
     {
@@ -58,18 +53,16 @@ public class LevelThreeHieroglyficsOnWin : MonoBehaviour
 
     private IEnumerator Cinematic()
     {
-        EventManager.Instance.Dispatch(GameEventTypes.OnCinematic, this, EventArgs.Empty);
+        NewEventManager.TriggerCinematic();
 
         originalLookAt = cam.LookAt;
 
-        // Creamos dummy para interpolar
         if (lerpLookAt == null)
         {
             GameObject go = new GameObject("LerpLookAt");
             lerpLookAt = go.transform;
         }
 
-        // Posicionamos el dummy en el primer target
         lerpLookAt.position = lookAtTargets[0].position;
         cam.LookAt = lerpLookAt;
         cam.gameObject.SetActive(true);
@@ -80,8 +73,7 @@ public class LevelThreeHieroglyficsOnWin : MonoBehaviour
 
         yield return new WaitForSeconds(1f);
 
-        // Interpolamos hacia el segundo target
-        yield return StartCoroutine(LerpLookAtTarget(lookAtTargets[1].position, 1f)); // duracion 1 segundo
+        yield return StartCoroutine(LerpLookAtTarget(lookAtTargets[1].position, 1f));
 
         foreach (var item in targetRenderers)
         {
@@ -102,7 +94,7 @@ public class LevelThreeHieroglyficsOnWin : MonoBehaviour
 
         yield return new WaitForSeconds(1.5f);
         hasEndedCinematic = true;
-        EventManager.Instance.Dispatch(GameEventTypes.OnGameplay, this, EventArgs.Empty);
+        NewEventManager.TriggerGameplay();
         OnWinAction?.Invoke();
         riverManager.canEnterTable = true;
     }

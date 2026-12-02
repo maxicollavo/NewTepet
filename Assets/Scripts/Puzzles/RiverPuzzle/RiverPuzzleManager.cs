@@ -180,7 +180,7 @@ public class RiverPuzzleManager : MonoBehaviour
         yield return new WaitForSeconds(1.5f);
         canGoBack = true;
         canInteract = true;
-        EventManager.Instance.Dispatch(GameEventTypes.OnPuzzle, this, EventArgs.Empty);
+        NewEventManager.TriggerPuzzle();
         CanInteractWithPuzzle();
     }
 
@@ -211,7 +211,7 @@ public class RiverPuzzleManager : MonoBehaviour
         movePiece.enabled = false;
         OnPuzzle = false;
         TurnPuzzleCamera(OnPuzzle);
-        EventManager.Instance.Dispatch(GameEventTypes.OnGameplay, this, EventArgs.Empty);
+        NewEventManager.TriggerPuzzle();
         StartCoroutine(ExitPuzzleCoroutine());
     }
 

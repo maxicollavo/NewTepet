@@ -31,7 +31,7 @@ public class CinematicsLvlOne : MonoBehaviour
     {
         yield return WaitForBlendEnd();
 
-        EventManager.Instance.Dispatch(GameEventTypes.OnCinematic, this, EventArgs.Empty);
+        NewEventManager.TriggerCinematic();
 
         originalLookAt = cam.LookAt;
         cam.LookAt = lookAtTarget;
@@ -44,7 +44,7 @@ public class CinematicsLvlOne : MonoBehaviour
 
         yield return new WaitForSeconds(1.5f);
 
-        EventManager.Instance.Dispatch(GameEventTypes.OnGameplay, this, EventArgs.Empty);
+        NewEventManager.TriggerGameplay();
     }
 
     private IEnumerator WaitForBlendEnd()

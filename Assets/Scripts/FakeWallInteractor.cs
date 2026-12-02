@@ -1,5 +1,3 @@
-using System;
-using System.Collections;
 using UnityEngine;
 using UnityEngine.Playables;
 
@@ -29,11 +27,10 @@ public class FakeWallInteractor : MonoBehaviour, Interactor
     private void Mecanism()
     {
         HasDone = true;
-        EventManager.Instance.Dispatch(GameEventTypes.OnCinematic, this, EventArgs.Empty);
+        NewEventManager.TriggerCinematic();
         DisableOutline();
         boxCollider.enabled = false;
         timelineDirector.Play();
-        UIManager.Instance.ChangeCursor(false);
     }
 
     public void DisableOutline()

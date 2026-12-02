@@ -78,24 +78,24 @@ public class DialManager : MonoBehaviour
     private void EnterDialMethod()
     {
         if (hasWon) return;
-        Execute(true, GameEventTypes.OnPuzzle);
+        Execute(true, NewEventManager.TriggerPuzzle);
     }
 
     private void ExitDialMethod()
     {
-        Execute(false, GameEventTypes.OnGameplay);
+        Execute(false, NewEventManager.TriggerGameplay);
     }
 
-    private void Execute(bool state, GameEventTypes eventType)
+    private void Execute(bool state, Action triggerEvent)
     {
         if (state == _onPuzzle) return;
 
         if (_isTransitioning) return;
 
-        _executeRoutine = StartCoroutine(ExecuteCoroutine(state, eventType));
+        _executeRoutine = StartCoroutine(ExecuteCoroutine(state, triggerEvent));
     }
 
-    private IEnumerator ExecuteCoroutine(bool state, GameEventTypes eventType)
+    private IEnumerator ExecuteCoroutine(bool state, Action triggerEvent)
     {
         _isTransitioning = true;
 
@@ -122,7 +122,7 @@ public class DialManager : MonoBehaviour
             GameplayStates(false);
         }
 
-        EventManager.Instance.Dispatch(eventType, this, EventArgs.Empty);
+        triggerEvent?.Invoke();
 
         _isTransitioning = false;
         _executeRoutine = null;
@@ -157,7 +157,7 @@ public class DialManager : MonoBehaviour
     {
         yield return new WaitForSeconds(1.5f);
         _doorAnim.SetTrigger("Open");
-        EventManager.Instance.Dispatch(GameEventTypes.OnDoorOpen, this, EventArgs.Empty);
+        NewEventManager.TriggerDoorOpen();
         _doorSound.Play();
         _buttonGo.GetComponent<Animator>().SetTrigger("Interact");
     }

@@ -72,7 +72,7 @@ public class LockManager : MonoBehaviour
 
     private IEnumerator Win()
     {
-        EventManager.Instance.Dispatch(GameEventTypes.OnGameplay, this, EventArgs.Empty);
+        NewEventManager.TriggerGameplay();
         BackToGameplayCamera();
         HasWon = true;
 
