@@ -6,7 +6,8 @@ using UnityEngine;
 
 public class TrackerManager : MonoBehaviour
 {
-    [HideInInspector] public List<Tracker> trackerList = new List<Tracker>();
+    [Header("Curvas de este jeroglífico")]
+    [SerializeField] private List<HieroglyphCurveTracker> curveTrackers = new List<HieroglyphCurveTracker>();
     public Action<TrackerManager> HieroglyphCompletedAction;
 
     [Header("Trail")]
@@ -49,6 +50,14 @@ public class TrackerManager : MonoBehaviour
 
         if (trail != null)
             trail.gameObject.SetActive(false);
+
+        // Nos suscribimos a cada curva y las dejamos apagadas hasta entrar al puzzle
+        foreach (var curve in curveTrackers)
+        {
+            if (curve == null) continue;
+            curve.OnCompleted += OnWinMethod;
+            curve.enabled = false;
+        }
     }
 
     private void OnDestroy()
@@ -58,6 +67,12 @@ public class TrackerManager : MonoBehaviour
 
         if (hieroglyficManager != null)
             hieroglyficManager.OnWinAction -= OnWinMethod;
+
+        foreach (var curve in curveTrackers)
+        {
+            if (curve != null)
+                curve.OnCompleted -= OnWinMethod;
+        }
     }
 
     private void OnWinMethod(HieroglyficManager manager)
@@ -82,6 +97,15 @@ public class TrackerManager : MonoBehaviour
     {
         if (CM_PuzzleCamera != null)
             CM_PuzzleCamera.SetActive(state);
+    }
+
+    private void SetCurvesActive(bool state)
+    {
+        foreach (var curve in curveTrackers)
+        {
+            if (curve != null && !curve.IsCompleted)
+                curve.enabled = state;
+        }
     }
 
     private void Executor(bool enterPuzzle, PuzzleInteractor interactorArg, bool onWin)
@@ -125,12 +149,18 @@ public class TrackerManager : MonoBehaviour
         if (uiHieroglyph != null)
             uiHieroglyph.SetActive(true);
 
+        // Activamos la detección de las curvas recién cuando la cámara ya llegó al puzzle
+        SetCurvesActive(true);
+
         isTransitioning = false;
     }
 
     private IEnumerator ExitPuzzleCoroutine(bool hasWon)
     {
         isTransitioning = true;
+
+        // Desactivamos las curvas apenas empieza a salir del puzzle
+        SetCurvesActive(false);
 
         if (trail != null)
             trail.gameObject.SetActive(false);
@@ -165,13 +195,13 @@ public class TrackerManager : MonoBehaviour
     {
         if (HasWon) return;
 
-        if (trackerList.All(t => t.HasWon))
+        if (curveTrackers.Count > 0 && curveTrackers.All(c => c.IsCompleted))
         {
+            HasWon = true;
+
             HieroglyphCompletedAction?.Invoke(this);
 
             Executor(false, null, true);
-
-            HasWon = true;
 
             if (interactorCollider != null)
                 interactorCollider.enabled = false;

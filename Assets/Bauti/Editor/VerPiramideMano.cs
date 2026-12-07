@@ -58,26 +58,6 @@ public static class VerPiramideMano
         if (pir) { Undo.RecordObject(pir.gameObject, "Piramide"); pir.gameObject.SetActive(false); }
     }
 
-    [MenuItem("Tepet/zz Ver trazos")]
-    static void Trazos()
-    {
-        var sb = new System.Text.StringBuilder();
-        string Ruta(Transform t) { string p = t.name; var q = t.parent; while (q) { p = q.name + "/" + p; q = q.parent; } return p; }
-        foreach (var m in Object.FindObjectsByType<TrackerManager>(FindObjectsInactive.Include, FindObjectsSortMode.None))
-        {
-            var so = new SerializedObject(m);
-            var cam = so.FindProperty("CM_PuzzleCamera").objectReferenceValue as GameObject;
-            sb.AppendLine($"MANAGER {Ruta(m.transform)}");
-            if (m.trail) sb.AppendLine($"   trail pos={m.trail.transform.position} rot={m.trail.transform.eulerAngles} activo={m.trail.gameObject.activeSelf}");
-            if (cam) sb.AppendLine($"   cam pos={cam.transform.position} fwd={cam.transform.forward}");
-            foreach (var n in m.GetComponentsInChildren<Node>(true)) { sb.AppendLine($"   nodo {n.name} pos={n.transform.position}"); break; }
-            var trs = Object.FindObjectsByType<Tracker>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-            foreach (var t in trs) if (t.manager == m) sb.AppendLine($"   tracker {Ruta(t.transform)} pos={t.transform.position}");
-        }
-        System.IO.File.WriteAllText("ver_trazos.txt", sb.ToString());
-        Debug.Log("[Trazos] ver_trazos.txt");
-    }
-
     [MenuItem("Tepet/zz Piramide punto medio")]
     static void Medio()
     {

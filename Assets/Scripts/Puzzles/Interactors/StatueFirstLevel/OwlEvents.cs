@@ -1,20 +1,15 @@
 using System;
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class OwlEvents : MonoBehaviour
 {
-    [SerializeField] StatueManager manager;
-    [SerializeField] HieroglyficManager hieroManager;
-    [SerializeField] CatOnWin catOnWin;
+    [SerializeField] private StatueManager manager;
+    [SerializeField] private HieroglyficManager hieroManager;
+    [SerializeField] private CatOnWin catOnWin;
     public Action<OwlEvents, int> AnimFinishAction;
-    [SerializeField] GameObject path;
-    [SerializeField] List<GameObject> nodes;
-    [SerializeField] List<Tracker> tracker;
-    [SerializeField] bool isFirstWinPos;
 
-    [SerializeField] int winningPosition;
+    [SerializeField] private bool isFirstWinPos;
+    [SerializeField] private int winningPosition;
     private int currentPosition = -1;
 
     private bool firstInteract = true;
@@ -34,25 +29,11 @@ public class OwlEvents : MonoBehaviour
                 AnimFinishAction?.Invoke(this, currentPosition);
             }
 
-            path.SetActive(true);
-            foreach (var node in nodes)
-            {
-                node.SetActive(true);
-            }
-
-            foreach (var tracker in tracker)
-            {
-                tracker.CanStart = true;
-            }
-
             firstInteract = false;
         }
 
-        if (hieroManager != null)
-            if (hieroManager.hasWonPuzzle) return;
-
-        if (catOnWin != null)
-            if (catOnWin.HasWon) return;
+        if (hieroManager != null && hieroManager.hasWonPuzzle) return;
+        if (catOnWin != null && catOnWin.HasWon) return;
 
         Debug.Log("activa collider");
         manager.SetCollider();
