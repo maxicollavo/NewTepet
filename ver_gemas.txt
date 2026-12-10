@@ -1,0 +1,6 @@
+LASER Laser pos=(187.23, -12.54, -86.26) fwd=(-0.26, 0.00, -0.97) mat=Laser_Mat_Mirror / Shader Graphs/LaserShaderMirrorLevel start=RGBA(1.000, 1.000, 1.000, 1.000) w=0,009414673
+   _BeamColor = RGBA(2.000, 1.099, 0.000, 1.000)
+   _SecondColor = RGBA(2.608, 0.044, 0.000, 1.000)
+  d=0,03 act Baston Laser/Cube mesh=Cube mats=Lit pos=(187.24, -12.52, -86.24) rot=(0.00, 17.18, 0.00) scale=(0.19, 0.28, 0.10) bounds=(0.21, 0.28, 0.15) col=BoxCollider
+  d=1,45 act Baston Laser mesh=WIP1 mats=Baston Laser pos=(187.24, -13.99, -86.24) rot=(0.00, 17.18, 0.00) scale=(0.00, 0.00, 0.00) bounds=(0.66, 3.36, 0.57) col=-
+  d=0,00 OFF Laser mesh=Cube mats=Lit pos=(187.23, -12.54, -86.26) rot=(0.00, 194.94, 0.00) scale=(0.46, 0.36, 2.40) bounds=(1.06, 0.36, 2.43) col=-

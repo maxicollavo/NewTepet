@@ -1,44 +1,27 @@
-MANAGER Hieroglyfics/Ojo de Ra/OjoTrackerManager
-   trail pos=(183.58, 1.85, 147.57) rot=(0.00, 180.00, 0.00) activo=True
-   cam pos=(186.90, 1.98, 146.38) fwd=(0.00, 0.00, 1.00)
-   tracker Hieroglyfics/Ojo de Ra/Tracker pos=(183.80, 1.80, 148.38)
-MANAGER Hieroglyfics/Circulo/CirculoTrackerManager
-   trail pos=(183.58, 1.85, 147.57) rot=(0.00, 180.00, 0.00) activo=True
-   cam pos=(175.93, 1.98, 146.40) fwd=(0.00, 0.00, 1.00)
-   tracker Hieroglyfics/Circulo/RightTracker pos=(183.80, 1.80, 148.38)
-   tracker Hieroglyfics/Circulo/LeftTracker pos=(183.80, 1.80, 148.38)
-MANAGER Sala 4/Ojo de Ra/OjoTrackerManager-Lvl2
-   trail pos=(138.59, 2.68, 130.28) rot=(0.00, 120.00, 0.00) activo=True
-   cam pos=(141.28, 2.81, 132.57) fwd=(-0.87, 0.00, 0.50)
-   tracker Sala 4/Ojo de Ra/Tracker pos=(138.00, 2.63, 130.87)
-MANAGER Hieroglyfics/Pluma de Maat/PlumaTrackerManager
-   trail pos=(183.58, 1.85, 147.57) rot=(0.00, 180.00, 0.00) activo=True
-   cam pos=(184.03, 1.98, 146.38) fwd=(0.00, 0.00, 1.00)
-   tracker Hieroglyfics/Pluma de Maat/PlumaTracker pos=(183.80, 1.80, 148.38)
-MANAGER Nivel 3/Circulo (2)/CirculoTrackerManager
-   trail pos=(177.85, 2.70, 44.64) rot=(0.00, 0.00, 0.00) activo=True
-   cam pos=(185.50, 2.83, 45.80) fwd=(0.00, 0.00, -1.00)
-   tracker Nivel 3/Circulo (2)/LeftTracker pos=(177.63, 2.65, 43.82)
-   tracker Nivel 3/Circulo (2)/RightTracker pos=(177.63, 2.65, 43.82)
-MANAGER LevelOneEnvironment/FirstPart/Interactables/Box/CajaTrackerManager
-   trail pos=(187.84, 2.85, 157.19) rot=(0.00, 359.99, 0.00) activo=True
-   cam pos=(186.04, 3.45, 158.20) fwd=(0.00, 0.00, -1.00)
-   tracker LevelOneEnvironment/FirstPart/Interactables/Box/Tracker pos=(187.62, 2.80, 157.10)
-MANAGER LevelOneEnvironment/EnterLevel_Door/TutorialHieroglyfic/DoorTrackerManager
-   trail pos=(179.80, 3.97, 171.85) rot=(0.00, 359.99, 0.00) activo=True
-   cam pos=(179.91, 4.09, 172.99) fwd=(0.00, 0.00, -1.00)
-   tracker LevelOneEnvironment/EnterLevel_Door/TutorialHieroglyfic/Tracker pos=(179.66, 3.94, 171.79)
-MANAGER Hieroglyfics/Bastones/BastonesTrackerManager
-   trail pos=(183.58, 1.85, 147.57) rot=(0.00, 180.00, 0.00) activo=True
-   cam pos=(173.01, 1.98, 146.40) fwd=(0.00, 0.00, 1.00)
-   tracker Hieroglyfics/Bastones/BastonesTracker pos=(183.80, 1.80, 148.38)
-MANAGER Sala 4/Circulo/CirculoTrackerManager
-   trail pos=(142.93, 2.70, 137.76) rot=(0.00, 120.00, 0.00) activo=True
-   cam pos=(140.12, 2.83, 130.55) fwd=(-0.87, 0.00, 0.50)
-   tracker Sala 4/Circulo/LeftTracker pos=(142.34, 2.65, 138.36)
-   tracker Sala 4/Circulo/RightTracker pos=(142.34, 2.65, 138.36)
-MANAGER Nivel 3/Circulo (1)/CirculoTrackerManager
-   trail pos=(166.06, 2.70, 44.58) rot=(0.00, 0.00, 0.00) activo=True
-   cam pos=(173.71, 2.83, 45.74) fwd=(0.00, 0.00, -1.00)
-   tracker Nivel 3/Circulo (1)/LeftTracker pos=(165.84, 2.65, 43.76)
-   tracker Nivel 3/Circulo (1)/RightTracker pos=(165.84, 2.65, 43.76)
+act MeshRenderer Sala 1/MainPuzzle (1)/Piece_3/Visuals pos=(221.13, 2.98, 129.97) | Escarabajo(tex Puzzle Pieces_Beatle_BaseMap) 
+act MeshRenderer Escarabajo Jugador/Cuerpo/Cuerpo pos=(196.77, -16.79, -51.34) | Escarabajo Cuerpo(tex Character Beetle_Cuerpo1_BaseMap) 
+act MeshRenderer Escarabajo Jugador/Patas/Pata_Medio_Der/polySurface18 pos=(196.59, -16.83, -51.33) | Escarabajo Patas(tex Character Beetle_Patas1_BaseMap) 
+act MeshRenderer Escarabajo Jugador/Patas/Pata_Trasera_Der/polySurface13 pos=(196.56, -16.83, -51.22) | Escarabajo Patas(tex Character Beetle_Patas1_BaseMap) 
+act MeshRenderer Escarabajo Jugador/Patas/Pata_Medio_Izq/polySurface24 pos=(196.95, -16.83, -51.33) | Escarabajo Patas(tex Character Beetle_Patas1_BaseMap) 
+act MeshRenderer Escarabajo Jugador/Patas/Pata_Trasera_Der/polySurface12 pos=(196.65, -16.83, -51.26) | Escarabajo Patas(tex Character Beetle_Patas1_BaseMap) 
+act MeshRenderer Escarabajo Jugador/Patas/Pata_Delantera_Der/polySurface32 pos=(196.68, -16.83, -51.45) | Escarabajo Patas(tex Character Beetle_Patas1_BaseMap) 
+act MeshRenderer Escarabajo Jugador/Patas/Pata_Delantera_Izq/polySurface40 pos=(196.85, -16.83, -51.45) | Escarabajo Patas(tex Character Beetle_Patas1_BaseMap) 
+act MeshRenderer Escarabajo Jugador/Alas/Ala_Izq1 pos=(196.48, -16.77, -51.42) | Escarabajo Alas(tex Character Beetle_Alas1_BaseMap) 
+act MeshRenderer Escarabajo Jugador/Caparazon/Caparazon_Der pos=(196.77, -16.74, -51.39) | Escarabajo Caparazon(tex Character Beetle_Caparazon1_BaseMap) 
+act MeshRenderer Escarabajo Jugador/Alas/Ala_Izq2 pos=(197.05, -16.77, -51.42) | Escarabajo Alas(tex Character Beetle_Alas1_BaseMap) 
+act MeshRenderer Escarabajo Jugador/Patas/Pata_Medio_Izq/polySurface22 pos=(196.89, -16.83, -51.33) | Escarabajo Patas(tex Character Beetle_Patas1_BaseMap) 
+act MeshRenderer LevelOneEnvironment/FirstPart/Interactables/MainPuzzle/Piece_3/Visuals pos=(185.46, 2.78, 130.49) | Escarabajo(tex Puzzle Pieces_Beatle_BaseMap) 
+act MeshRenderer Escarabajo Jugador/Patas/Pata_Delantera_Der/polySurface43 pos=(196.61, -16.83, -51.50) | Escarabajo Patas(tex Character Beetle_Patas1_BaseMap) 
+act MeshRenderer Escarabajo Jugador/Patas/Pata_Trasera_Izq/polySurface6 pos=(196.98, -16.83, -51.22) | Escarabajo Patas(tex Character Beetle_Patas1_BaseMap) 
+act MeshRenderer Escarabajo Jugador/Caparazon/Caparazon_Izq pos=(196.77, -16.74, -51.39) | Escarabajo Caparazon(tex Character Beetle_Caparazon1_BaseMap) 
+act MeshRenderer Escarabajo Jugador/Cuerpo/Cabeza pos=(196.77, -16.81, -51.51) | Escarabajo Cabeza(tex Character Beetle_Cuerpo1_BaseMap) 
+act MeshRenderer Escarabajo Jugador/Patas/Pata_Medio_Der/polySurface17 pos=(196.65, -16.83, -51.33) | Escarabajo Patas(tex Character Beetle_Patas1_BaseMap) 
+act MeshRenderer Escarabajo Jugador/Patas/Pata_Delantera_Izq/polySurface42 pos=(196.92, -16.83, -51.50) | Escarabajo Patas(tex Character Beetle_Patas1_BaseMap) 
+act MeshRenderer Escarabajo Jugador/Patas/Pata_Trasera_Izq/polySurface8 pos=(196.89, -16.83, -51.26) | Escarabajo Patas(tex Character Beetle_Patas1_BaseMap) 
+act DECAL Decals/LevelOne/SecondPart/Deco/Decal Projector (18) pos=(186.02, 3.33, 130.38) mat=Escarabajo
+OFF UI TutorialEnvironment/RotatateDial-Minigames/CanvasWorldSpace/Inner sprite=ESCARAB C. MENOR (C-FONDO)
+OFF UI TutorialEnvironment/RotatateDial-Minigames/CanvasWorldSpace/Mid sprite=ESCARAB C. INTERMEDIO (C-FONDO)
+OFF UI TutorialEnvironment/RotatateDial-Minigames/CanvasWorldSpace/Big/Child sprite=86c9b5e7bbeb7a8d0063c2dae5ce545d-un-escarabajo-en-las-sombras
+OFF UI Sala 1/MainPuzzle (1)/Canvas (1)/Text (TMP) (2) sprite=86c9b5e7bbeb7a8d0063c2dae5ce545d-un-escarabajo-en-las-sombras
+OFF UI TutorialEnvironment/RotatateDial-Minigames/CanvasWorldSpace/Big sprite=ESCARAB C. MAYOR (C-FONDO)
+act UI LevelOneEnvironment/FirstPart/Interactables/MainPuzzle/Canvas (1)/Text (TMP) (2) sprite=86c9b5e7bbeb7a8d0063c2dae5ce545d-un-escarabajo-en-las-sombras

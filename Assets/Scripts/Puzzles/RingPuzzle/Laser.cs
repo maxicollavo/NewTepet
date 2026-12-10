@@ -27,12 +27,13 @@ public class Laser : MonoBehaviour
     float _inicio;
 
     // luz de gemas
-    // Las gemas arrancan apagadas. La que toca el laser se prende entera con su color (y una luz chica alrededor).
+    // Las gemas arrancan apagadas (sin emision, luz y particulas apagadas). La que toca el laser se prende con SU color,
+    // que se toma del _DiamondColor del material de la gema (Gem_Shader). La moneda no se toca.
     [Header("Gemas")]
-    [SerializeField] float brilloGema = 4f;
-    [SerializeField] float luzGema = 2f;
+    [SerializeField] float brilloGema = 3f;          // emision de la gema prendida
+    [Range(0f, 1f)] [SerializeField] float gemaApagada = 0.15f; // cuanto color le queda apagada
     [SerializeField] float velocidadGema = 3f;
-    class Gema { public Material[] mats; public Color color; public Light luz; public float t; }
+    class Gema { public Material[] mats; public Color[] colorOriginal; public Color color; public Light[] luces; public float[] intensidad; public ParticleSystem[] particulas; public float t; }
     readonly Dictionary<GameObject, Gema> _gemas = new();
 
     private void Awake()
@@ -69,38 +70,47 @@ public class Laser : MonoBehaviour
     {
         if (_gemas.ContainsKey(go)) return;
         var mats = new List<Material>();
+        var originales = new List<Color>();
         Color color = Color.black;
         foreach (var r in go.GetComponentsInChildren<Renderer>(true))
             foreach (var m in r.materials)
             {
-                m.EnableKeyword("_EMISSION");
-                m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
-                if (color.maxColorComponent < 0.05f)
-                {
-                    if (m.HasProperty("_EmissionColor") && m.GetColor("_EmissionColor").maxColorComponent > 0.05f) color = m.GetColor("_EmissionColor");
-                    else if (m.HasProperty("_BaseColor")) color = m.GetColor("_BaseColor");
-                    else if (m.HasProperty("_Color")) color = m.GetColor("_Color");
-                }
-                mats.Add(m);
+                if (!m.HasProperty("_DiamondColor")) continue; // solo el material de la gema
+                var c = m.GetColor("_DiamondColor");
+                if (color.maxColorComponent < 0.01f) color = c;
+                mats.Add(m); originales.Add(c);
             }
         if (mats.Count == 0) return;
         float max = Mathf.Max(color.maxColorComponent, 0.0001f);
         color = new Color(color.r / max, color.g / max, color.b / max);   // el tono, a brillo completo
 
-        var luzGo = new GameObject("Luz gema");
-        luzGo.transform.SetParent(go.transform, false);
-        var luz = luzGo.AddComponent<Light>();
-        luz.type = LightType.Point; luz.color = color; luz.range = 1.5f; luz.intensity = 0f; luz.shadows = LightShadows.None;
+        // la luz y las particulas que ya tiene el stand (hermanos de la gema)
+        var luces = new List<Light>(); var intensidades = new List<float>(); var particulas = new List<ParticleSystem>();
+        Transform padre = go.transform.parent ? go.transform.parent : go.transform;
+        foreach (var l in padre.GetComponentsInChildren<Light>(true)) { luces.Add(l); intensidades.Add(l.intensity); }
+        foreach (var ps in padre.GetComponentsInChildren<ParticleSystem>(true)) particulas.Add(ps);
 
-        var g = new Gema { mats = mats.ToArray(), color = color, luz = luz };
+        var g = new Gema { mats = mats.ToArray(), colorOriginal = originales.ToArray(), color = color,
+                           luces = luces.ToArray(), intensidad = intensidades.ToArray(), particulas = particulas.ToArray() };
         _gemas[go] = g;
         AplicarGema(g);
+        foreach (var ps in g.particulas) ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
     }
 
     void AplicarGema(Gema g)
     {
-        foreach (var m in g.mats) if (m.HasProperty("_EmissionColor")) m.SetColor("_EmissionColor", g.color * (brilloGema * g.t));
-        if (g.luz) { g.luz.intensity = luzGema * g.t; g.luz.enabled = g.t > 0.01f; }
+        float k = Mathf.Lerp(gemaApagada, 1f, g.t);
+        for (int i = 0; i < g.mats.Length; i++)
+        {
+            g.mats[i].SetColor("_DiamondColor", g.colorOriginal[i] * k);
+            if (g.mats[i].HasProperty("_EmissionColorGEM")) g.mats[i].SetColor("_EmissionColorGEM", g.color * (brilloGema * g.t));
+        }
+        for (int i = 0; i < g.luces.Length; i++)
+        {
+            if (!g.luces[i]) continue;
+            g.luces[i].intensity = g.intensidad[i] * g.t;
+            g.luces[i].enabled = g.t > 0.01f;
+        }
     }
 
     void ActualizarLuzGemas()
@@ -110,8 +120,13 @@ public class Laser : MonoBehaviour
             var g = kv.Value;
             float objetivo = _gemasTocadas.Contains(kv.Key) ? 1f : 0f;
             if (Mathf.Approximately(g.t, objetivo)) continue;
+            bool estabaPrendida = g.t > 0.5f;
             g.t = Mathf.MoveTowards(g.t, objetivo, Time.deltaTime * velocidadGema);
             AplicarGema(g);
+            bool prendida = g.t > 0.5f;
+            if (prendida != estabaPrendida)
+                foreach (var ps in g.particulas)
+                    if (prendida) ps.Play(true); else ps.Stop(true, ParticleSystemStopBehavior.StopEmitting);
         }
     }
 

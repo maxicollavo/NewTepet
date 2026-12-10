@@ -44,6 +44,7 @@ public class OnScaleActions : MonoBehaviour, Interactor
 
     public IEnumerator CannotEnter()
     {
+        AudioManager.Instance.PlaySound("uiInterface", 0.5f); // feedback de que no se puede
         EnableOutline();
         outline.OutlineColor = Color.red;
         yield return new WaitForSeconds(0.5f);

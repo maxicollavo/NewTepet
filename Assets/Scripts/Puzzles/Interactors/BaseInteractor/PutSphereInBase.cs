@@ -67,6 +67,7 @@ public class PutSphereInBase : MonoBehaviour, Interactor
     }
     private IEnumerator CannotPick()
     {
+        AudioManager.Instance.PlaySound("uiInterface", 0.5f); // feedback de que no se puede
         EnableOutline();
         var originalColor = outline.OutlineColor;
         outline.OutlineColor = Color.red;

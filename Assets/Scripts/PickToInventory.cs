@@ -123,6 +123,7 @@ public class PickToInventory : MonoBehaviour, Interactor
 
     private IEnumerator CannotPick()
     {
+        AudioManager.Instance.PlaySound("uiInterface", 0.5f); // feedback de que no se puede
         EnableOutline();
         outline.OutlineColor = Color.red;
         yield return new WaitForSeconds(0.5f);

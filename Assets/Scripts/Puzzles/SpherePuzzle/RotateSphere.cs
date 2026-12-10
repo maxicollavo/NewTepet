@@ -418,6 +418,7 @@ public class RotateSphere : MonoBehaviour, Interactor
         }
         else
         {
+            AudioManager.Instance.PlaySound("Sonido Seco Magia", 0.7f); // error: la esfera se resetea
             StartCoroutine(FailedAttemptCoroutine());
         }
 

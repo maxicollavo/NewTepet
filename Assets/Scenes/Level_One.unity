@@ -203924,7 +203924,8 @@ Transform:
   m_LocalPosition: {x: 183.3332, y: 3.279382, z: 247.1124}
   m_LocalScale: {x: 0.013402201, y: 0.009708459, z: 0.019390255}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 666888719}
   m_Father: {fileID: 1264922020}
   m_LocalEulerAnglesHint: {x: -22.521, y: -69.639, z: 45.905}
 --- !u!1001 &266700924
@@ -223725,10 +223726,10 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 0.1
-  MaxDistance: 0.2
+  MinDistance: 0.2
+  MaxDistance: 7
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 1
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -257334,10 +257335,10 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 1.2
+  MinDistance: 0.5
+  MaxDistance: 4
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 1
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -327713,9 +327714,9 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 2
+  MaxDistance: 7
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 1
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -486142,6 +486143,11 @@ Transform:
   - {fileID: 3586830532768622853}
   m_Father: {fileID: 545438503}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 270}
+--- !u!4 &666888719 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4f10533137bf9fc4d8b720b6dbf9359a, type: 3}
+  m_PrefabInstance: {fileID: 2118361738}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &666957573
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -790718,10 +790724,10 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 0.1
-  MaxDistance: 0.2
+  MinDistance: 0.2
+  MaxDistance: 7
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 1
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -874952,9 +874958,9 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 2
+  MaxDistance: 7
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 1
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -1199669,7 +1199675,7 @@ MeshRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1532451486}
   m_Enabled: 1
-  m_CastShadows: 1
+  m_CastShadows: 0
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
   m_StaticShadowCaster: 0
@@ -1199683,7 +1199689,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 366ae33f1c503b348aab1a6a8d4ff432, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1216494,9 +1216500,9 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 2
+  MaxDistance: 7
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 1
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -1248153,10 +1248159,10 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 0
-  MinDistance: 1.6038132
-  MaxDistance: 18
+  MinDistance: 2
+  MaxDistance: 14
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 1
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -1354157,10 +1354163,10 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 0.1
-  MaxDistance: 0.2
+  MinDistance: 0.2
+  MaxDistance: 7
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 1
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -1376699,9 +1376705,9 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 2
+  MaxDistance: 7
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 1
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -1382394,7 +1382400,7 @@ MonoBehaviour:
   maxBounces: 128
   surfaceOffset: 0.01
   brilloGema: 4
-  luzGema: 2
+  gemaApagada: 0.15
   velocidadGema: 3
 --- !u!120 &1790634397
 LineRenderer:
@@ -1508479,10 +1508485,10 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 0.1
-  MaxDistance: 0.2
+  MinDistance: 0.2
+  MaxDistance: 7
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 1
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -1508774,10 +1508780,10 @@ AudioSource:
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 1.2
+  MinDistance: 0.5
+  MaxDistance: 4
   Pan2D: 0
-  rolloffMode: 0
+  rolloffMode: 1
   BypassEffects: 0
   BypassListenerEffects: 0
   BypassReverbZones: 0
@@ -1613816,47 +1613822,47 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 264929506}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 4f10533137bf9fc4d8b720b6dbf9359a, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.0010400643
+      value: 0.07760399
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4f10533137bf9fc4d8b720b6dbf9359a, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.0010400643
+      value: 0.053638507
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4f10533137bf9fc4d8b720b6dbf9359a, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.0010400643
+      value: 0.1071297
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4f10533137bf9fc4d8b720b6dbf9359a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 183.036
+      value: 0.04550612
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4f10533137bf9fc4d8b720b6dbf9359a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 4.517
+      value: 127.47834
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4f10533137bf9fc4d8b720b6dbf9359a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 247.113
+      value: 15.327842
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4f10533137bf9fc4d8b720b6dbf9359a, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.50000155
+      value: 0.7071069
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4f10533137bf9fc4d8b720b6dbf9359a, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.5
+      value: 0.7071067
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4f10533137bf9fc4d8b720b6dbf9359a, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.49999857
+      value: 0.0000016093254
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4f10533137bf9fc4d8b720b6dbf9359a, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.4999999
+      value: 0.00000046193605
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 4f10533137bf9fc4d8b720b6dbf9359a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -1662833,4 +1662839,3 @@ SceneRoots:
   - {fileID: 1790634400}
   - {fileID: 828965548}
   - {fileID: 634351603}
-  - {fileID: 2118361738}
