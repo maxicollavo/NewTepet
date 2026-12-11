@@ -10,7 +10,7 @@ public class HieroglyphCurveTracker : MonoBehaviour
     [SerializeField] private Camera playerCamera;
     [SerializeField] private bool useScreenCenter = false;
     [SerializeField] private float maxInteractDistance = 5f;
-    [SerializeField] private float lateralTolerance = 0.05f;
+    [SerializeField] private float lateralTolerance = 0.08f;
     [SerializeField] private float startPointRadius = 0.08f; // Radio alrededor del primer waypoint para poder empezar
     [SerializeField] private LayerMask interactLayer = ~0;
 
@@ -112,46 +112,30 @@ public class HieroglyphCurveTracker : MonoBehaviour
     {
         startPos = waypoints[0].position;
 
-        Vector3 screenPoint = useScreenCenter
-            ? new Vector3(Screen.width * 0.5f, Screen.height * 0.5f, 0f)
-            : Input.mousePosition;
-
-        Ray ray = playerCamera.ScreenPointToRay(screenPoint);
-
-        if (!Physics.Raycast(ray, out RaycastHit hit, maxInteractDistance, interactLayer))
-            return false;
-
-        if (hit.collider.gameObject != gameObject && !hit.collider.transform.IsChildOf(transform))
+        if (!TryRaycastSelf(out Vector3 hitPoint))
             return false;
 
         // Solo arranca si el clic cae dentro de startPointRadius alrededor de waypoints[0]
-        float distToStart = Vector3.Distance(hit.point, waypoints[0].position);
+        float distToStart = Vector3.Distance(hitPoint, waypoints[0].position);
         return distToStart <= startPointRadius;
     }
 
-    private bool TryGetValidHit(out RaycastHit hit, out Vector3 closestPointOnSegment, out int bestSegment, out float bestT, out float bestDist)
+    private bool TryGetValidHit(out RaycastHit dummyHit, out Vector3 closestPointOnSegment, out int bestSegment, out float bestT, out float bestDist)
     {
+        dummyHit = default;
         closestPointOnSegment = Vector3.zero;
         bestSegment = currentSegment;
         bestT = 0f;
         bestDist = float.MaxValue;
 
-        Vector3 screenPoint = useScreenCenter
-            ? new Vector3(Screen.width * 0.5f, Screen.height * 0.5f, 0f)
-            : Input.mousePosition;
-
-        Ray ray = playerCamera.ScreenPointToRay(screenPoint);
-        Debug.DrawRay(ray.origin, ray.direction * maxInteractDistance, isDragging ? Color.green : Color.red);
-
-        if (!Physics.Raycast(ray, out hit, maxInteractDistance, interactLayer))
+        if (!TryRaycastSelf(out Vector3 hitPoint))
             return false;
 
-        if (hit.collider.gameObject != gameObject && !hit.collider.transform.IsChildOf(transform))
-            return false;
+        // Permite retroceder 1 tramo por micro-ajustes del mouse y avanzar hasta 3 tramos en curvas con puntos cercanos
+        int minSegmentToCheck = Mathf.Max(0, currentSegment - 1);
+        int maxSegmentToCheck = Mathf.Min(currentSegment + 3, waypoints.Length - 2);
 
-        int maxSegmentToCheck = Mathf.Min(currentSegment + 1, waypoints.Length - 2);
-
-        for (int seg = currentSegment; seg <= maxSegmentToCheck; seg++)
+        for (int seg = minSegmentToCheck; seg <= maxSegmentToCheck; seg++)
         {
             Vector3 a = waypoints[seg].position;
             Vector3 b = waypoints[seg + 1].position;
@@ -159,9 +143,9 @@ public class HieroglyphCurveTracker : MonoBehaviour
             float sqrLen = ab.sqrMagnitude;
             if (sqrLen < 0.00001f) continue;
 
-            float segT = Mathf.Clamp01(Vector3.Dot(hit.point - a, ab) / sqrLen);
+            float segT = Mathf.Clamp01(Vector3.Dot(hitPoint - a, ab) / sqrLen);
             Vector3 pointOnSeg = a + ab * segT;
-            float d = Vector3.Distance(hit.point, pointOnSeg);
+            float d = Vector3.Distance(hitPoint, pointOnSeg);
 
             if (d < bestDist)
             {
@@ -173,6 +157,49 @@ public class HieroglyphCurveTracker : MonoBehaviour
         }
 
         return bestDist <= lateralTolerance;
+    }
+
+    private bool TryRaycastSelf(out Vector3 hitPoint)
+    {
+        hitPoint = Vector3.zero;
+
+        Vector3 screenPoint = useScreenCenter
+            ? new Vector3(Screen.width * 0.5f, Screen.height * 0.5f, 0f)
+            : Input.mousePosition;
+
+        Ray ray = playerCamera.ScreenPointToRay(screenPoint);
+        Debug.DrawRay(ray.origin, ray.direction * maxInteractDistance, isDragging ? Color.green : Color.red);
+
+        // 1. Intenta golpear directamente el collider de este jeroglífico (ignorando otros colliders en el medio)
+        RaycastHit[] hits = Physics.RaycastAll(ray, maxInteractDistance, interactLayer);
+        float closestSelfDist = float.MaxValue;
+        bool foundSelf = false;
+
+        for (int i = 0; i < hits.Length; i++)
+        {
+            Transform hitTr = hits[i].collider.transform;
+            if (hitTr == transform || hitTr.IsChildOf(transform))
+            {
+                if (hits[i].distance < closestSelfDist)
+                {
+                    closestSelfDist = hits[i].distance;
+                    hitPoint = hits[i].point;
+                    foundSelf = true;
+                }
+            }
+        }
+
+        if (foundSelf) return true;
+
+        // 2. Fallback: plano mirando hacia la cámara en la profundidad exacta de waypoints[0]
+        Plane curvePlane = new Plane(-playerCamera.transform.forward, waypoints[0].position);
+        if (curvePlane.Raycast(ray, out float enter) && enter <= maxInteractDistance)
+        {
+            hitPoint = ray.GetPoint(enter);
+            return true;
+        }
+
+        return false;
     }
 
     private void SetDragging(bool state)
@@ -195,7 +222,6 @@ public class HieroglyphCurveTracker : MonoBehaviour
         SetDragging(false);
         currentProgress = 1f;
         OnProgressUpdated?.Invoke(1f, waypoints[waypoints.Length - 1].position);
-        if (showDebugLogs) Debug.Log("[Jeroglífico] ¡COMPLETADO AL 100%!");
         OnCompleted?.Invoke();
     }
 
