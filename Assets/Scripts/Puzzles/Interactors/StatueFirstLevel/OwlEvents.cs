@@ -10,12 +10,16 @@ public class OwlEvents : MonoBehaviour
 
     [SerializeField] private bool isFirstWinPos;
     [SerializeField] private int winningPosition;
-    private int currentPosition = -1;
+    [SerializeField] private int firstInteractPosition = 0;
 
+    private int currentPosition = -1;
     private bool firstInteract = true;
 
     public bool IsInWinningPosition()
     {
+        if (firstInteract && isFirstWinPos)
+            return true;
+
         return currentPosition == winningPosition;
     }
 
@@ -23,12 +27,8 @@ public class OwlEvents : MonoBehaviour
     {
         if (firstInteract)
         {
-            if (isFirstWinPos)
-            {
-                currentPosition = 0;
-                AnimFinishAction?.Invoke(this, currentPosition);
-            }
-
+            currentPosition = firstInteractPosition;
+            AnimFinishAction?.Invoke(this, currentPosition);
             firstInteract = false;
         }
 
@@ -42,6 +42,7 @@ public class OwlEvents : MonoBehaviour
     public void FirstCallback()
     {
         Debug.Log("Se llama al primer callback");
+        firstInteract = false;
         currentPosition = 0;
         AnimFinishAction?.Invoke(this, currentPosition);
     }
@@ -49,6 +50,7 @@ public class OwlEvents : MonoBehaviour
     public void SecondCallback()
     {
         Debug.Log("Se llama al segundo callback");
+        firstInteract = false;
         currentPosition = 1;
         AnimFinishAction?.Invoke(this, currentPosition);
     }
