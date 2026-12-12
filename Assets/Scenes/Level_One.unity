@@ -7980,6 +7980,7 @@ MonoBehaviour:
   catOnWin: {fileID: 0}
   isFirstWinPos: 0
   winningPosition: 0
+  firstInteractPosition: 0
 --- !u!95 &23459882
 Animator:
   serializedVersion: 7
@@ -379173,6 +379174,7 @@ MonoBehaviour:
   catOnWin: {fileID: 0}
   isFirstWinPos: 0
   winningPosition: 1
+  firstInteractPosition: 0
 --- !u!95 &499858079
 Animator:
   serializedVersion: 7
@@ -1328729,6 +1328731,7 @@ MonoBehaviour:
   catOnWin: {fileID: 1568559294}
   isFirstWinPos: 0
   winningPosition: 1
+  firstInteractPosition: 0
 --- !u!1 &1726563004
 GameObject:
   m_ObjectHideFlags: 0
@@ -1521276,6 +1521279,7 @@ MonoBehaviour:
   catOnWin: {fileID: 0}
   isFirstWinPos: 1
   winningPosition: 0
+  firstInteractPosition: 0
 --- !u!1001 &1977824717
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1649648,9 +1649652,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   manager: {fileID: 743845145}
   hieroManager: {fileID: 0}
-  catOnWin: {fileID: 0}
+  catOnWin: {fileID: 1568559294}
   isFirstWinPos: 0
-  winningPosition: 0
+  winningPosition: 1
+  firstInteractPosition: 0
 --- !u!4 &5429178224338408093
 Transform:
   m_ObjectHideFlags: 0
