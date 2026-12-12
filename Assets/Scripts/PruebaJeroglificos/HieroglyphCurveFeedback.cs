@@ -18,9 +18,11 @@ public class HieroglyphCurveFeedback : MonoBehaviour
     [SerializeField] private AudioClip completeClip;
 
     private Material instanceMaterial;
+    private Vector3 startWorldPos;
 
     private static readonly int StartPosID = Shader.PropertyToID("_StartPosition");
     private static readonly int TipPosID = Shader.PropertyToID("_TipPosition");
+    private static readonly int ProgressID = Shader.PropertyToID("_Progress");
     private static readonly int CompletedID = Shader.PropertyToID("_IsCompleted");
 
     private void Awake()
@@ -28,18 +30,16 @@ public class HieroglyphCurveFeedback : MonoBehaviour
         if (tracker == null) tracker = GetComponent<HieroglyphCurveTracker>();
         if (targetMeshRenderer == null) targetMeshRenderer = GetComponent<MeshRenderer>();
 
+        startWorldPos = (waypoints != null && waypoints.Length > 0 && waypoints[0] != null)
+            ? waypoints[0].position
+            : transform.position;
+
         if (targetMeshRenderer != null)
         {
-            // Crea una instancia del material solo para esta pieza (no afecta a las demás)
             instanceMaterial = targetMeshRenderer.material;
-
-            if (waypoints != null && waypoints.Length > 0)
-            {
-                Vector3 startPos = waypoints[0].position;
-                instanceMaterial.SetVector(StartPosID, startPos);
-                instanceMaterial.SetVector(TipPosID, startPos);
-            }
-
+            instanceMaterial.SetVector(StartPosID, startWorldPos);
+            instanceMaterial.SetVector(TipPosID, startWorldPos);
+            instanceMaterial.SetFloat(ProgressID, 0f);
             instanceMaterial.SetFloat(CompletedID, 0f);
         }
 
@@ -67,7 +67,9 @@ public class HieroglyphCurveFeedback : MonoBehaviour
     {
         if (instanceMaterial != null)
         {
+            instanceMaterial.SetVector(StartPosID, startWorldPos);
             instanceMaterial.SetVector(TipPosID, tipWorldPos);
+            instanceMaterial.SetFloat(ProgressID, progress);
         }
 
         if (tipVfxTransform != null)
@@ -99,6 +101,7 @@ public class HieroglyphCurveFeedback : MonoBehaviour
     {
         if (instanceMaterial != null)
         {
+            instanceMaterial.SetFloat(ProgressID, 1f);
             instanceMaterial.SetFloat(CompletedID, 1f);
         }
 
