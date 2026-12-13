@@ -8,8 +8,10 @@ public class OwlManager : MonoBehaviour
     public class OwlPathEntry
     {
         public OwlEvents owl;
-        public GameObject objetoPos0; // Se enciende cuando el búho queda en pos == 0 (FirstCallback)
-        public GameObject objetoPos1; // Se enciende cuando el búho queda en pos == 1 (SecondCallback)
+        public GameObject objetoPos0;
+        public TrackerManager trackerManagerPos0;
+        public GameObject objetoPos1;
+        public TrackerManager trackerManagerPos1;
     }
 
     [SerializeField] private List<OwlPathEntry> owls = new List<OwlPathEntry>();
@@ -49,8 +51,8 @@ public class OwlManager : MonoBehaviour
         {
             if (entry.owl == events)
             {
-                if (entry.objetoPos0 != null) entry.objetoPos0.SetActive(pos == 0);
-                if (entry.objetoPos1 != null) entry.objetoPos1.SetActive(pos == 1);
+                if (entry.objetoPos0 != null && !entry.trackerManagerPos0.HasWon) entry.objetoPos0.SetActive(pos == 0);
+                if (entry.objetoPos1 != null && !entry.trackerManagerPos1.HasWon) entry.objetoPos1.SetActive(pos == 1);
                 break;
             }
         }
