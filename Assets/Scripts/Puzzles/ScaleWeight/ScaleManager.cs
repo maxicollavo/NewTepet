@@ -40,5 +40,6 @@ public class ScaleManager : MonoBehaviour
             ObjectCreator.Instance.InstantiateObject(PickedObjData.Instance.CurrentPickedObj, rightSpawnPos[UnityEngine.Random.Range(1, rightSpawnPos.Length)].position, plate);
         }
         PickedObjData.Instance.MarkAsThrowed(PickedObjData.Instance.CurrentPickedObj, true);
+        AudioManager.Instance.PlaySound("BalanzaApoyar", 0.7f); // objeto apoyado en el plato
     }
 }

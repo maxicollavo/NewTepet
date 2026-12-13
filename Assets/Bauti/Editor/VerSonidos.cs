@@ -214,4 +214,100 @@ public static class VerSonidos
         System.IO.File.WriteAllText("ver_trazos.txt", sb.ToString());
         Debug.Log("[Escarabajos] ver_trazos.txt");
     }
+
+    [MenuItem("Tepet/zz Ver config de luces URP")]
+    static void VerURP()
+    {
+        var sb = new System.Text.StringBuilder();
+        var rp = UnityEngine.Rendering.GraphicsSettings.defaultRenderPipeline;
+        var q = QualitySettings.renderPipeline;
+        sb.AppendLine("default=" + (rp ? AssetDatabase.GetAssetPath(rp) : "-") + " quality=" + (q ? AssetDatabase.GetAssetPath(q) : "-") + " nivel=" + QualitySettings.names[QualitySettings.GetQualityLevel()]);
+        var urp = (q ? q : rp) as UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset;
+        if (urp)
+        {
+            var so = new SerializedObject(urp);
+            foreach (var n in new[] { "m_AdditionalLightsRenderingMode", "m_AdditionalLightsPerObjectLimit", "m_AdditionalLightShadowsSupported", "m_ShadowDistance", "m_ShadowCascadeCount", "m_Cascade2Split", "m_Cascade4Split", "m_AdditionalLightsShadowmapResolution", "m_MainLightRenderingMode", "m_SoftShadowsSupported", "m_ShadowDepthBias", "m_ShadowNormalBias" })
+            {
+                var pr = so.FindProperty(n);
+                sb.AppendLine($"  {n} = {(pr == null ? "?" : pr.propertyType == SerializedPropertyType.Float ? pr.floatValue.ToString() : pr.propertyType == SerializedPropertyType.Boolean ? pr.boolValue.ToString() : pr.propertyType == SerializedPropertyType.Vector3 ? pr.vector3Value.ToString() : pr.intValue.ToString())}");
+            }
+            var rl = so.FindProperty("m_RendererDataList");
+            for (int i = 0; i < rl.arraySize; i++)
+            {
+                var rd = rl.GetArrayElementAtIndex(i).objectReferenceValue;
+                if (!rd) continue;
+                var rso = new SerializedObject(rd);
+                var rm = rso.FindProperty("m_RenderingMode");
+                sb.AppendLine($"  renderer {i}: {AssetDatabase.GetAssetPath(rd)} renderingMode={(rm != null ? rm.intValue.ToString() : "?")} (0=Forward,1=Deferred,2=Forward+)");
+            }
+        }
+        // luces cerca de la camara de la escena
+        var cam = SceneView.lastActiveSceneView ? SceneView.lastActiveSceneView.camera : null;
+        int count = 0;
+        foreach (var l in Object.FindObjectsByType<Light>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+        {
+            if (l.type == LightType.Directional) { sb.AppendLine($"DIR {Ruta(l.transform)} int={l.intensity} shadows={l.shadows}"); continue; }
+            count++;
+        }
+        sb.AppendLine("luces puntuales/spot activas en la escena: " + count);
+        System.IO.File.WriteAllText("ver_trazos.txt", sb.ToString());
+        Debug.Log("[URP] ver_trazos.txt");
+    }
+
+    [MenuItem("Tepet/zz Pasar render a Forward+")]
+    static void ForwardPlus()
+    {
+        var urp = UnityEngine.Rendering.GraphicsSettings.defaultRenderPipeline as UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset;
+        var rl = new SerializedObject(urp).FindProperty("m_RendererDataList");
+        for (int i = 0; i < rl.arraySize; i++)
+        {
+            var rd = rl.GetArrayElementAtIndex(i).objectReferenceValue;
+            if (!rd) continue;
+            var so = new SerializedObject(rd);
+            so.FindProperty("m_RenderingMode").intValue = 2; // Forward+
+            so.ApplyModifiedProperties();
+            EditorUtility.SetDirty(rd);
+        }
+        AssetDatabase.SaveAssets();
+        Debug.Log("[URP] renderer en Forward+");
+    }
+
+    [MenuItem("Tepet/zz Ver bordes de jeroglificos")]
+    static void VerBordes()
+    {
+        var sb = new System.Text.StringBuilder();
+        foreach (var tm in Object.FindObjectsByType<TrackerManager>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            sb.AppendLine("== " + Ruta(tm.transform));
+            Transform raiz = tm.transform.parent ? tm.transform.parent : tm.transform;
+            foreach (var r in raiz.GetComponentsInChildren<Renderer>(true))
+            {
+                if (r is ParticleSystemRenderer || r is LineRenderer || r is TrailRenderer) continue;
+                string mats = string.Join(", ", System.Array.ConvertAll(r.sharedMaterials, m => m ? m.name + "[" + m.shader.name + "]" : "NULL"));
+                sb.AppendLine($"   {(r.gameObject.activeInHierarchy ? "act" : "OFF")}{(r.enabled ? "" : " deshab")} {Ruta(r.transform).Replace(Ruta(raiz) + "/", "")} | {mats}");
+            }
+        }
+        System.IO.File.WriteAllText("ver_trazos.txt", sb.ToString());
+        Debug.Log("[Bordes] ver_trazos.txt");
+    }
+
+    [MenuItem("Tepet/zz Poner borde dorado a Bastones")]
+    static void BordeBastones()
+    {
+        Material gold = null;
+        foreach (var r in Object.FindObjectsByType<MeshRenderer>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            if (r.name == "CirculoFigure" && r.sharedMaterials.Length > 0 && r.sharedMaterials[0] && r.sharedMaterials[0].name == "Gold") { gold = r.sharedMaterials[0]; break; }
+        if (!gold) { Debug.LogError("No encontre el material Gold"); return; }
+        foreach (var r in Object.FindObjectsByType<MeshRenderer>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            if (r.name == "BastonesFigure")
+            {
+                var ms = r.sharedMaterials;
+                Debug.Log("[Bastones] antes: " + ms[0].name + " -> Gold (" + Ruta(r.transform) + ")");
+                Undo.RecordObject(r, "Borde dorado");
+                ms[0] = gold; r.sharedMaterials = ms;
+                EditorUtility.SetDirty(r);
+            }
+        UnityEditor.SceneManagement.EditorSceneManager.MarkAllScenesDirty();
+        UnityEditor.SceneManagement.EditorSceneManager.SaveOpenScenes();
+    }
 }

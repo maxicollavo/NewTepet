@@ -74,6 +74,7 @@ public class Torch : MonoBehaviour, Interactor
         CanInteract = false;
         isUpsideDown = !isUpsideDown;
         SendAction();
+        AudioManager.Instance.PlaySound("AntorchaGira", 0.6f); // la antorcha gira
 
         float animDuration = anim.runtimeAnimatorController.animationClips[0].length;
 

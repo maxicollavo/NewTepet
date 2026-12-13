@@ -63,6 +63,7 @@ public class PutSphereInBase : MonoBehaviour, Interactor
         DisableOutline();
         yield return new WaitForSeconds(0.5f);
         sphere.gameObject.SetActive(true);
+        AudioManager.Instance.PlaySound("EsferaEncaja", 0.9f); // la esfera encaja en la base
         sphereInHand.gameObject.SetActive(false);
     }
     private IEnumerator CannotPick()

@@ -408,6 +408,7 @@ public class RotateSphere : MonoBehaviour, Interactor
             currentImageIndex++;
             fillCounter++;
             particle.Play();
+            AudioManager.Instance.PlaySound("EsferaAcierto", 0.7f); // acierto
 
             if (currentImageIndex >= winImagePoints.Length)
             {

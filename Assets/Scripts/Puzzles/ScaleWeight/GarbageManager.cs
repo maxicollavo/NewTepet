@@ -30,5 +30,6 @@ public class GarbageManager : MonoBehaviour
 
         ObjectCreator.Instance.InstantiateObject(PickedObjData.Instance.CurrentPickedObj, spawnPoint.position, Plate.None);
         PickedObjData.Instance.MarkAsThrowed(PickedObjData.Instance.CurrentPickedObj, true);
+        AudioManager.Instance.PlaySound("BalanzaApoyar", 0.6f); // objeto descartado
     }
 }
