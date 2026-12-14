@@ -8,11 +8,16 @@ public class PuzzleInteractor : MonoBehaviour, Interactor
     [HideInInspector]
     public Outline outline;
 
+    private void Awake()
+    {
+        if (outline == null)
+            outline = GetComponent<Outline>();
+    }
+
     private void Start()
     {
-        if (outline == null) outline = GetComponent<Outline>();
-
-        outline.enabled = false;
+        if (outline != null)
+            outline.enabled = false;
     }
 
     public void Interact()
@@ -27,20 +32,24 @@ public class PuzzleInteractor : MonoBehaviour, Interactor
 
     public void DisableOutline()
     {
-        outline.enabled = false;
+        if (outline != null)
+            outline.enabled = false;
 
-        UIManager.Instance.ChangeCursor(false);
+        if (UIManager.Instance != null)
+            UIManager.Instance.ChangeCursor(false);
     }
 
     public void EnableOutline()
     {
-        outline.enabled = true;
+        if (outline != null)
+            outline.enabled = true;
     }
 
     public void Aiming()
     {
         EnableOutline();
 
-        UIManager.Instance.ChangeCursor(true);
+        if (UIManager.Instance != null)
+            UIManager.Instance.ChangeCursor(true);
     }
 }
