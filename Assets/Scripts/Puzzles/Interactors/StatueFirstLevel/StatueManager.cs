@@ -9,8 +9,10 @@ public class StatueManager : MonoBehaviour
     public Action<StatueManager, int> SetNodes;
 
     [Header("Objetos de jeroglífico a encender")]
-    [SerializeField] private GameObject jeroglificoDerecho;   // pos == 0 (FirstCallback)
-    [SerializeField] private GameObject jeroglificoIzquierdo; // pos == 1 (SecondCallback)
+    [SerializeField] private GameObject firstHieroglyphic;
+    [SerializeField] private TrackerManager firstTracker;
+    [SerializeField] private GameObject secondHieroglyphic;
+    [SerializeField] private TrackerManager secondTracker;
 
     [SerializeField] Animator anim;
     [SerializeField] BoxCollider coll;
@@ -42,8 +44,8 @@ public class StatueManager : MonoBehaviour
             lights.SetActive(false);
 
         // Ambos apagados al empezar
-        if (jeroglificoDerecho != null) jeroglificoDerecho.SetActive(false);
-        if (jeroglificoIzquierdo != null) jeroglificoIzquierdo.SetActive(false);
+        if (firstHieroglyphic != null) firstHieroglyphic.SetActive(false);
+        if (secondHieroglyphic != null) secondHieroglyphic.SetActive(false);
     }
 
     private void OnDestroy()
@@ -80,14 +82,14 @@ public class StatueManager : MonoBehaviour
 
         light.intensity = targetIntensity;
 
-        // Enciende el objeto correspondiente y apaga el otro
-        if (jeroglificoDerecho != null)
-            jeroglificoDerecho.SetActive(owlPos == 0);
+        bool firstWon = firstTracker != null && firstTracker.HasWon;
+        bool secondWon = secondTracker != null && secondTracker.HasWon;
 
-        if (jeroglificoIzquierdo != null)
-            jeroglificoIzquierdo.SetActive(owlPos == 1);
+        if (firstHieroglyphic != null)
+            firstHieroglyphic.SetActive(firstWon || owlPos == 0);
 
-        SetNodes?.Invoke(this, owlPos);
+        if (secondHieroglyphic != null)
+            secondHieroglyphic.SetActive(secondWon || owlPos == 1);
     }
 
     private void OnStatueInteract(StatueInteractor interactor)

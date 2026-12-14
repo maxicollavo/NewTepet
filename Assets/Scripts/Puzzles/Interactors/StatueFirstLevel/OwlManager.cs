@@ -8,10 +8,6 @@ public class OwlManager : MonoBehaviour
     public class OwlPathEntry
     {
         public OwlEvents owl;
-        public GameObject objetoPos0;
-        public TrackerManager trackerManagerPos0;
-        public GameObject objetoPos1;
-        public TrackerManager trackerManagerPos1;
     }
 
     [SerializeField] private List<OwlPathEntry> owls = new List<OwlPathEntry>();
@@ -26,12 +22,8 @@ public class OwlManager : MonoBehaviour
         {
             if (entry.owl == null) continue;
 
-            entry.owl.AnimFinishAction += OnAnimFinish;
+            entry.owl.AnimFinishAction += CheckWinOnAnimFinish;
             owlStates[entry.owl] = false;
-
-            // Ambos apagados al inicio
-            if (entry.objetoPos0 != null) entry.objetoPos0.SetActive(false);
-            if (entry.objetoPos1 != null) entry.objetoPos1.SetActive(false);
         }
     }
 
@@ -40,23 +32,12 @@ public class OwlManager : MonoBehaviour
         foreach (var entry in owls)
         {
             if (entry.owl != null)
-                entry.owl.AnimFinishAction -= OnAnimFinish;
+                entry.owl.AnimFinishAction -= CheckWinOnAnimFinish;
         }
     }
 
-    private void OnAnimFinish(OwlEvents events, int pos)
+    private void CheckWinOnAnimFinish(OwlEvents events, int pos)
     {
-        // Enciende el objeto correspondiente a la posición de ese búho y apaga el otro
-        foreach (var entry in owls)
-        {
-            if (entry.owl == events)
-            {
-                if (entry.objetoPos0 != null && !entry.trackerManagerPos0.HasWon) entry.objetoPos0.SetActive(pos == 0);
-                if (entry.objetoPos1 != null && !entry.trackerManagerPos1.HasWon) entry.objetoPos1.SetActive(pos == 1);
-                break;
-            }
-        }
-
         // Chequeo original de victoria de todos los búhos
         bool allOwlsCorrect = true;
         foreach (var entry in owls)
