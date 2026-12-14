@@ -13,10 +13,9 @@ public class TrackerManager : MonoBehaviour
     [Header("Trail")]
     public FollowMouseClick trail;
 
-    [Header("Interactor")]
-    [SerializeField] private GameObject interactor;
-    private BoxCollider interactorCollider;
-    private PuzzleInteractor puzzleInteractor;
+    [Header("Interactors (1 o 2)")]
+    [SerializeField] private List<PuzzleInteractor> interactors = new List<PuzzleInteractor>();
+    private readonly List<BoxCollider> interactorColliders = new List<BoxCollider>();
 
     [Header("State")]
     public bool OnPuzzle { get; private set; }
@@ -37,13 +36,22 @@ public class TrackerManager : MonoBehaviour
 
     private void Awake()
     {
-        puzzleInteractor = interactor.GetComponent<PuzzleInteractor>();
-        interactorCollider = interactor.GetComponent<BoxCollider>();
+        foreach (var puzzleInteractor in interactors)
+        {
+            if (puzzleInteractor == null) continue;
+
+            if (puzzleInteractor.TryGetComponent(out BoxCollider col))
+                interactorColliders.Add(col);
+        }
     }
 
     private void Start()
     {
-        puzzleInteractor.PuzzleAction += OnPuzzleMethod;
+        foreach (var puzzleInteractor in interactors)
+        {
+            if (puzzleInteractor != null)
+                puzzleInteractor.PuzzleAction += OnPuzzleMethod;
+        }
 
         if (hieroglyficManager != null)
             hieroglyficManager.OnWinAction += OnWinMethod;
@@ -62,8 +70,11 @@ public class TrackerManager : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (puzzleInteractor != null)
-            puzzleInteractor.PuzzleAction -= OnPuzzleMethod;
+        foreach (var puzzleInteractor in interactors)
+        {
+            if (puzzleInteractor != null)
+                puzzleInteractor.PuzzleAction -= OnPuzzleMethod;
+        }
 
         if (hieroglyficManager != null)
             hieroglyficManager.OnWinAction -= OnWinMethod;
@@ -77,10 +88,7 @@ public class TrackerManager : MonoBehaviour
 
     private void OnWinMethod(HieroglyficManager manager)
     {
-        if (interactorCollider == null) return;
-        if (!interactorCollider.enabled) return;
-
-        interactorCollider.enabled = false;
+        SetInteractorsEnabled(false);
     }
 
     private void Update()
@@ -108,6 +116,24 @@ public class TrackerManager : MonoBehaviour
         }
     }
 
+    private void SetInteractorsEnabled(bool state)
+    {
+        foreach (var col in interactorColliders)
+        {
+            if (col != null)
+                col.enabled = state;
+        }
+    }
+
+    private void DisableAllOutlines()
+    {
+        foreach (var puzzleInteractor in interactors)
+        {
+            if (puzzleInteractor != null)
+                puzzleInteractor.DisableOutline();
+        }
+    }
+
     private void Executor(bool enterPuzzle, PuzzleInteractor interactorArg, bool onWin)
     {
         if (isTransitioning) return;
@@ -116,11 +142,8 @@ public class TrackerManager : MonoBehaviour
 
         if (enterPuzzle)
         {
-            if (interactorArg != null)
-                interactorArg.DisableOutline();
-
-            if (interactorCollider != null)
-                interactorCollider.enabled = false;
+            DisableAllOutlines();
+            SetInteractorsEnabled(false);
 
             StartCoroutine(EnterPuzzleCoroutine());
         }
@@ -178,8 +201,8 @@ public class TrackerManager : MonoBehaviour
 
         yield return new WaitForSeconds(.5f);
 
-        if (!hasWon && interactorCollider != null)
-            interactorCollider.enabled = true;
+        if (!hasWon)
+            SetInteractorsEnabled(true);
 
         NewEventManager.TriggerGameplay();
 
@@ -203,8 +226,7 @@ public class TrackerManager : MonoBehaviour
 
             Executor(false, null, true);
 
-            if (interactorCollider != null)
-                interactorCollider.enabled = false;
+            SetInteractorsEnabled(false);
 
             if (levelThreeOnWin != null)
                 levelThreeOnWin.CheckToUpdateCounter();

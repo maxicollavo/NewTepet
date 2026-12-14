@@ -54520,7 +54520,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 1.3978448, z: 0.95666254}
   m_Center: {x: 0, y: 0.62943447, z: -0.99391305}
@@ -142193,7 +142193,10 @@ MonoBehaviour:
   - {fileID: 1819911290}
   - {fileID: 1246058561}
   trail: {fileID: 1659457374}
-  interactor: {fileID: 490073782}
+  interactors:
+  - {fileID: 1819911294}
+  - {fileID: 1246058565}
+  - {fileID: 490073784}
   isTarget: 0
   subFloor: 1
   CM_PuzzleCamera: {fileID: 765418165}
@@ -320572,13 +320575,16 @@ MonoBehaviour:
   - {fileID: 1441817060}
   - {fileID: 1651933430}
   trail: {fileID: 503480414}
-  interactor: {fileID: 1875507304}
+  interactors:
+  - {fileID: 1441817064}
+  - {fileID: 1651933434}
+  - {fileID: 1875507306}
   isTarget: 0
   subFloor: 1
   CM_PuzzleCamera: {fileID: 1281594481}
   uiHieroglyph: {fileID: 9374200}
   hieroglyficManager: {fileID: 515309261}
-  levelThreeOnWin: {fileID: 0}
+  levelThreeOnWin: {fileID: 2030991085}
 --- !u!1001 &450428664
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -432801,7 +432807,7 @@ MonoBehaviour:
   requiredObj: 2
   sphereInHand: {fileID: 225548772}
   spherePivot: {fileID: 1837933543}
-  sphere: {fileID: 0}
+  sphere: {fileID: 1929306250}
 --- !u!114 &600306161
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -452380,6 +452386,8 @@ GameObject:
   - component: {fileID: 639330143}
   - component: {fileID: 639330142}
   - component: {fileID: 639330141}
+  - component: {fileID: 639330146}
+  - component: {fileID: 639330147}
   m_Layer: 0
   m_Name: Path_Left
   m_TagString: Untagged
@@ -452449,7 +452457,7 @@ MonoBehaviour:
   startPointRadius: 0.04
   interactLayer:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 0
   resetOnExit: 1
   decayOnRelease: 0
   decaySpeed: 0.8
@@ -452528,6 +452536,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 639330139}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &639330146
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 639330139}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 0
+  outlineColor: {r: 1, g: 0.98039216, b: 0.40392157, a: 1}
+  outlineWidth: 5
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
+--- !u!114 &639330147
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 639330139}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0fc392b04dff924c9902c491176e72c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outline: {fileID: 0}
 --- !u!1001 &640532167
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -477241,13 +477280,16 @@ MonoBehaviour:
   - {fileID: 639330142}
   - {fileID: 1308027848}
   trail: {fileID: 1980256478}
-  interactor: {fileID: 69962057}
+  interactors:
+  - {fileID: 639330147}
+  - {fileID: 1308027853}
+  - {fileID: 69962059}
   isTarget: 0
   subFloor: 1
   CM_PuzzleCamera: {fileID: 1427273969}
   uiHieroglyph: {fileID: 9374200}
   hieroglyficManager: {fileID: 515309261}
-  levelThreeOnWin: {fileID: 0}
+  levelThreeOnWin: {fileID: 2030991085}
 --- !u!1 &676862190
 GameObject:
   m_ObjectHideFlags: 0
@@ -492368,7 +492410,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae0800aa91f6bdc4db64a6ee3ac9c45f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  owls: []
+  owls:
+  - owl: {fileID: 23459881}
   hasWon: 0
   colliders:
   - {fileID: 114750840}
@@ -540751,6 +540794,8 @@ GameObject:
   - component: {fileID: 766316258}
   - component: {fileID: 766316257}
   - component: {fileID: 766316256}
+  - component: {fileID: 766316263}
+  - component: {fileID: 766316262}
   m_Layer: 0
   m_Name: Path
   m_TagString: Untagged
@@ -540819,7 +540864,7 @@ MonoBehaviour:
   startPointRadius: 0.1
   interactLayer:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 0
   resetOnExit: 1
   decayOnRelease: 0
   decaySpeed: 0.8
@@ -540913,6 +540958,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1052995252}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: -2.058}
+--- !u!114 &766316262
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 766316255}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0fc392b04dff924c9902c491176e72c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outline: {fileID: 0}
+--- !u!114 &766316263
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 766316255}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 0
+  outlineColor: {r: 1, g: 0.98039216, b: 0.40392157, a: 1}
+  outlineWidth: 5
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1 &766425623
 GameObject:
   m_ObjectHideFlags: 0
@@ -660360,7 +660436,7 @@ MonoBehaviour:
   curveTrackers:
   - {fileID: 6295617871455528443}
   trail: {fileID: 1945799478}
-  interactor: {fileID: 8879367954989411786}
+  interactors: []
   isTarget: 0
   subFloor: 0
   CM_PuzzleCamera: {fileID: 1720334937}
@@ -716767,6 +716843,8 @@ GameObject:
   - component: {fileID: 981494785}
   - component: {fileID: 981494789}
   - component: {fileID: 981494788}
+  - component: {fileID: 981494791}
+  - component: {fileID: 981494790}
   m_Layer: 0
   m_Name: Path_Right
   m_TagString: Untagged
@@ -716915,6 +716993,37 @@ MonoBehaviour:
   decaySpeed: 0.8
   showDebugLogs: 1
   currentProgress: 0
+--- !u!114 &981494790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 981494783}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0fc392b04dff924c9902c491176e72c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outline: {fileID: 0}
+--- !u!114 &981494791
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 981494783}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 0
+  outlineColor: {r: 1, g: 0.98039216, b: 0.40392157, a: 1}
+  outlineWidth: 5
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1 &982001762 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 6c14f46d60ccabc4c9b162cf37107fda, type: 3}
@@ -921596,7 +921705,7 @@ Transform:
   m_GameObject: {fileID: 1243014340}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -1, z: -0, w: -0.0000057518473}
-  m_LocalPosition: {x: 180.1, y: 1.91, z: 142.9}
+  m_LocalPosition: {x: 172.81, y: 1.91, z: 255.58}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -921865,6 +921974,8 @@ GameObject:
   - component: {fileID: 1246058562}
   - component: {fileID: 1246058561}
   - component: {fileID: 1246058560}
+  - component: {fileID: 1246058566}
+  - component: {fileID: 1246058565}
   m_Layer: 0
   m_Name: Path_Right
   m_TagString: Untagged
@@ -922013,6 +922124,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1246058558}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1246058565
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1246058558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0fc392b04dff924c9902c491176e72c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outline: {fileID: 0}
+--- !u!114 &1246058566
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1246058558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 0
+  outlineColor: {r: 1, g: 0.98039216, b: 0.40392157, a: 1}
+  outlineWidth: 5
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1 &1246450028
 GameObject:
   m_ObjectHideFlags: 0
@@ -954276,7 +954418,9 @@ MonoBehaviour:
   curveTrackers:
   - {fileID: 6056072461549468944}
   trail: {fileID: 607195575}
-  interactor: {fileID: 1988356934740101199}
+  interactors:
+  - {fileID: 9043264696976161103}
+  - {fileID: 6056072461549468945}
   isTarget: 0
   subFloor: 0
   CM_PuzzleCamera: {fileID: 492572514}
@@ -976872,6 +977016,8 @@ GameObject:
   - component: {fileID: 1308027849}
   - component: {fileID: 1308027848}
   - component: {fileID: 1308027847}
+  - component: {fileID: 1308027852}
+  - component: {fileID: 1308027853}
   m_Layer: 0
   m_Name: Path_Right
   m_TagString: Untagged
@@ -976941,7 +977087,7 @@ MonoBehaviour:
   startPointRadius: 0.04
   interactLayer:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 0
   resetOnExit: 1
   decayOnRelease: 0
   decaySpeed: 0.8
@@ -977020,6 +977166,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1308027845}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1308027852
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1308027845}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 0
+  outlineColor: {r: 1, g: 0.98039216, b: 0.40392157, a: 1}
+  outlineWidth: 5
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
+--- !u!114 &1308027853
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1308027845}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0fc392b04dff924c9902c491176e72c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outline: {fileID: 0}
 --- !u!1 &1308398778
 GameObject:
   m_ObjectHideFlags: 0
@@ -1101354,6 +1101531,8 @@ GameObject:
   - component: {fileID: 1441817061}
   - component: {fileID: 1441817060}
   - component: {fileID: 1441817059}
+  - component: {fileID: 1441817065}
+  - component: {fileID: 1441817064}
   m_Layer: 0
   m_Name: Path_Left
   m_TagString: Untagged
@@ -1101423,7 +1101602,7 @@ MonoBehaviour:
   startPointRadius: 0.04
   interactLayer:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 0
   resetOnExit: 1
   decayOnRelease: 0
   decaySpeed: 0.8
@@ -1101502,6 +1101681,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1441817057}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1441817064
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1441817057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0fc392b04dff924c9902c491176e72c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outline: {fileID: 0}
+--- !u!114 &1441817065
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1441817057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 0
+  outlineColor: {r: 1, g: 0.98039216, b: 0.40392157, a: 1}
+  outlineWidth: 5
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!4 &1441876556 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 64580be5468cb894382d151e20fef450, type: 3}
@@ -1118525,6 +1118735,8 @@ GameObject:
   - component: {fileID: 1467632951}
   - component: {fileID: 1467632950}
   - component: {fileID: 1467632949}
+  - component: {fileID: 1467632955}
+  - component: {fileID: 1467632954}
   m_Layer: 0
   m_Name: Path_Left
   m_TagString: Untagged
@@ -1118594,7 +1118806,7 @@ MonoBehaviour:
   startPointRadius: 0.04
   interactLayer:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 0
   resetOnExit: 1
   decayOnRelease: 0
   decaySpeed: 0.8
@@ -1118673,6 +1118885,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1467632947}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1467632954
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1467632947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0fc392b04dff924c9902c491176e72c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outline: {fileID: 0}
+--- !u!114 &1467632955
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1467632947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 0
+  outlineColor: {r: 1, g: 0.98039216, b: 0.40392157, a: 1}
+  outlineWidth: 5
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!4 &1467642880 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 573e69de4f97b394089e2df38209c393, type: 3}
@@ -1161619,7 +1161862,9 @@ MonoBehaviour:
   curveTrackers:
   - {fileID: 8936658101228254503}
   trail: {fileID: 1541395869}
-  interactor: {fileID: 7170005331816191408}
+  interactors:
+  - {fileID: 8936658101228254505}
+  - {fileID: 9052607201489707363}
   isTarget: 1
   subFloor: 1
   CM_PuzzleCamera: {fileID: 1759190207}
@@ -1199513,7 +1199758,9 @@ MonoBehaviour:
   curveTrackers:
   - {fileID: 8241306707959491975}
   trail: {fileID: 1734029209}
-  interactor: {fileID: 8281560202596883430}
+  interactors:
+  - {fileID: 8241306707959491976}
+  - {fileID: 8281560202596883433}
   isTarget: 0
   subFloor: 1
   CM_PuzzleCamera: {fileID: 1037957247}
@@ -1234410,6 +1234657,8 @@ GameObject:
   - component: {fileID: 1651933431}
   - component: {fileID: 1651933430}
   - component: {fileID: 1651933429}
+  - component: {fileID: 1651933435}
+  - component: {fileID: 1651933434}
   m_Layer: 0
   m_Name: Path_Right
   m_TagString: Untagged
@@ -1234479,7 +1234728,7 @@ MonoBehaviour:
   startPointRadius: 0.04
   interactLayer:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 0
   resetOnExit: 1
   decayOnRelease: 0
   decaySpeed: 0.8
@@ -1234558,6 +1234807,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1651933427}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1651933434
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1651933427}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0fc392b04dff924c9902c491176e72c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outline: {fileID: 0}
+--- !u!114 &1651933435
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1651933427}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 0
+  outlineColor: {r: 1, g: 0.98039216, b: 0.40392157, a: 1}
+  outlineWidth: 5
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1001 &1652129966
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1263762,7 +1264042,9 @@ MonoBehaviour:
   curveTrackers:
   - {fileID: 766316257}
   trail: {fileID: 718777769}
-  interactor: {fileID: 393248263}
+  interactors:
+  - {fileID: 766316262}
+  - {fileID: 393248265}
   isTarget: 0
   subFloor: 1
   CM_PuzzleCamera: {fileID: 1875484024}
@@ -1277760,7 +1278042,10 @@ MonoBehaviour:
   - {fileID: 1467632950}
   - {fileID: 981494789}
   trail: {fileID: 1133599077}
-  interactor: {fileID: 530615173160620503}
+  interactors:
+  - {fileID: 7218595214893031826}
+  - {fileID: 1467632954}
+  - {fileID: 981494790}
   isTarget: 0
   subFloor: 1
   CM_PuzzleCamera: {fileID: 1048347115}
@@ -1357336,7 +1357621,9 @@ MonoBehaviour:
   curveTrackers:
   - {fileID: 9166346350108923191}
   trail: {fileID: 223863089}
-  interactor: {fileID: 9009476212814982771}
+  interactors:
+  - {fileID: 9009476212814982774}
+  - {fileID: 9166346350108923192}
   isTarget: 1
   subFloor: 1
   CM_PuzzleCamera: {fileID: 2130740518}
@@ -1368569,6 +1368856,8 @@ GameObject:
   - component: {fileID: 1819911291}
   - component: {fileID: 1819911290}
   - component: {fileID: 1819911289}
+  - component: {fileID: 1819911295}
+  - component: {fileID: 1819911294}
   m_Layer: 0
   m_Name: Path_Left
   m_TagString: Untagged
@@ -1368638,7 +1368927,7 @@ MonoBehaviour:
   startPointRadius: 0.04
   interactLayer:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 0
   resetOnExit: 1
   decayOnRelease: 0
   decaySpeed: 0.8
@@ -1368717,6 +1369006,37 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1819911287}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &1819911294
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1819911287}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0fc392b04dff924c9902c491176e72c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outline: {fileID: 0}
+--- !u!114 &1819911295
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1819911287}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 0
+  outlineColor: {r: 1, g: 0.98039216, b: 0.40392157, a: 1}
+  outlineWidth: 5
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1001 &1820579826
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1594952,7 +1595272,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 2.1449628, y: 2.781168, z: 1.5095636}
   m_Center: {x: -3.2467625, y: 2.4664934, z: -2.737224}
@@ -1601963,8 +1602283,8 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 5192f20c0dea9d74c8a056234447aaea, type: 2}
-  - {fileID: -2694458650218764184, guid: cd128dc61003f894683ce8991ca3c332, type: 3}
+  - {fileID: -905690159841262435, guid: b3fba15a329d3594cb9105c98e4a949c, type: 3}
+  - {fileID: -1580535799172915004, guid: 0608c60c6891bab4791dac40a8743755, type: 3}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1603218,6 +1603538,8 @@ GameObject:
   - component: {fileID: 8241306707959491973}
   - component: {fileID: 8241306707959491975}
   - component: {fileID: 8241306707959491974}
+  - component: {fileID: 8241306707959491977}
+  - component: {fileID: 8241306707959491976}
   m_Layer: 0
   m_Name: Path
   m_TagString: Untagged
@@ -1605976,6 +1606298,8 @@ GameObject:
   - component: {fileID: 6056072461549468942}
   - component: {fileID: 6056072461549468944}
   - component: {fileID: 6056072461549468943}
+  - component: {fileID: 6056072461549468946}
+  - component: {fileID: 6056072461549468945}
   m_Layer: 0
   m_Name: Path
   m_TagString: Untagged
@@ -1606051,12 +1606375,43 @@ MonoBehaviour:
   startPointRadius: 0.06
   interactLayer:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 0
   resetOnExit: 1
   decayOnRelease: 0
   decaySpeed: 0.8
   showDebugLogs: 1
   currentProgress: 0
+--- !u!114 &6056072461549468945
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6056072461549468941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0fc392b04dff924c9902c491176e72c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outline: {fileID: 0}
+--- !u!114 &6056072461549468946
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6056072461549468941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 0
+  outlineColor: {r: 1, g: 0.98039216, b: 0.40392157, a: 1}
+  outlineWidth: 5
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1 &6061907183347840665
 GameObject:
   m_ObjectHideFlags: 0
@@ -1606610,7 +1606965,7 @@ MonoBehaviour:
   startPointRadius: 0.017
   interactLayer:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 0
   resetOnExit: 1
   decayOnRelease: 0
   decaySpeed: 0.8
@@ -1614146,12 +1614501,43 @@ MonoBehaviour:
   startPointRadius: 0.1
   interactLayer:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 0
   resetOnExit: 1
   decayOnRelease: 0
   decaySpeed: 0.8
   showDebugLogs: 1
   currentProgress: 0
+--- !u!114 &8241306707959491976
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3832682685738543519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0fc392b04dff924c9902c491176e72c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outline: {fileID: 0}
+--- !u!114 &8241306707959491977
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3832682685738543519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 0
+  outlineColor: {r: 1, g: 0.98039216, b: 0.40392157, a: 1}
+  outlineWidth: 5
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!33 &8252194575796802675
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -1615516,6 +1615902,8 @@ GameObject:
   - component: {fileID: 8936658101228254503}
   - component: {fileID: 8936658101228254502}
   - component: {fileID: 8936658101228254504}
+  - component: {fileID: 8936658101228254506}
+  - component: {fileID: 8936658101228254505}
   m_Layer: 0
   m_Name: Path
   m_TagString: Untagged
@@ -1615578,7 +1615966,7 @@ MonoBehaviour:
   startPointRadius: 0.03
   interactLayer:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 0
   resetOnExit: 1
   decayOnRelease: 0
   decaySpeed: 0.8
@@ -1615605,6 +1615993,37 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 118.39804, y: 508.20352, z: 13.162964}
   m_Center: {x: -0.0078125, y: -0.000061035156, z: 0}
+--- !u!114 &8936658101228254505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8936658101228254501}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0fc392b04dff924c9902c491176e72c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outline: {fileID: 0}
+--- !u!114 &8936658101228254506
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8936658101228254501}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 0
+  outlineColor: {r: 1, g: 0.98039216, b: 0.40392157, a: 1}
+  outlineWidth: 5
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1001 &8969322926127371701
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1616067,6 +1616486,8 @@ GameObject:
   - component: {fileID: 9166346350108923189}
   - component: {fileID: 9166346350108923191}
   - component: {fileID: 9166346350108923190}
+  - component: {fileID: 9166346350108923193}
+  - component: {fileID: 9166346350108923192}
   m_Layer: 0
   m_Name: Path
   m_TagString: Untagged
@@ -1616201,12 +1616622,43 @@ MonoBehaviour:
   startPointRadius: 0.05
   interactLayer:
     serializedVersion: 2
-    m_Bits: 4194299
+    m_Bits: 0
   resetOnExit: 1
   decayOnRelease: 0
   decaySpeed: 0.8
   showDebugLogs: 1
   currentProgress: 0
+--- !u!114 &9166346350108923192
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9157943139585701177}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c0fc392b04dff924c9902c491176e72c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outline: {fileID: 0}
+--- !u!114 &9166346350108923193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9157943139585701177}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 0
+  outlineColor: {r: 1, g: 0.98039216, b: 0.40392157, a: 1}
+  outlineWidth: 5
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1 &9215231536521486231
 GameObject:
   m_ObjectHideFlags: 0
