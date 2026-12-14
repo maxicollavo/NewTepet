@@ -158,23 +158,23 @@ public class GameManager : MonoBehaviour
 
     void OnPuzzleMethod(bool requiresHand)
     {
-        SetGameplayElementsActive(false, requiresHand);
+        SetGameplayElementsActive(active: false, requiresHand: requiresHand, playInteractAnim: false);
         FPController.enabled = false;
     }
 
     void OnGameplayMethod()
     {
-        SetGameplayElementsActive(true, true);
+        SetGameplayElementsActive(active: true, requiresHand: true, playInteractAnim: true);
         FPController.enabled = true;
         NewEventManager.TriggerGameplay();
     }
 
-    private void SetGameplayElementsActive(bool active, bool requiresHand)
+    private void SetGameplayElementsActive(bool active, bool requiresHand, bool playInteractAnim)
     {
         crosshair.SetActive(active);
         hand.SetActive(requiresHand);
 
-        if (requiresHand && pyramidAnimations != null)
+        if (playInteractAnim && requiresHand && pyramidAnimations != null)
         {
             pyramidAnimations.PlayInteractAnimation();
         }

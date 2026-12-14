@@ -6,6 +6,13 @@ public class PyramidAnimations : MonoBehaviour
     [Header("State")]
     public bool isFloating = true;
 
+    [Header("Startup Delay")]
+    [Tooltip("Segundos que espera tras encenderse antes de empezar a flotar/rotar.")]
+    public float startDelay = 1.5f;
+
+    [Tooltip("Si está activo, usa tiempo real (útil si Time.timeScale es 0 durante una cinemática).")]
+    public bool useUnscaledTime = true;
+
     [Header("Idle Floating Settings")]
     [Tooltip("Speed of the up and down cycle")]
     public float frequency = 3f;
@@ -32,23 +39,77 @@ public class PyramidAnimations : MonoBehaviour
     private Quaternion initialLocalRotation;
     private float floatingFactor = 1f;
 
+    private bool canAnimate = false;
+    private float animTime = 0f;
+
     // Additive offset controlled by the interaction coroutine
     private Vector3 interactOffset = Vector3.zero;
     private Coroutine interactCoroutine;
-    void Start()
+    private Coroutine delayCoroutine;
+
+    void OnEnable()
     {
         initialLocalPosition = transform.localPosition;
         initialLocalRotation = transform.localRotation;
+        interactOffset = Vector3.zero;
+        animTime = 0f;
+        canAnimate = false;
+
+        if (delayCoroutine != null)
+        {
+            StopCoroutine(delayCoroutine);
+        }
+        delayCoroutine = StartCoroutine(EnableAnimationAfterDelay());
+    }
+
+    void OnDisable()
+    {
+        if (delayCoroutine != null)
+        {
+            StopCoroutine(delayCoroutine);
+            delayCoroutine = null;
+        }
+
+        if (interactCoroutine != null)
+        {
+            StopCoroutine(interactCoroutine);
+            interactCoroutine = null;
+        }
+
+        canAnimate = false;
+    }
+
+    private IEnumerator EnableAnimationAfterDelay()
+    {
+        if (startDelay > 0f)
+        {
+            if (useUnscaledTime)
+                yield return new WaitForSecondsRealtime(startDelay);
+            else
+                yield return new WaitForSeconds(startDelay);
+        }
+
+        // Refrescamos por si el Transform local cambió justo antes de empezar a animar
+        initialLocalPosition = transform.localPosition;
+        initialLocalRotation = transform.localRotation;
+        animTime = 0f;
+        canAnimate = true;
+        delayCoroutine = null;
     }
 
     void Update()
     {
+        if (!canAnimate) return;
+
+        float delta = useUnscaledTime ? Time.unscaledDeltaTime : Time.deltaTime;
+        animTime += delta;
+
         // 1. Smooth transition between floating (1) and resting (0)
         float targetFactor = isFloating ? 1f : 0f;
-        floatingFactor = Mathf.MoveTowards(floatingFactor, targetFactor, Time.deltaTime * transitionSmoothing);
+        floatingFactor = Mathf.MoveTowards(floatingFactor, targetFactor, delta * transitionSmoothing);
 
         // 2. Calculate vertical floating offset
-        float yFloatOffset = Mathf.Sin(Time.time * frequency) * amplitude * floatingFactor;
+        float yFloatOffset = Mathf.Sin(animTime * frequency) * amplitude * floatingFactor;
         Vector3 floatOffset = new Vector3(0f, yFloatOffset, 0f);
 
         // 3. Combine base position + current floating height + interaction forward thrust
@@ -57,18 +118,18 @@ public class PyramidAnimations : MonoBehaviour
         // 4. Rotation
         if (floatingFactor > 0.01f)
         {
-            transform.Rotate(Vector3.up, rotationSpeed * floatingFactor * Time.deltaTime, Space.Self);
+            transform.Rotate(Vector3.up, rotationSpeed * floatingFactor * delta, Space.Self);
         }
         else
         {
-            transform.localRotation = Quaternion.Slerp(transform.localRotation, initialLocalRotation, Time.deltaTime * transitionSmoothing);
+            transform.localRotation = Quaternion.Slerp(transform.localRotation, initialLocalRotation, delta * transitionSmoothing);
         }
     }
 
     // Call this method when the player interacts with an object
     public void PlayInteractAnimation()
     {
-        if (!gameObject.activeInHierarchy) return;
+        if (!gameObject.activeInHierarchy || !canAnimate) return;
 
         if (interactCoroutine != null)
         {
@@ -80,10 +141,12 @@ public class PyramidAnimations : MonoBehaviour
     private IEnumerator InteractRoutine()
     {
         float elapsed = 0f;
+        float delta;
 
         while (elapsed < interactDuration)
         {
-            elapsed += Time.deltaTime;
+            delta = useUnscaledTime ? Time.unscaledDeltaTime : Time.deltaTime;
+            elapsed += delta;
             float normalizedTime = Mathf.Clamp01(elapsed / interactDuration);
 
             // Mathf.Sin(normalizedTime * Mathf.PI) creates a smooth curve: 0 -> 1 -> 0

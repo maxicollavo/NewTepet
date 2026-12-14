@@ -284296,7 +284296,7 @@ MonoBehaviour:
   obeliskTransform: {fileID: 1658636689}
   shake: {fileID: 387398288}
   ObeliskMoveSound: {fileID: 1499635563}
-  sarcoInteract: {fileID: 919132147860408763}
+  buttonColl: {fileID: 612669121}
 --- !u!4 &402020733
 Transform:
   m_ObjectHideFlags: 0
@@ -440004,7 +440004,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 18.143208, y: 4.1258736, z: 18.143208}
   m_Center: {x: 0, y: 0.63155544, z: 0}
@@ -921962,7 +921962,7 @@ Transform:
   m_GameObject: {fileID: 1243014340}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -1, z: -0, w: -0.0000057518473}
-  m_LocalPosition: {x: 179.65, y: 1.91, z: 168.04}
+  m_LocalPosition: {x: 172.81, y: 1.91, z: 255.58}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1295536,8 +1295536,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pickManager: {fileID: 2093044618}
   pickPyramidTimeline: {fileID: 1730365006}
-  basePyramid: {fileID: 744491675}
-  door3DSound: {fileID: 802207771}
+  basePyramid: {fileID: 2052373359}
+  door3DSound: {fileID: 160834269}
 --- !u!1 &1730446002
 GameObject:
   m_ObjectHideFlags: 0
@@ -1603725,6 +1603725,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   isFloating: 1
+  startDelay: 1.5
+  useUnscaledTime: 1
   frequency: 2.5
   amplitude: 0.02
   transitionSmoothing: 5
@@ -1606261,7 +1606263,7 @@ MeshRenderer:
   m_RayTraceProcedural: 0
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
-  m_RenderingLayerMask: 2
+  m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: 283dc4177b7019f47a609e2d35affa5d, type: 2}
