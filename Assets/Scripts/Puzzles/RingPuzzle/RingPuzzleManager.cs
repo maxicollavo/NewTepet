@@ -33,6 +33,9 @@ public class RingPuzzleManager : MonoBehaviour
 
     private IEnumerator BlinkRingsForWin(float totalDuration, int loops)
     {
+        if (rings == null || rings.Length == 0 || loops <= 0)
+            yield break;
+
         DisableAllOutlines();
 
         float secondsPerLight = totalDuration / (rings.Length * loops);
@@ -41,14 +44,19 @@ public class RingPuzzleManager : MonoBehaviour
         {
             for (int i = 0; i < rings.Length; i++)
             {
-                Outline outline = rings[i].GetComponent<Outline>();
+                if (rings[i] == null) continue;
 
+                Outline outline = rings[i].GetComponent<Outline>();
+                if (outline == null) continue;
+
+                Color previousColor = outline.OutlineColor;
                 outline.OutlineColor = Color.green;
                 outline.enabled = true;
 
                 yield return new WaitForSeconds(secondsPerLight);
 
                 outline.enabled = false;
+                outline.OutlineColor = previousColor;
             }
         }
 
@@ -59,29 +67,34 @@ public class RingPuzzleManager : MonoBehaviour
     {
         if (!canInteract || hasWon) return;
 
-        hasWon = laser.hasWon;
-        if (hasWon)
+        if (laser != null)
         {
-            Win();
-            return;
+            hasWon = laser.hasWon;
+            if (hasWon)
+            {
+                Win();
+                return;
+            }
         }
 
         if (Input.GetKeyDown(KeyCode.D))
         {
-            rotationSound.Play();
+            if (rotationSound != null) rotationSound.Play();
             RotateSelectedRing(45f);
         }
 
         if (Input.GetKeyDown(KeyCode.A))
         {
-            rotationSound.Play();
+            if (rotationSound != null) rotationSound.Play();
             RotateSelectedRing(-45f);
         }
     }
 
     public void SelectRing(int index)
     {
-        if (currentSelectedRing >= 0)
+        if (rings == null || index < 0 || index >= rings.Length) return;
+
+        if (currentSelectedRing >= 0 && currentSelectedRing < rings.Length && rings[currentSelectedRing] != null)
         {
             rings[currentSelectedRing].isSelected = false;
             rings[currentSelectedRing].DisableOutline();
@@ -89,15 +102,19 @@ public class RingPuzzleManager : MonoBehaviour
 
         currentSelectedRing = index;
 
-        rings[currentSelectedRing].isSelected = true;
-        rings[currentSelectedRing].EnableSelectedOutline();
+        if (rings[currentSelectedRing] != null)
+        {
+            rings[currentSelectedRing].isSelected = true;
+            rings[currentSelectedRing].EnableSelectedOutline();
+        }
     }
 
     private void RotateSelectedRing(float amount)
     {
         if (isRotating) return;
 
-        if (currentSelectedRing < 0) return;
+        if (currentSelectedRing < 0 || rings == null || currentSelectedRing >= rings.Length) return;
+        if (rings[currentSelectedRing] == null) return;
 
         StartCoroutine(
             RotateRing(
@@ -109,24 +126,25 @@ public class RingPuzzleManager : MonoBehaviour
 
     private IEnumerator RotateRing(Transform ringTransform, float amount)
     {
+        if (ringTransform == null) yield break;
+
         isRotating = true;
         canInteract = false;
 
-        rings[currentSelectedRing].OnStartRotation();
+        if (currentSelectedRing >= 0 && currentSelectedRing < rings.Length && rings[currentSelectedRing] != null)
+            rings[currentSelectedRing].OnStartRotation();
 
         DisableAllOutlines();
 
         Quaternion startRotation = ringTransform.localRotation;
 
-        float targetY =
-            ringTransform.localEulerAngles.y + amount;
+        float targetY = ringTransform.localEulerAngles.y + amount;
 
-        Quaternion targetRotation =
-            Quaternion.Euler(
-                ringTransform.localEulerAngles.x,
-                targetY,
-                ringTransform.localEulerAngles.z
-            );
+        Quaternion targetRotation = Quaternion.Euler(
+            ringTransform.localEulerAngles.x,
+            targetY,
+            ringTransform.localEulerAngles.z
+        );
 
         float time = 0f;
 
@@ -145,7 +163,7 @@ public class RingPuzzleManager : MonoBehaviour
 
         ringTransform.localRotation = targetRotation;
 
-        if (currentSelectedRing >= 0)
+        if (currentSelectedRing >= 0 && currentSelectedRing < rings.Length && rings[currentSelectedRing] != null)
         {
             rings[currentSelectedRing].EnableSelectedOutline();
         }
@@ -158,17 +176,31 @@ public class RingPuzzleManager : MonoBehaviour
     {
         currentSelectedRing = -1;
 
+        if (rings == null) return;
+
         foreach (Ring ring in rings)
         {
+            if (ring == null) continue;
+            ring.isSelected = false;
             ring.DisableOutline();
         }
     }
 
     private void DisableAllOutlines()
     {
+        if (rings == null) return;
+
         foreach (Ring ring in rings)
         {
+            if (ring == null) continue;
+
+            ring.isSelected = false;
             ring.DisableOutline();
+
+            if (ring.TryGetComponent<Outline>(out Outline outline))
+            {
+                outline.enabled = false;
+            }
         }
     }
 
@@ -183,10 +215,13 @@ public class RingPuzzleManager : MonoBehaviour
         DeselectAll();
 
         yield return StartCoroutine(BlinkRingsForWin(1.5f, 2));
+        DisableAllOutlines();
 
-        yield return StartCoroutine(controller.ExitPuzzle(false));
-
-        controller.enabled = false;
+        if (controller != null)
+        {
+            yield return StartCoroutine(controller.ExitPuzzle(false));
+            controller.enabled = false;
+        }
 
         NewEventManager.TriggerEnableElevatorButton();
     }

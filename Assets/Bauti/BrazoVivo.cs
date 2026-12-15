@@ -66,8 +66,11 @@ public class BrazoVivo : MonoBehaviour
         peso = Mathf.MoveTowards(peso, objetivo, Time.deltaTime * 2f);
 
         float t = Time.time;
-        Vector3 e = new Vector3(Mathf.Sin((t + fase) * ritmo * 2f * Mathf.PI) * respiracion,
-                                Mathf.Sin((t + fase) * ritmo * 1.3f * Mathf.PI) * respiracion * 0.4f, 0f);
+        Vector3 e = new Vector3(
+            Mathf.Sin((t + fase) * ritmo * 2f * Mathf.PI) * respiracion,
+            Mathf.Sin((t + fase) * ritmo * 1.3f * Mathf.PI) * respiracion * 0.4f,
+            0f
+        );
 
         if (!enPuzzle && t >= proximoGesto)
         {
@@ -76,35 +79,67 @@ public class BrazoVivo : MonoBehaviour
             gestoInicio = t;
             proximoGesto = t + gestoDur + Random.Range(cadaCuanto.x, cadaCuanto.y);
         }
-        float u = (t - gestoInicio) / gestoDur;
-        if (u >= 0f && u <= 1f)
+
+        if (gestoDur > 0.0001f)
         {
-            float campana = Mathf.Sin(u * Mathf.PI);              // sube y vuelve
-            float lado = esIzquierdo ? -1f : 1f;
-            switch (gesto)
+            float u = (t - gestoInicio) / gestoDur;
+            if (u >= 0f && u <= 1f)
             {
-                case 0: e += new Vector3(-4f, 2f * lado, 4f * lado) * campana; break;       // mirar la mano
-                case 1: e += new Vector3(3f, -2f * lado, -2f * lado) * campana; break;      // estirar
-                default: e += new Vector3(0f, 0f, Mathf.Sin(u * Mathf.PI * 4f) * 2.5f * lado) * campana; break; // mover la muneca
+                float campana = Mathf.Sin(u * Mathf.PI); // sube y vuelve
+                float lado = esIzquierdo ? -1f : 1f;
+                switch (gesto)
+                {
+                    case 0:
+                        e += new Vector3(-4f, 2f * lado, 4f * lado) * campana; // mirar la mano
+                        break;
+                    case 1:
+                        e += new Vector3(3f, -2f * lado, -2f * lado) * campana; // estirar
+                        break;
+                    default:
+                        e += new Vector3(0f, 0f, Mathf.Sin(u * Mathf.PI * 4f) * 2.5f * lado) * campana; // mover la muneca
+                        break;
+                }
             }
         }
 
         Quaternion offset = Quaternion.Euler(e * intensidad * peso);
 
         // jarron con la boca para arriba (cerca de la cascada)
-        inclinacion = Mathf.MoveTowards(inclinacion, objetoArriba ? inclinacionObjetivo : 0f, Time.deltaTime * velocidadInclinacion);
-        if (inclinacion > 0.001f && objetoArriba)
+        bool tieneObjetoArriba = objetoArriba != null && objetoArriba.gameObject.activeInHierarchy;
+        float objetivoIncl = tieneObjetoArriba ? Mathf.Clamp01(inclinacionObjetivo) : 0f;
+        inclinacion = Mathf.MoveTowards(inclinacion, objetivoIncl, Time.deltaTime * Mathf.Max(0.01f, velocidadInclinacion));
+
+        if (inclinacion > 0.001f && tieneObjetoArriba)
         {
             Quaternion delta = Quaternion.FromToRotation(objetoArriba.up, Vector3.up);
             delta.ToAngleAxis(out float ang, out Vector3 eje);
-            if (ang > 180f) ang -= 360f;
-            ang = Mathf.Clamp(ang, -inclinacionMaxima, inclinacionMaxima) * Mathf.SmoothStep(0f, 1f, inclinacion);
-            Quaternion mundo = Quaternion.AngleAxis(ang, eje);
-            Quaternion rot = transform.rotation;
-            offset = (Quaternion.Inverse(rot) * mundo * rot) * offset;
+
+            if (!float.IsNaN(ang) && eje.sqrMagnitude > 0.0001f)
+            {
+                if (ang > 180f) ang -= 360f;
+                float factor = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(inclinacion));
+                ang = Mathf.Clamp(ang, -inclinacionMaxima, inclinacionMaxima) * factor;
+
+                Quaternion mundo = Quaternion.AngleAxis(ang, eje.normalized);
+                Quaternion rot = transform.rotation;
+                offset = (Quaternion.Inverse(rot) * mundo * rot) * offset;
+            }
+        }
+        else if (!tieneObjetoArriba)
+        {
+            inclinacion = 0f;
+            inclinacionObjetivo = 0f;
         }
 
-        transform.localRotation = baseRot * offset;
-        ultimoOffset = offset;
+        Quaternion finalRot = baseRot * offset;
+        if (!float.IsNaN(finalRot.x) && !float.IsNaN(finalRot.y) && !float.IsNaN(finalRot.z) && !float.IsNaN(finalRot.w))
+        {
+            transform.localRotation = finalRot;
+            ultimoOffset = offset;
+        }
+        else
+        {
+            ultimoOffset = Quaternion.identity;
+        }
     }
 }
