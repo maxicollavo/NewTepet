@@ -9,9 +9,9 @@ public class StatueManager : MonoBehaviour
     public Action<StatueManager, int> SetNodes;
 
     [Header("Objetos de jeroglífico a encender")]
-    [SerializeField] private GameObject firstHieroglyphic;
+    [SerializeField] private GameObject[] firstHieroglyphic;
     [SerializeField] private TrackerManager firstTracker;
-    [SerializeField] private GameObject secondHieroglyphic;
+    [SerializeField] private GameObject[] secondHieroglyphic;
     [SerializeField] private TrackerManager secondTracker;
 
     [SerializeField] Animator anim;
@@ -43,8 +43,21 @@ public class StatueManager : MonoBehaviour
         if (lights != null)
             lights.SetActive(false);
 
-        if (firstHieroglyphic != null) firstHieroglyphic.SetActive(false);
-        if (secondHieroglyphic != null) secondHieroglyphic.SetActive(false);
+        if (firstHieroglyphic != null)
+        {
+            foreach (var h in firstHieroglyphic)
+            {
+                h.SetActive(false);
+            }
+        }
+
+        if (secondHieroglyphic != null)
+        {
+            foreach (var h in secondHieroglyphic)
+            {
+                h.SetActive(false);
+            }
+        }
     }
 
     private void OnDestroy()
@@ -85,10 +98,20 @@ public class StatueManager : MonoBehaviour
         bool secondWon = secondTracker != null && secondTracker.HasWon;
 
         if (firstHieroglyphic != null)
-            firstHieroglyphic.SetActive(firstWon || owlPos == 0);
+        {
+            foreach (var h in firstHieroglyphic)
+            {
+                h.SetActive(firstWon || owlPos == 0);
+            }
+        }
 
         if (secondHieroglyphic != null)
-            secondHieroglyphic.SetActive(secondWon || owlPos == 1);
+        {
+            foreach (var h in secondHieroglyphic)
+            {
+                h.SetActive(secondWon || owlPos == 1);
+            }
+        }
     }
 
     private void OnStatueInteract(StatueInteractor interactor)
