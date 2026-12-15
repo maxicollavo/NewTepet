@@ -8,6 +8,9 @@ public class DialManager : MonoBehaviour
     [SerializeField] CheckAlignmentsDial checkAlignments;
     [SerializeField] EnterDial enterDial;
 
+    [SerializeField] private PuzzleInteractor interactor;
+    [SerializeField] private BoxCollider interactorCollider;
+
     [SerializeField] List<GameObject> _dialElements;
 
     public Action OnSpaceAction;
@@ -75,6 +78,17 @@ public class DialManager : MonoBehaviour
     #region Enter and Exit
     private Coroutine _executeRoutine;
     private bool _isTransitioning;
+
+    private void SetInteractors(bool state)
+    {
+        interactorCollider.enabled = state;
+    }
+
+    private void DisableInteractorOutline()
+    {
+        interactor.DisableOutline();
+    }
+
     private void EnterDialMethod()
     {
         if (hasWon) return;
@@ -108,10 +122,18 @@ public class DialManager : MonoBehaviour
 
             yield return new WaitForSeconds(0.5f);
         }
+        else
+        {
+            // Apagamos la entrada al puzzle apenas empieza a salir
+            if (enterDialColl != null)
+                enterDialColl.enabled = false;
+        }
 
         TurnDialCamera(state);
         RotatableDialState(state);
         TurnUI(state);
+        SetDialColliders(state);
+        DisableInteractorOutline();
 
         if (!state)
         {
@@ -120,6 +142,10 @@ public class DialManager : MonoBehaviour
             NewEventManager.TriggerFreeze(false);
 
             GameplayStates(false);
+
+            // Recién acá terminó de volver la cámara al jugador
+            if (!hasWon && enterDialColl != null)
+                enterDialColl.enabled = true;
         }
 
         triggerEvent?.Invoke();
@@ -135,6 +161,22 @@ public class DialManager : MonoBehaviour
             e.SetActive(state);
         }
     }
+
+    [SerializeField] MeshCollider[] dialColl;
+    [SerializeField] BoxCollider enterDialColl;
+
+    private void SetDialColliders(bool state)
+    {
+        foreach (var c in dialColl)
+        {
+            if (c != null)
+                c.enabled = state;
+        }
+
+        if (state && enterDialColl != null)
+            enterDialColl.enabled = false;
+    }
+
     #endregion
 
     #region OnWin
@@ -147,9 +189,10 @@ public class DialManager : MonoBehaviour
 
     private void Reward()
     {
-        ExitDialMethod();
         hasWon = true;
-        _buttonGo.GetComponent<BoxCollider>().enabled = false;
+        ExitDialMethod();
+        if (_buttonGo != null && _buttonGo.TryGetComponent(out BoxCollider btnCol))
+            btnCol.enabled = false;
         StartCoroutine(RewardCoroutine());
     }
 

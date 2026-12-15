@@ -1,79 +1,130 @@
 using System;
 using UnityEngine;
-using UnityEngine.EventSystems;
 
-public class RotatableDial : MonoBehaviour, IPointerDownHandler, IDragHandler, IPointerUpHandler
+[RequireComponent(typeof(Collider))]
+public class RotatableDial : MonoBehaviour
 {
-    private RectTransform rectTransform;
-    private Camera eventCamera;
-    private float startAngle;
+    public enum RotationAxis
+    {
+        X,
+        Y,
+        Z
+    }
 
-    public bool canRotateDial;
+    [Header("Configuración")]
+    public bool canRotateDial = true;
+    public RotationAxis rotationAxis = RotationAxis.Z;
+    public Space rotationSpace = Space.Self;
+    public float minCenterRadius = 0.05f;
+
+    private Camera cam;
+    private float startAngle;
+    private bool isDragging;
+
+    private Vector3 dragAxisWorld;
+    private Vector3 dragRefDir;
 
     private static RotatableDial currentlySelectedDial;
 
-    void Awake()
+    private void Awake()
     {
-        rectTransform = GetComponent<RectTransform>();
+        cam = Camera.main;
     }
 
-    public void OnPointerDown(PointerEventData eventData)
+    private void OnMouseDown()
     {
         if (!canRotateDial)
         {
-            Debug.Log("canRotate en false");
             return;
         }
 
-        Debug.Log("Entra a pointer down");
-        eventCamera = eventData.pressEventCamera;
-        startAngle = GetMouseAngle(eventData);
+        if (cam == null)
+            cam = Camera.main;
+
+        dragAxisWorld = rotationSpace == Space.Self
+            ? transform.TransformDirection(GetAxisVector()).normalized
+            : GetAxisVector().normalized;
+
+        // Fijamos una referencia estable en el plano al iniciar el drag
+        dragRefDir = Vector3.ProjectOnPlane(
+            rotationSpace == Space.Self ? transform.up : Vector3.up,
+            dragAxisWorld
+        );
+
+        if (dragRefDir.sqrMagnitude < 0.0001f)
+        {
+            dragRefDir = Vector3.ProjectOnPlane(
+                rotationSpace == Space.Self ? transform.right : Vector3.right,
+                dragAxisWorld
+            );
+        }
+
+        dragRefDir.Normalize();
+
+        if (!TryGetPointerAngle(out startAngle))
+            return;
+
+        isDragging = true;
         currentlySelectedDial = this;
     }
 
-    public void OnPointerUp(PointerEventData eventData)
+    private void OnMouseDrag()
     {
-        if (!canRotateDial)
+        if (!canRotateDial || !isDragging)
             return;
 
+        if (!TryGetPointerAngle(out float currentAngle))
+            return;
+
+        float deltaAngle = Mathf.DeltaAngle(startAngle, currentAngle);
+        if (Mathf.Abs(deltaAngle) < 0.001f)
+            return;
+
+        transform.Rotate(GetAxisVector() * deltaAngle, rotationSpace);
+        startAngle = currentAngle;
+    }
+
+    private void OnMouseUp()
+    {
+        if (!isDragging)
+            return;
+
+        isDragging = false;
         if (currentlySelectedDial == this)
         {
             currentlySelectedDial = null;
         }
     }
 
-    public void OnDrag(PointerEventData eventData)
+    private Vector3 GetAxisVector()
     {
-        if (!canRotateDial)
+        switch (rotationAxis)
         {
-            return;
+            case RotationAxis.X: return Vector3.right;
+            case RotationAxis.Y: return Vector3.up;
+            default: return Vector3.forward;
         }
-
-        float currentAngle = GetMouseAngle(eventData);
-        float deltaAngle = currentAngle - startAngle;
-
-        rectTransform.Rotate(0, 0, deltaAngle);
-        startAngle = currentAngle;
     }
 
-    private float GetMouseAngle(PointerEventData eventData)
+    private bool TryGetPointerAngle(out float angle)
     {
-        if (eventData == null)
-        {
-            return 0f;
-        }
+        angle = 0f;
+        if (cam == null) return false;
 
-        if (!RectTransformUtility.ScreenPointToWorldPointInRectangle(
-            rectTransform,
-            eventData.position,
-            eventCamera,
-            out Vector3 worldPoint))
-        {
-            Debug.LogWarning("[RotatableDial] No se pudo convertir ScreenPoint -> WorldPoint.");
-        }
+        Plane rotationPlane = new Plane(dragAxisWorld, transform.position);
+        Ray ray = cam.ScreenPointToRay(Input.mousePosition);
 
-        Vector2 dir = worldPoint - rectTransform.position;
-        float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-        return angle;
+        if (!rotationPlane.Raycast(ray, out float enter))
+            return false;
+
+        Vector3 hitPoint = ray.GetPoint(enter);
+        Vector3 radialDir = Vector3.ProjectOnPlane(hitPoint - transform.position, dragAxisWorld);
+
+        if (radialDir.sqrMagnitude < minCenterRadius * minCenterRadius)
+            return false;
+
+        radialDir.Normalize();
+        angle = Vector3.SignedAngle(dragRefDir, radialDir, dragAxisWorld);
+        return true;
     }
 }
