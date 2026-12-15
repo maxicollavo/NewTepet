@@ -1,0 +1,44 @@
+== antes
+gato coll False
+firstHieroglyphic Paths activeInH=False
+secondHieroglyphic Path activeInH=False
+firstTracker CirculoTrackerManager active=True
+  inter Path_Left act=False coll=True layer=Default
+  inter Path_Right act=False coll=True layer=Default
+  inter CirculoFigure act=True coll=True layer=Default
+secondTracker OjoTrackerManager active=True
+  inter Path act=False coll=True layer=Default
+  inter OjoFigure act=True coll=True layer=Default
+== tras antorchas
+gato coll True
+firstHieroglyphic Paths activeInH=False
+secondHieroglyphic Path activeInH=False
+firstTracker CirculoTrackerManager active=True
+  inter Path_Left act=False coll=True layer=Default
+  inter Path_Right act=False coll=True layer=Default
+  inter CirculoFigure act=True coll=True layer=Default
+secondTracker OjoTrackerManager active=True
+  inter Path act=False coll=True layer=Default
+  inter OjoFigure act=True coll=True layer=Default
+== tras estatua
+gato coll False
+firstHieroglyphic Paths activeInH=False
+secondHieroglyphic Path activeInH=False
+firstTracker CirculoTrackerManager active=True
+  inter Path_Left act=False coll=True layer=Default
+  inter Path_Right act=False coll=True layer=Default
+  inter CirculoFigure act=True coll=True layer=Default
+secondTracker OjoTrackerManager active=True
+  inter Path act=False coll=True layer=Default
+  inter OjoFigure act=True coll=True layer=Default
+== 6s despues
+gato coll True
+firstHieroglyphic Paths activeInH=True
+secondHieroglyphic Path activeInH=False
+firstTracker CirculoTrackerManager active=True
+  inter Path_Left act=True coll=True layer=Default
+  inter Path_Right act=True coll=True layer=Default
+  inter CirculoFigure act=True coll=True layer=Default
+secondTracker OjoTrackerManager active=True
+  inter Path act=False coll=True layer=Default
+  inter OjoFigure act=True coll=True layer=Default

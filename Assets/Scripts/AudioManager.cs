@@ -37,6 +37,7 @@ public class AudioManager : MonoBehaviour
         if (audioClips.ContainsKey(clipName))
         {
             audioSource.PlayOneShot(audioClips[clipName], volume);
+            if (clipName == "WinObject" || clipName == "OpenSecretDoor" || clipName == "OpenBox") MusicaJuego.Bajar(5f); // que el logro se escuche
         }
         else
         {

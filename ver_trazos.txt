@@ -1,197 +1,140 @@
-== Hieroglyfics/Circulo/CirculoTrackerManager
-   OFF OriginalPath | Black[Universal Render Pipeline/Lit]
-   act Paths/Path_Left | Mat_Jeroglifico_Izq[Shader Graphs/Prueba de shader 2]
-   act Paths/Path_Right | Mat_Jeroglifico_Izq[Shader Graphs/Prueba de shader 2]
-   act CirculoFigure | Gold[Universal Render Pipeline/Lit], Black[Universal Render Pipeline/Lit]
-== LevelOneEnvironment/FirstPart/Interactables/Box/CajaTrackerManager
-   act PivotAnimCaja/Caja (3)/Ahnk Brazo Roto/CajaFigure | Gold[Universal Render Pipeline/Lit], Black[Universal Render Pipeline/Lit]
-   act PivotAnimCaja/Caja (3)/Ahnk Brazo Roto/Path | JeroglificoDeArriba[Shader Graphs/Prueba de shader 2]
-   OFF PivotAnimCaja/Caja (3)/pCube41 | Caja[Universal Render Pipeline/Lit]
-   act PivotAnimCaja/Caja (3)/pCylinder9 | Caja[Universal Render Pipeline/Lit]
-   act Caja (2)/pCube41 | Caja[Universal Render Pipeline/Lit]
-   OFF Caja (2)/pCylinder9 | Caja[Universal Render Pipeline/Lit]
-   act Piece | Buho[Universal Render Pipeline/Lit]
-== Sala 4/Circulo/CirculoTrackerManager
-   OFF OriginalPath | Black[Universal Render Pipeline/Lit]
-   OFF Path | Prueba de shader[Shader Graphs/Prueba de shader]
-   OFF CirculoFigure | Gold[Universal Render Pipeline/Lit], Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeMeshes/Node | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeMeshes/Node (2) | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeMeshes/Node (1) | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeMeshes/Node (3) | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeMeshes/Node (4) | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeMeshes/Node (5) | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeColliders/Node | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeColliders/Node (2) | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeColliders/Node (1) | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeColliders/Node (3) | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeColliders/Node (4) | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeColliders/Node (5) | Black[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeMeshes/Node | Black[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeMeshes/Node (2) | Black[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeMeshes/Node (1) | Black[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeMeshes/Node (3) | Black[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeMeshes/Node (4) | Black[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeMeshes/Node (5) | Black[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeColliders/Node | Gold[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeColliders/Node (2) | Gold[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeColliders/Node (1) | Gold[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeColliders/Node (3) | Gold[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeColliders/Node (4) | Gold[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeColliders/Node (5) | Gold[Universal Render Pipeline/Lit]
-== Nivel 3/Circulo (2)/CirculoTrackerManager
-   OFF OriginalPath | Black[Universal Render Pipeline/Lit]
-   OFF Path | Prueba de shader[Shader Graphs/Prueba de shader]
-   OFF CirculoFigure | Gold[Universal Render Pipeline/Lit], Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeMeshes/Node | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeMeshes/Node (2) | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeMeshes/Node (1) | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeMeshes/Node (3) | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeMeshes/Node (4) | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeMeshes/Node (5) | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeColliders/Node | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeColliders/Node (2) | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeColliders/Node (1) | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeColliders/Node (3) | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeColliders/Node (4) | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeColliders/Node (5) | Black[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeMeshes/Node | Black[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeMeshes/Node (2) | Black[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeMeshes/Node (1) | Black[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeMeshes/Node (3) | Black[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeMeshes/Node (4) | Black[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeMeshes/Node (5) | Black[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeColliders/Node | Gold[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeColliders/Node (2) | Gold[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeColliders/Node (1) | Gold[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeColliders/Node (3) | Gold[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeColliders/Node (4) | Gold[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeColliders/Node (5) | Gold[Universal Render Pipeline/Lit]
-== Hieroglyfics/Ojo de Ra/OjoTrackerManager
-   act Path | Shader Graphs_Shader_Bastones[Shader Graphs/Shader_Bastones]
-   act OjoFigure | Gold[Universal Render Pipeline/Lit], Black[Universal Render Pipeline/Lit]
-== Hieroglyfics/Pluma de Maat/PlumaTrackerManager
-   OFF OriginalPath | Black[Universal Render Pipeline/Lit]
-   act Path | Mat_Jeroglifico_Izq[Shader Graphs/Prueba de shader 2]
-   act PlumaFigure | Gold[Universal Render Pipeline/Lit], Black[Universal Render Pipeline/Lit]
-== Hieroglyfics/Circulo (2)/CirculoTrackerManager
-   OFF OriginalPath | Black[Universal Render Pipeline/Lit]
-   act Path_Left | JeroglificoDeArriba[Shader Graphs/Prueba de shader 2]
-   act Path_Right | JeroglificoDeArriba[Shader Graphs/Prueba de shader 2]
-   act CirculoFigure | Gold[Universal Render Pipeline/Lit], Black[Universal Render Pipeline/Lit]
-== Hieroglyfics/Bastones/BastonesTrackerManager
-   OFF OriginalPath | Black[Universal Render Pipeline/Lit]
-   act Path | Shader Graphs_Shader_Bastones[Shader Graphs/Shader_Bastones]
-   act BastonesFigure | hekaCOMP[Shader Graphs/Decal], Black[Universal Render Pipeline/Lit]
-== Hieroglyfics/Circulo (3)/CirculoTrackerManager
-   OFF OriginalPath | Black[Universal Render Pipeline/Lit]
-   OFF Paths/Path_Left | JeroglificoDeArriba[Shader Graphs/Prueba de shader 2]
-   OFF Paths/Path_Right | JeroglificoDeArriba[Shader Graphs/Prueba de shader 2]
-   act CirculoFigure | Gold[Universal Render Pipeline/Lit], Black[Universal Render Pipeline/Lit]
-== LevelOneEnvironment/EnterLevel_Door/TutorialHieroglyfic/DoorTrackerManager
-   act Ahnk Base Rota/DoorFigure | Amarillo[Universal Render Pipeline/Lit], Alas1[Universal Render Pipeline/Lit]
-   act Ahnk Base Rota/Path | JeroglificoDeArriba[Shader Graphs/Prueba de shader 2]
-== Nivel 3/Circulo (1)/CirculoTrackerManager
-   OFF OriginalPath | Black[Universal Render Pipeline/Lit]
-   OFF Path | Prueba de shader[Shader Graphs/Prueba de shader]
-   OFF CirculoFigure | Gold[Universal Render Pipeline/Lit], Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeMeshes/Node | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeMeshes/Node (2) | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeMeshes/Node (1) | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeMeshes/Node (3) | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeMeshes/Node (4) | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeMeshes/Node (5) | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeColliders/Node | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeColliders/Node (2) | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeColliders/Node (1) | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeColliders/Node (3) | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeColliders/Node (4) | Black[Universal Render Pipeline/Lit]
-   OFF deshab RightNodePath/NodeColliders/Node (5) | Black[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeMeshes/Node | Black[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeMeshes/Node (2) | Black[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeMeshes/Node (1) | Black[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeMeshes/Node (3) | Black[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeMeshes/Node (4) | Black[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeMeshes/Node (5) | Black[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeColliders/Node | Gold[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeColliders/Node (2) | Gold[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeColliders/Node (1) | Gold[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeColliders/Node (3) | Gold[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeColliders/Node (4) | Gold[Universal Render Pipeline/Lit]
-   OFF deshab LeftNodePath/NodeColliders/Node (5) | Gold[Universal Render Pipeline/Lit]
-== Hieroglyfics/Circulo (1)/CirculoTrackerManager
-   OFF OriginalPath | Black[Universal Render Pipeline/Lit]
-   act Path_Left | JeroglificoDeArriba[Shader Graphs/Prueba de shader 2]
-   act Path_Right | JeroglificoDeArriba[Shader Graphs/Prueba de shader 2]
-   act CirculoFigure | Gold[Universal Render Pipeline/Lit], Black[Universal Render Pipeline/Lit]
-== Hieroglyfics/Ojo de Ra (1)/OjoTrackerManager
-   OFF Path | Prueba de shader mat[Shader Graphs/Prueba de shader]
-   act OjoFigure | Gold[Universal Render Pipeline/Lit], Black[Universal Render Pipeline/Lit]
-== Sala 4/Ojo de Ra/OjoTrackerManager-Lvl2
-   OFF OriginalPath | Black[Universal Render Pipeline/Lit]
-   OFF Path | Prueba de shader mat[Shader Graphs/Prueba de shader]
-   OFF OjoFigure | Gold[Universal Render Pipeline/Lit], Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node1 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node2 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node3 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node4 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node5 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node6 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node7 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node8 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node9 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node10 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node11 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node12 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node13 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node14 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node15 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node16 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node17 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node18 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node19 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node20 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node21 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node22 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node23 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node24 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node25 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node26 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node27 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node28 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node29 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node30 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node31 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeMeshes/Node32 | Black[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node1 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node2 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node3 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node4 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node5 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node6 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node7 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node8 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node9 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node10 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node11 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node12 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node13 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node14 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node15 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node16 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node17 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node18 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node19 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node20 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node21 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node22 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node23 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node24 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node25 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node26 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node27 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node28 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node29 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node30 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node31 | Lit[Universal Render Pipeline/Lit]
-   OFF deshab NodeColliders/Node32 | Lit[Universal Render Pipeline/Lit]
+Sala 4  {}
+  Paredes  {}
+    PARED (158)  {BoxCollider}
+    PARED (160)  {BoxCollider}
+    [OFF] PARED (162)  {BoxCollider}
+    PARED (164)  {BoxCollider}
+    PARED (165)  {BoxCollider}
+    [OFF] PARED (175)  {BoxCollider}
+    PARED (166)  {BoxCollider}
+    [OFF] PARED (176)  {BoxCollider}
+    [OFF] PARED (170)  {BoxCollider}
+    PARED (172)  {BoxCollider}
+    PARED (171)  {BoxCollider}
+    PARED (179)  {BoxCollider}
+    [OFF] PARED (174)  {BoxCollider}
+    PARED (161)  {BoxCollider}
+    [OFF] PARED (163)  {BoxCollider}
+    PARED (167)  {BoxCollider}
+    PARED (168)  {BoxCollider}
+    [OFF] PARED (177)  {BoxCollider}
+    PARED (169)  {BoxCollider}
+    [OFF] PARED (178)  {BoxCollider}
+    PARED (171)  {BoxCollider}
+    PARED (173)  {BoxCollider}
+    PARED (175)  {BoxCollider}
+    PARED (180)  {BoxCollider}
+    PARED (181)  {BoxCollider}
+    PARED (172)  {BoxCollider}
+    PARED (185)  {BoxCollider}
+    PARED (192)  {BoxCollider}
+    PARED (174)  {BoxCollider}
+    PARED (186)  {BoxCollider}
+    PARED (193)  {BoxCollider}
+    PARED (176)  {BoxCollider}
+    PARED (188)  {BoxCollider}
+    PARED (195)  {BoxCollider}
+    PARED (183)  {BoxCollider}
+    PARED (189)  {BoxCollider}
+    PARED (196)  {BoxCollider}
+    PARED (184)  {BoxCollider}
+    PARED (191)  {BoxCollider}
+    PARED (198)  {BoxCollider}
+    Pared Puerta Derecha (23)  {BoxCollider}
+    Pared Puerta Derecha (24)  {BoxCollider}
+    Pared Puerta Derecha (25)  {BoxCollider}
+    PARED (159)  {BoxCollider}
+  Piso  {}
+    Piso 1 (73)  {BoxCollider}
+    Piso 1 (79)  {BoxCollider}
+    Piso 1 (86)  {BoxCollider}
+    Piso 1 (68)  {BoxCollider}
+    Piso 1 (74)  {BoxCollider}
+    Piso 1 (80)  {BoxCollider}
+    Piso 1 (87)  {BoxCollider}
+    Piso 1 (94)  {BoxCollider}
+    Piso 1 (71)  {BoxCollider}
+    Piso 1 (75)  {BoxCollider}
+    Piso 1 (81)  {BoxCollider}
+    Piso 1 (88)  {BoxCollider}
+    Piso 1 (82)  {BoxCollider}
+    Piso 1 (69)  {BoxCollider}
+    Piso 1 (78)  {BoxCollider}
+    Piso 1 (84)  {BoxCollider}
+    Piso 1 (92)  {BoxCollider}
+    Piso 1 (99)  {BoxCollider}
+  Sosten de piramide  {BoxCollider}
+  Box (2)  {}
+    pCube41  {BoxCollider, BoxCollider, BoxCollider, BoxCollider, BoxCollider}
+    Tapa  {BoxCollider, Animator}
+    BuhoWinSecond  {ParticleSystem, ParticleSystemRenderer}
+      BuhoWinSecond (1)  {ParticleSystem, ParticleSystemRenderer}
+      Point Light  {Light, UniversalAdditionalLightData}
+  Gato  {BoxCollider, StatueInteractor, Outline}
+    Pivot  {OwlEvents, Animator}
+  Caja (1)  {BoxCollider}
+  Spot Light (25)  {Light, UniversalAdditionalLightData}
+  Spot Light (26)  {Light, UniversalAdditionalLightData}
+  Spot Light (27)  {Light, UniversalAdditionalLightData}
+  Spot Light (28)  {Light, UniversalAdditionalLightData}
+  Antorchas  {}
+      Pivot1  {SendActionToTorch, Animator}
+        antorcha  {Torch, Outline, BoxCollider, AudioSource}
+      Pivot2  {SendActionToTorch, Animator}
+        antorcha 2  {Torch, Outline, BoxCollider, AudioSource}
+      Pivot3  {SendActionToTorch, Animator}
+        antorcha 3  {Torch, Outline, BoxCollider, AudioSource}
+      Pivot4  {SendActionToTorch, Animator}
+        antorcha 4  {Torch, Outline, BoxCollider, AudioSource}
+      FireParticle0  {ParticleSystem, ParticleSystemRenderer}
+        PS_Fire_ALPHA  {ParticleSystem, ParticleSystemRenderer}
+        PS_Fire_ALPHA (1)  {ParticleSystem, ParticleSystemRenderer}
+        PS_Fire_ADD  {ParticleSystem, ParticleSystemRenderer}
+        PS_Fire_ADD (1)  {ParticleSystem, ParticleSystemRenderer}
+        PS_Fire_ADD LIGHT (1)  {ParticleSystem, ParticleSystemRenderer}
+        [OFF] PS_Glow  {ParticleSystem, ParticleSystemRenderer}
+        PS_Sparks  {ParticleSystem, ParticleSystemRenderer}
+        PS_Sparks (1)  {ParticleSystem, ParticleSystemRenderer}
+        FIreDist (9)  {ParticleSystem, ParticleSystemRenderer}
+      FireParticle1  {ParticleSystem, ParticleSystemRenderer}
+        PS_Fire_ALPHA  {ParticleSystem, ParticleSystemRenderer}
+        PS_Fire_ALPHA (1)  {ParticleSystem, ParticleSystemRenderer}
+        PS_Fire_ADD  {ParticleSystem, ParticleSystemRenderer}
+        PS_Fire_ADD (1)  {ParticleSystem, ParticleSystemRenderer}
+        PS_Fire_ADD LIGHT (1)  {ParticleSystem, ParticleSystemRenderer}
+        [OFF] PS_Glow  {ParticleSystem, ParticleSystemRenderer}
+        PS_Sparks  {ParticleSystem, ParticleSystemRenderer}
+        PS_Sparks (1)  {ParticleSystem, ParticleSystemRenderer}
+        FIreDist (9)  {ParticleSystem, ParticleSystemRenderer}
+      FireParticle2  {ParticleSystem, ParticleSystemRenderer}
+        PS_Fire_ALPHA  {ParticleSystem, ParticleSystemRenderer}
+        PS_Fire_ALPHA (1)  {ParticleSystem, ParticleSystemRenderer}
+        PS_Fire_ADD  {ParticleSystem, ParticleSystemRenderer}
+        PS_Fire_ADD (1)  {ParticleSystem, ParticleSystemRenderer}
+        PS_Fire_ADD LIGHT (1)  {ParticleSystem, ParticleSystemRenderer}
+        [OFF] PS_Glow  {ParticleSystem, ParticleSystemRenderer}
+        PS_Sparks  {ParticleSystem, ParticleSystemRenderer}
+        PS_Sparks (1)  {ParticleSystem, ParticleSystemRenderer}
+        FIreDist (9)  {ParticleSystem, ParticleSystemRenderer}
+      FireParticle3  {ParticleSystem, ParticleSystemRenderer}
+        PS_Fire_ALPHA  {ParticleSystem, ParticleSystemRenderer}
+        PS_Fire_ALPHA (1)  {ParticleSystem, ParticleSystemRenderer}
+        PS_Fire_ADD  {ParticleSystem, ParticleSystemRenderer}
+        PS_Fire_ADD (1)  {ParticleSystem, ParticleSystemRenderer}
+        PS_Fire_ADD LIGHT (1)  {ParticleSystem, ParticleSystemRenderer}
+        [OFF] PS_Glow  {ParticleSystem, ParticleSystemRenderer}
+        PS_Sparks  {ParticleSystem, ParticleSystemRenderer}
+        PS_Sparks (1)  {ParticleSystem, ParticleSystemRenderer}
+        FIreDist (9)  {ParticleSystem, ParticleSystemRenderer}
+  Placa Dorada (2)  {BoxCollider, Jeroglific, Outline}
+    Decal Projector (22)  {DecalProjector}
+  Decal Projector (23)  {DecalProjector}
+  Decal Projector (27)  {DecalProjector}
+  Decal Projector (28)  {DecalProjector}
+  Decal Projector (25)  {DecalProjector}
+  Decal Projector (24)  {DecalProjector}
+  Decal Projector (26)  {DecalProjector}
+  CatOnWin  {CatOnWin}
+  CatTorchManager  {TorchManager}
+  CatTorchOnWin  {CatTorchOnWin}
+  CatStatueManager  {StatueManager}

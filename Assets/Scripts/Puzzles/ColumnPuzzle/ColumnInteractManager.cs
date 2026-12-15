@@ -141,6 +141,7 @@ public class ColumnInteractManager : MonoBehaviour
     private IEnumerator RotatePiece(Transform columnTrans, Transform tableTrans, float angle)
     {
         isRotating = true;
+        AudioManager.Instance.PlaySound("ColumnaGira", 0.5f); // la columna gira
 
         Quaternion startColumn = columnTrans.rotation;
         Quaternion endColumn = startColumn * Quaternion.Euler(0, angle, 0);

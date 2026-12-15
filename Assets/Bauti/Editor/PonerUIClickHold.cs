@@ -146,7 +146,7 @@ public static class PonerUIClickHold
         {
             var r = pil.transform.Find("Hold R") as RectTransform;
             if (r) { Undo.RecordObject(r, "UI"); r.anchorMin = r.anchorMax = new Vector2(0.5f, 0.45f); r.pivot = new Vector2(0.5f, 0.5f);
-                     r.sizeDelta = new Vector2(44f * 2203f / 359f, 44f); r.anchoredPosition = new Vector2(330f, -453f); }
+                     r.sizeDelta = new Vector2(44f * 2203f / 359f, 44f); r.anchoredPosition = new Vector2(-418f, -453f); }
             Undo.RecordObject(pil, "UI"); pil.SetActive(false);
         }
         EditorSceneManager.MarkAllScenesDirty();
