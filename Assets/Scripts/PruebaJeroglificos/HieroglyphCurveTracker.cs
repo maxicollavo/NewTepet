@@ -11,7 +11,7 @@ public class HieroglyphCurveTracker : MonoBehaviour
     [SerializeField] private bool useScreenCenter = false;
     [SerializeField] private float maxInteractDistance = 5f;
     [SerializeField] private float lateralTolerance = 0.08f;
-    [SerializeField] private float startPointRadius = 0.08f; // Radio alrededor del primer waypoint para poder empezar
+    [SerializeField] private float startPointRadius = 0.08f;
     [SerializeField] private LayerMask interactLayer = ~0;
 
     [Header("Penalización al salirse o soltar")]
@@ -43,7 +43,6 @@ public class HieroglyphCurveTracker : MonoBehaviour
     {
         if (isCompleted || waypoints == null || waypoints.Length < 2) return;
 
-        // 1. Al hacer clic izquierdo, SOLO permite enganchar si tocás el primer punto (waypoints[0])
         if (Input.GetMouseButtonDown(0))
         {
             if (TryGetStartHit(out Vector3 startPos))
@@ -62,7 +61,6 @@ public class HieroglyphCurveTracker : MonoBehaviour
             }
         }
 
-        // 2. Mientras mantiene apretado y está enganchado
         if (isDragging && Input.GetMouseButton(0))
         {
             if (TryGetValidHit(out RaycastHit hit, out Vector3 closestPoint, out int hitSegment, out float t, out float dist))
@@ -87,19 +85,16 @@ public class HieroglyphCurveTracker : MonoBehaviour
             }
             else
             {
-                if (showDebugLogs) Debug.LogWarning("[Jeroglífico] CORTE: Te saliste de la línea -> Reiniciando.");
                 SetDragging(false);
                 if (resetOnExit) ResetProgress();
             }
         }
         else if (isDragging && !Input.GetMouseButton(0))
         {
-            if (showDebugLogs) Debug.Log("[Jeroglífico] Soltaste el clic antes de terminar -> Reiniciando.");
             SetDragging(false);
             if (resetOnExit) ResetProgress();
         }
 
-        // 3. Retroceso opcional al soltar (si resetOnExit está desactivado)
         if (!isDragging && !resetOnExit && decayOnRelease && currentProgress > 0f)
         {
             currentProgress = Mathf.MoveTowards(currentProgress, 0f, decaySpeed * Time.deltaTime);
@@ -115,7 +110,6 @@ public class HieroglyphCurveTracker : MonoBehaviour
         if (!TryRaycastSelf(out Vector3 hitPoint))
             return false;
 
-        // Solo arranca si el clic cae dentro de startPointRadius alrededor de waypoints[0]
         float distToStart = Vector3.Distance(hitPoint, waypoints[0].position);
         return distToStart <= startPointRadius;
     }
@@ -131,7 +125,6 @@ public class HieroglyphCurveTracker : MonoBehaviour
         if (!TryRaycastSelf(out Vector3 hitPoint))
             return false;
 
-        // Permite retroceder 1 tramo por micro-ajustes del mouse y avanzar hasta 3 tramos en curvas con puntos cercanos
         int minSegmentToCheck = Mathf.Max(0, currentSegment - 1);
         int maxSegmentToCheck = Mathf.Min(currentSegment + 3, waypoints.Length - 2);
 
@@ -170,7 +163,6 @@ public class HieroglyphCurveTracker : MonoBehaviour
         Ray ray = playerCamera.ScreenPointToRay(screenPoint);
         Debug.DrawRay(ray.origin, ray.direction * maxInteractDistance, isDragging ? Color.green : Color.red);
 
-        // 1. Intenta golpear directamente el collider de este jeroglífico (ignorando otros colliders en el medio)
         RaycastHit[] hits = Physics.RaycastAll(ray, maxInteractDistance, interactLayer);
         float closestSelfDist = float.MaxValue;
         bool foundSelf = false;
@@ -191,7 +183,6 @@ public class HieroglyphCurveTracker : MonoBehaviour
 
         if (foundSelf) return true;
 
-        // 2. Fallback: plano mirando hacia la cámara en la profundidad exacta de waypoints[0]
         Plane curvePlane = new Plane(-playerCamera.transform.forward, waypoints[0].position);
         if (curvePlane.Raycast(ray, out float enter) && enter <= maxInteractDistance)
         {
@@ -240,7 +231,6 @@ public class HieroglyphCurveTracker : MonoBehaviour
     {
         if (waypoints == null || waypoints.Length < 2) return;
 
-        // Esfera verde en el punto de inicio obligatorio (waypoints[0])
         if (waypoints[0] != null)
         {
             Gizmos.color = Color.green;

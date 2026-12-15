@@ -43,7 +43,6 @@ public class StatueManager : MonoBehaviour
         if (lights != null)
             lights.SetActive(false);
 
-        // Ambos apagados al empezar
         if (firstHieroglyphic != null) firstHieroglyphic.SetActive(false);
         if (secondHieroglyphic != null) secondHieroglyphic.SetActive(false);
     }

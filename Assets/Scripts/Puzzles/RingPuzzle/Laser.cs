@@ -17,8 +17,6 @@ public class Laser : MonoBehaviour
     public bool hasWon { get; private set; }
     private int mirrorCounter;
 
-    // sonido gemas
-    // Cuando el rayo empieza a tocar una gema suena un destello, y mientras la toca suena un aura en loop.
     readonly HashSet<GameObject> _gemasTocadas = new();
     readonly HashSet<GameObject> _gemasAntes = new();
     readonly Dictionary<GameObject, AudioSource> _auras = new();
@@ -26,12 +24,9 @@ public class Laser : MonoBehaviour
     AudioClip _clipDestello, _clipAura;
     float _inicio;
 
-    // luz de gemas
-    // Las gemas arrancan apagadas (sin emision, luz y particulas apagadas). La que toca el laser se prende con SU color,
-    // que se toma del _DiamondColor del material de la gema (Gem_Shader). La moneda no se toca.
     [Header("Gemas")]
-    [SerializeField] float brilloGema = 3f;          // emision de la gema prendida
-    [Range(0f, 1f)] [SerializeField] float gemaApagada = 0.15f; // cuanto color le queda apagada
+    [SerializeField] float brilloGema = 3f;
+    [Range(0f, 1f)][SerializeField] float gemaApagada = 0.15f;
     [SerializeField] float velocidadGema = 3f;
     class Gema { public Material[] mats; public Color[] colorOriginal; public Color color; public Light[] luces; public float[] intensidad; public ParticleSystem[] particulas; public float t; }
     readonly Dictionary<GameObject, Gema> _gemas = new();
@@ -75,16 +70,15 @@ public class Laser : MonoBehaviour
         foreach (var r in go.GetComponentsInChildren<Renderer>(true))
             foreach (var m in r.materials)
             {
-                if (!m.HasProperty("_DiamondColor")) continue; // solo el material de la gema
+                if (!m.HasProperty("_DiamondColor")) continue;
                 var c = m.GetColor("_DiamondColor");
                 if (color.maxColorComponent < 0.01f) color = c;
                 mats.Add(m); originales.Add(c);
             }
         if (mats.Count == 0) return;
         float max = Mathf.Max(color.maxColorComponent, 0.0001f);
-        color = new Color(color.r / max, color.g / max, color.b / max);   // el tono, a brillo completo
+        color = new Color(color.r / max, color.g / max, color.b / max);
 
-        // la luz y las particulas que ya tiene el stand (hermanos de la gema)
         var luces = new List<Light>(); var intensidades = new List<float>(); var particulas = new List<ParticleSystem>();
         Transform padre = go.transform.parent ? go.transform.parent : go.transform;
         foreach (var l in padre.GetComponentsInChildren<Light>(true)) { luces.Add(l); intensidades.Add(l.intensity); }
@@ -151,7 +145,7 @@ public class Laser : MonoBehaviour
 
     void ActualizarSonidoGemas()
     {
-        bool cargando = Time.time - _inicio < 1f; // al cargar el nivel no suena el destello
+        bool cargando = Time.time - _inicio < 1f;
         foreach (var gema in _gemasTocadas)
         {
             var aura = AuraDe(gema);

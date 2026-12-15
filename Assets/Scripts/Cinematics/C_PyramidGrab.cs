@@ -57,7 +57,6 @@ public class C_PyramidGrab : MonoBehaviour
 
     public void PlayDoorSound()
     {
-        //AudioManager.Instance.PlaySound("rocaMoviendose");
         door3DSound.Play();
         
     }

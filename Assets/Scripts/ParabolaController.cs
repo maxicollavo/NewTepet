@@ -5,35 +5,22 @@ public class ParabolaController : MonoBehaviour
 {
     public static ParabolaController Instance { get; private set; }
 
-    /// <summary>
-    /// Animation Speed
-    /// </summary>
     public float Speed = 1;
 
     private Vector3 dynamicEndPosition;
 
     [SerializeField] private Transform endPoint;
 
-    /// <summary>
-    /// Start of Parabola
-    /// </summary>
     public GameObject ParabolaRoot;
 
-    /// <summary>
-    /// Animate
-    /// </summary>
     public bool Animation = false;
 
-    //next parabola event
     internal bool nextParbola = false;
 
-    //animation time
     protected float animationTime = float.MaxValue;
 
-    //gizmo
     protected ParabolaFly gizmo;
 
-    //draw
     protected ParabolaFly parabolaFly;
 
     [SerializeField] private Transform startPoint;
@@ -43,8 +30,6 @@ public class ParabolaController : MonoBehaviour
     private Vector3 originalMidLocalPos;
     private Vector3 originalEndLocalPos;
 
-    // NUEVO:
-    // Este es el objeto que el controller general va a mover.
     private Transform currentMoveObj;
 
     private void Awake()
@@ -90,12 +75,10 @@ public class ParabolaController : MonoBehaviour
         }
     }
 
-    // Use this for initialization
     void Start()
     {
         if (ParabolaRoot == null)
         {
-            Debug.LogWarning("ParabolaController: falta asignar ParabolaRoot.");
             return;
         }
 
@@ -129,9 +112,6 @@ public class ParabolaController : MonoBehaviour
 
             parabolaFly.GetParabolaIndexAtTime(animationTime, out parabolaIndexAfter);
 
-            // CAMBIO IMPORTANTE:
-            // Antes era transform.position.
-            // Ahora mueve el objeto que le pasaste.
             currentMoveObj.position = parabolaFly.GetPositionAtTime(animationTime);
 
             if (parabolaIndexBefore != parabolaIndexAfter)
@@ -152,25 +132,20 @@ public class ParabolaController : MonoBehaviour
         currentMoveObj = null;
     }
 
-    // NUEVO MÉTODO PRINCIPAL:
-    // Este es el que tenés que usar desde otros scripts.
     public void FollowParabolaTo(Transform moveObj, Transform target)
     {
         if (moveObj == null)
         {
-            Debug.LogWarning("FollowParabolaTo: moveObj es null.");
             return;
         }
 
         if (target == null)
         {
-            Debug.LogWarning("FollowParabolaTo: target es null.");
             return;
         }
 
         if (ParabolaRoot == null)
         {
-            Debug.LogWarning("FollowParabolaTo: falta asignar ParabolaRoot.");
             return;
         }
 
@@ -181,58 +156,39 @@ public class ParabolaController : MonoBehaviour
 
         if (parabolaFly.Points == null || parabolaFly.Points.Length < 3)
         {
-            Debug.LogWarning("FollowParabolaTo: ParabolaRoot necesita 3 puntos: 00_Start, 01_Mid, 02_End.");
             return;
         }
 
         currentMoveObj = moveObj;
 
-        // Si el objeto está en la mano/cámara, lo soltamos manteniendo posición global.
         currentMoveObj.SetParent(null, true);
 
-        // CLAVE:
-        // No usamos endPoint del inspector por si está mal referenciado.
-        // Usamos directamente el último punto real que usa ParabolaFly.
         Transform realEndPoint = parabolaFly.Points[parabolaFly.Points.Length - 1];
 
         Vector3 originalEndLocalPos = realEndPoint.localPosition;
 
-        // Movemos temporalmente el último punto real de la curva al target.
         realEndPoint.position = target.position;
 
-        // Calculamos la curva usando:
-        // 00_Start -> 01_Mid -> target.position
         RefreshTransforms(Speed);
 
-        // Devolvemos el punto visual a su lugar original.
         realEndPoint.localPosition = originalEndLocalPos;
 
         animationTime = 0f;
 
-        // El objeto arranca desde el 00_Start de la parábola.
         currentMoveObj.position = parabolaFly.Points[0].position;
 
         Animation = true;
-
-        Debug.Log("Parábola iniciada. Objeto: " + moveObj.name + " Target: " + target.name);
     }
 
-    // MÉTODO VIEJO:
-    // Lo dejo para no romper referencias viejas, pero con controller general NO deberías usar este.
     public void FollowParabolaTo(Transform target)
     {
-        Debug.LogWarning("Estás usando FollowParabolaTo(target) viejo. Para el controller general usá FollowParabolaTo(moveObj, target).");
-
         FollowParabolaTo(transform, target);
     }
 
-    // NUEVO:
-    // Sigue la parábola fija sin target dinámico, moviendo el objeto que le pases.
     public void FollowParabola(Transform moveObj)
     {
         if (moveObj == null)
         {
-            Debug.LogWarning("FollowParabola: moveObj es null.");
             return;
         }
 
@@ -240,7 +196,6 @@ public class ParabolaController : MonoBehaviour
         {
             if (ParabolaRoot == null)
             {
-                Debug.LogWarning("FollowParabola: falta asignar ParabolaRoot.");
                 return;
             }
 
@@ -257,12 +212,8 @@ public class ParabolaController : MonoBehaviour
         Animation = true;
     }
 
-    // MÉTODO VIEJO:
-    // Lo dejo para no romper nada, pero con controller general NO deberías usarlo.
     public void FollowParabola()
     {
-        Debug.LogWarning("Estás usando FollowParabola() viejo. Para el controller general usá FollowParabola(moveObj).");
-
         FollowParabola(transform);
     }
 
@@ -293,9 +244,6 @@ public class ParabolaController : MonoBehaviour
         currentMoveObj = null;
     }
 
-    /// <summary>
-    /// Returns children transforms, sorted by name.
-    /// </summary>
     public void RefreshTransforms(float speed)
     {
         if (parabolaFly == null)
@@ -306,7 +254,6 @@ public class ParabolaController : MonoBehaviour
 
     public static float DistanceToLine(Ray ray, Vector3 point)
     {
-        //see:http://answers.unity3d.com/questions/62644/distance-between-a-ray-and-a-point.html
         return Vector3.Cross(ray.direction, point - ray.origin).magnitude;
     }
 
@@ -336,11 +283,9 @@ public class ParabolaController : MonoBehaviour
 
             Points = transforms.ToArray();
 
-            //check if odd
             if ((Points.Length - 1) % 2 != 0)
                 throw new UnityException("ParabolaRoot needs odd number of points");
 
-            //check if larger is needed
             if (parabolas == null || parabolas.Length < (Points.Length - 1) / 2)
             {
                 parabolas = new Parabola3D[(Points.Length - 1) / 2];
@@ -369,11 +314,9 @@ public class ParabolaController : MonoBehaviour
 
         public void GetParabolaIndexAtTime(float time, out int parabolaIndex, out float timeInParabola)
         {
-            //f(x) = ax² + bx + c
             timeInParabola = time;
             parabolaIndex = 0;
 
-            //determine parabola
             while (parabolaIndex < parabolas.Length - 1 && partDuration[parabolaIndex] < timeInParabola)
             {
                 timeInParabola -= partDuration[parabolaIndex];
@@ -391,9 +334,6 @@ public class ParabolaController : MonoBehaviour
             return parabolas[parabolaIndex].getHighestPoint();
         }
 
-        /// <summary>
-        /// Returns children transforms, sorted by name.
-        /// </summary>
         public void RefreshTransforms(float speed)
         {
             if (speed <= 0f)
@@ -403,7 +343,6 @@ public class ParabolaController : MonoBehaviour
             {
                 completeDuration = 0;
 
-                //create parabolas
                 for (int i = 0; i < parabolas.Length; i++)
                 {
                     if (parabolas[i] == null)
@@ -481,8 +420,6 @@ public class ParabolaController : MonoBehaviour
             float percent = length / Length;
             percent = Mathf.Clamp01(percent);
 
-            // CLAVE:
-            // Forzamos que el inicio y el final sean EXACTAMENTE los puntos reales.
             if (percent <= 0f)
                 return A;
 
@@ -530,19 +467,9 @@ public class ParabolaController : MonoBehaviour
 
         private void refreshCurveNormal()
         {
-            //                        .  E   .
-            //                   .       |       point[1]
-            //             .             |h         |       .
-            //         .                 |       ___v1------point[2]
-            //      .            ______--vl------    
-            // point[0]---------
-            //
-
-            //lower v1
             Ray rl = new Ray(A, C - A);
             var v1 = ClosestPointInLine(rl, B);
 
-            //get A=(x1,y1) B=(x2,y2) C=(x3,y3)
             Vector2 A2d, B2d, C2d;
 
             A2d.x = 0f;
@@ -556,23 +483,19 @@ public class ParabolaController : MonoBehaviour
 
             parabola2D = new Parabola2D(A2d, B2d, C2d);
 
-            //h
             h = (B - v1) / Vector3.Distance(v1, B) * parabola2D.E.y;
         }
 
         private void refreshCurveClose()
         {
-            //distance to x0 - x2 line = |(x1-x0)x(x1-x2)|/|x2-x0|
             var fac01 = (A.y <= B.y) ? 1f : -1f;
             var fac02 = (A.y <= C.y) ? 1f : -1f;
 
             Vector2 A2d, B2d, C2d;
 
-            //get A=(x1,y1) B=(x2,y2) C=(x3,y3)
             A2d.x = 0f;
             A2d.y = 0f;
 
-            //b = sqrt(c²-a²)
             B2d.x = 1f;
             B2d.y = Vector3.Distance((A + C) / 2f, B) * fac01;
 
@@ -607,11 +530,6 @@ public class ParabolaController : MonoBehaviour
 
         public Parabola2D(Vector2 A, Vector2 B, Vector2 C)
         {
-            //f(x) = ax² + bx + c
-            //a = (x1(y2 - y3) + x2(y3 - y1) + x3(y1 - y2)) / ((x1 - x2)(x1 - x3)(x3 - x2))
-            //b = (x1²(y2 - y3) + x2²(y3 - y1) + x3²(y1 - y2))/ ((x1 - x2)(x1 - x3)(x2 - x3))
-            //c = (x1²(x2y3 - x3y2) + x1(x3²y2 - x2²y3) + x2x3y1(x2 - x3))/ ((x1 - x2)(x1 - x3)(x2 - x3))
-
             var divisor = ((A.x - B.x) * (A.x - C.x) * (C.x - B.x));
 
             if (divisor == 0f)
@@ -637,7 +555,7 @@ public class ParabolaController : MonoBehaviour
                 B.x * C.x * A.y * (B.x - C.x)
             ) / divisor;
 
-            b = b * -1f; //hack
+            b = b * -1f;
 
             setMetadata();
 
@@ -651,10 +569,6 @@ public class ParabolaController : MonoBehaviour
 
         private void setMetadata()
         {
-            //derive
-            //a*x²+b*x+c = 0
-            //2ax+b=0
-            //x = -b/2a
             var x = -b / (2 * a);
 
             E = new Vector2(x, f(x));

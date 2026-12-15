@@ -18,6 +18,6 @@ public class BeetleLizardOnWin : MonoBehaviour
     private void PuzzleOnWin()
     {
         mainPuzzleManager.PuzzleSolved();
-        AudioManager.Instance.PlaySound("WinObject"); // puzzle de pieza resuelto
+        AudioManager.Instance.PlaySound("WinObject");
     }
 }

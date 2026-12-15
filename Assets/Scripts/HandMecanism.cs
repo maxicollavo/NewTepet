@@ -51,7 +51,6 @@ public class HandMecanism : MonoBehaviour, Interactor
         doorAnim.SetTrigger("Open");
         NewEventManager.TriggerDoorOpen();
         door3DSound.Play();
-        //AudioManager.Instance.PlaySound("rocaMoviendose");
     }
 
     public void Interact()

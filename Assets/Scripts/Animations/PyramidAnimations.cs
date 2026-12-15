@@ -42,7 +42,6 @@ public class PyramidAnimations : MonoBehaviour
     private bool canAnimate = false;
     private float animTime = 0f;
 
-    // Additive offset controlled by the interaction coroutine
     private Vector3 interactOffset = Vector3.zero;
     private Coroutine interactCoroutine;
     private Coroutine delayCoroutine;
@@ -89,7 +88,6 @@ public class PyramidAnimations : MonoBehaviour
                 yield return new WaitForSeconds(startDelay);
         }
 
-        // Refrescamos por si el Transform local cambió justo antes de empezar a animar
         initialLocalPosition = transform.localPosition;
         initialLocalRotation = transform.localRotation;
         animTime = 0f;
@@ -104,18 +102,14 @@ public class PyramidAnimations : MonoBehaviour
         float delta = useUnscaledTime ? Time.unscaledDeltaTime : Time.deltaTime;
         animTime += delta;
 
-        // 1. Smooth transition between floating (1) and resting (0)
         float targetFactor = isFloating ? 1f : 0f;
         floatingFactor = Mathf.MoveTowards(floatingFactor, targetFactor, delta * transitionSmoothing);
 
-        // 2. Calculate vertical floating offset
         float yFloatOffset = Mathf.Sin(animTime * frequency) * amplitude * floatingFactor;
         Vector3 floatOffset = new Vector3(0f, yFloatOffset, 0f);
 
-        // 3. Combine base position + current floating height + interaction forward thrust
         transform.localPosition = initialLocalPosition + floatOffset + interactOffset;
 
-        // 4. Rotation
         if (floatingFactor > 0.01f)
         {
             transform.Rotate(Vector3.up, rotationSpeed * floatingFactor * delta, Space.Self);
@@ -126,7 +120,6 @@ public class PyramidAnimations : MonoBehaviour
         }
     }
 
-    // Call this method when the player interacts with an object
     public void PlayInteractAnimation()
     {
         if (!gameObject.activeInHierarchy || !canAnimate) return;
@@ -149,7 +142,6 @@ public class PyramidAnimations : MonoBehaviour
             elapsed += delta;
             float normalizedTime = Mathf.Clamp01(elapsed / interactDuration);
 
-            // Mathf.Sin(normalizedTime * Mathf.PI) creates a smooth curve: 0 -> 1 -> 0
             float curve = Mathf.Sin(normalizedTime * Mathf.PI);
             interactOffset = interactDirection * curve;
 

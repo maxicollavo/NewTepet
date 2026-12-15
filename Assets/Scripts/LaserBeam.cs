@@ -29,21 +29,11 @@ public class LaserBeam : MonoBehaviour
         Instance = this;
     }
 
-    void Update()
-    {
-        //Disparar poder
-        //if (Input.GetMouseButtonDown(0) && _fireTimer > fireRate && gm.canShoot)
-        //{
-        //    //ActivatePower();
-        //}
-    }
-
     void ActivatePower()
     {
         switch (gm.state)
         {
             case PowerStates.OnLaser:
-                //ShootLaser();
                 break;
             case PowerStates.OnDimension:
                 NewTeleport();
@@ -55,8 +45,6 @@ public class LaserBeam : MonoBehaviour
 
     void NewTeleport()
     {
-        //if (!GameManager.Instance.ableToTeleport || isTeleporting)
-        //    return;
         StartCoroutine(TeleportCooldown());
 
         var currentPos = player.transform.position;
@@ -98,9 +86,6 @@ public class LaserBeam : MonoBehaviour
 
     void TeleportPlayer()
     {
-        //if (!GameManager.Instance.ableToTeleport)
-        //    return;
-
         StartCoroutine(TeleportCooldown());
 
         if (!playerOnUpside)
@@ -119,52 +104,6 @@ public class LaserBeam : MonoBehaviour
 
     IEnumerator TeleportCooldown()
     {
-        //GameManager.Instance.ableToTeleport = false;
         yield return new WaitForSeconds(1f);
-        //GameManager.Instance.ableToTeleport = true;
     }
-
-    //void ShootLaser()
-    //{
-    //    laserSound.Play();
-    //    Vector3 rayOirigin = playerCamera.ViewportToWorldPoint(new Vector3(0.5f, 0.5f, 0));
-    //    RaycastHit hit;
-
-    //    if (Physics.Raycast(rayOirigin, playerCamera.transform.forward, out hit, gunRange, ~limit4th))
-    //    {
-    //        var interactor = hit.collider.GetComponent<Interactor>();
-    //        if (interactor != null)
-    //        {
-    //            interactor.Interact();
-    //        }
-
-    //        var teleportable = hit.collider.GetComponent<ITeleportable>();
-    //        if (teleportable != null)
-    //        {
-    //            teleportable.Interact();
-    //        }
-    //    }
-    //    else
-    //    {
-    //        hit.point = rayOirigin + playerCamera.transform.forward * 20f;
-    //    }
-
-    //    StartCoroutine(ShootLaserCor(hit.point));
-    //    StartCoroutine(ShootTimer());
-    //}
-
-    //IEnumerator ShootLaserCor(Vector3 hit)
-    //{
-    //    float elapsedTime = 0;
-    //    lineRenderer.enabled = true;
-    //    while (elapsedTime <= 0.05f)
-    //    {
-    //        lineRenderer.SetPosition(0, laserSpawn.position);
-    //        Vector3 rayOirigin = playerCamera.ViewportToWorldPoint(new Vector3(0.5f, 0.5f, 0));
-    //        lineRenderer.SetPosition(1, hit);
-    //        yield return new WaitForEndOfFrame();
-    //        elapsedTime += Time.deltaTime;
-    //    }
-    //    lineRenderer.enabled = false;
-    //}
 }

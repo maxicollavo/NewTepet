@@ -82,21 +82,6 @@ public class ColumnInteractManager : MonoBehaviour
     {
         if (!canRotate) return;
 
-        //float target = isRotating ? targetAlpha : 0f;
-        //currentAlpha = Mathf.MoveTowards(currentAlpha, target, alphaLerpSpeed * Time.deltaTime);
-        //ApplyVFXAlpha(currentAlpha);
-
-        //if (fadingPieces.Count > 0)
-        //{
-        //    for (int i = fadingPieces.Count - 1; i >= 0; i--)
-        //    {
-        //        var p = fadingPieces[i];
-        //        //bool finished = FadeOutPiece(p);
-        //        if (finished)
-        //            fadingPieces.RemoveAt(i);
-        //    }
-        //}
-
         if (currentlySelected != null && !currentlySelected.interiorPieces[piecesCounter].hasWon)
         {
             Transform columnTransform = currentlySelected.interiorPieces[piecesCounter].columnTransform;
@@ -141,7 +126,7 @@ public class ColumnInteractManager : MonoBehaviour
     private IEnumerator RotatePiece(Transform columnTrans, Transform tableTrans, float angle)
     {
         isRotating = true;
-        AudioManager.Instance.PlaySound("ColumnaGira", 0.5f); // la columna gira
+        AudioManager.Instance.PlaySound("ColumnaGira", 0.5f);
 
         Quaternion startColumn = columnTrans.rotation;
         Quaternion endColumn = startColumn * Quaternion.Euler(0, angle, 0);
@@ -177,12 +162,6 @@ public class ColumnInteractManager : MonoBehaviour
         if (currentlySelected.interiorPieces[piecesCounter] == null) return;
 
         rotatingPiece = currentlySelected.interiorPieces[piecesCounter];
-
-        //foreach (var vfx in rotatingPiece.vfxEffects)
-        //{
-        //    if (vfx != null)
-        //        vfx.SetFloat("alpha", alpha);
-        //}
     }
 
     private void AddFadeOut(InteriorPieceSelector piece)
@@ -190,27 +169,6 @@ public class ColumnInteractManager : MonoBehaviour
         if (!fadingPieces.Contains(piece))
             fadingPieces.Add(piece);
     }
-
-    /*private bool FadeOutPiece(InteriorPieceSelector piece)
-    {
-        if (piece == null) return true;
-
-        bool allZero = true;
-
-        foreach (var vfx in piece.vfxEffects)
-        {
-            if (vfx == null) continue;
-
-            float current = vfx.GetFloat("alpha");
-            float next = Mathf.MoveTowards(current, 0f, alphaLerpSpeed * Time.deltaTime);
-            vfx.SetFloat("alpha", next);
-
-            if (next > 0f)
-                allZero = false;
-        }
-
-        return allZero;
-    }*/
 
     private void CutVFX()
     {

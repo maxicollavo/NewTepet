@@ -67,7 +67,6 @@ public class Ring : MonoBehaviour
     {
         outline.enabled = false;
         UIManager.Instance.ChangeCursor(false);
-        //ringMaterialShader.SetFloat("_vel", 0.05f);
 
     }
 
@@ -81,7 +80,6 @@ public class Ring : MonoBehaviour
     {
         ChangeOutlineColor(selectedColor);
         outline.enabled = true;
-        //ringMaterialShader.SetFloat("_vel", 0.25f);
     }
 
     private void ChangeOutlineColor(Color color)

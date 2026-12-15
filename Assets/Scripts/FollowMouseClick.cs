@@ -8,11 +8,10 @@ public class FollowMouseClick : MonoBehaviour
     LineRenderer lineRenderer;
 
     private Camera cam;
-    Plane pared;   // la pared del jeroglifico (el Trail esta parado sobre ella, mirando igual que la pared)
+    Plane pared;
 
     private bool onPause;
 
-    // las particulas (jeroglificos chiquitos) y trails del puntero: solo salen mientras se mantiene el click
     ParticleSystem[] particulas;
     TrailRenderer[] trails;
     bool emitiendo = true;
@@ -24,8 +23,12 @@ public class FollowMouseClick : MonoBehaviour
 
     private void OnDisable()
     {
-        lineRenderer.enabled = false;
-        if (particulas != null) Emitir(false);
+        if (lineRenderer != null)
+            lineRenderer.enabled = false;
+
+        if (particulas != null)
+            Emitir(false);
+
         NewEventManager.OnPaused -= PauseTriggered;
     }
 
@@ -40,9 +43,28 @@ public class FollowMouseClick : MonoBehaviour
         lineRenderer = emitterObject.gameObject.GetComponent<LineRenderer>();
         particulas = GetComponentsInChildren<ParticleSystem>(true);
         trails = GetComponentsInChildren<TrailRenderer>(true);
-        // que las particulas queden donde salieron (estela) y no viajen pegadas al mouse
-        foreach (var p in particulas) { if (!p) continue; var m = p.main; m.simulationSpace = ParticleSystemSimulationSpace.World; }
+
+        cam = Camera.main;
+        pared = new Plane(transform.forward, transform.position);
+        if (lineRenderer != null)
+            lineRenderer.positionCount = 2;
+
+        foreach (var p in particulas)
+        {
+            if (!p) continue;
+            var m = p.main;
+            m.simulationSpace = ParticleSystemSimulationSpace.World;
+        }
+
         Emitir(false);
+
+        gameObject.SetActive(false);
+    }
+
+    private void Start()
+    {
+        if (cam == null)
+            cam = Camera.main;
     }
 
     void Emitir(bool si)
@@ -58,17 +80,6 @@ public class FollowMouseClick : MonoBehaviour
         foreach (var t in trails) if (t) t.emitting = si;
     }
 
-    private IEnumerator Start()
-    {
-        cam = Camera.main;
-        pared = new Plane(transform.forward, transform.position);
-        lineRenderer.positionCount = 2;
-
-        yield return null; // espera un frame
-        gameObject.SetActive(false);
-    }
-
-
     void Update()
     {
         if (!gameObject.activeInHierarchy || onPause) return;
@@ -77,10 +88,10 @@ public class FollowMouseClick : MonoBehaviour
         {
             lineRenderer.enabled = true;
             Ray rayo = cam.ScreenPointToRay(Input.mousePosition);
-            if (!pared.Raycast(rayo, out float dist)) return;   // funciona con paredes rectas o en diagonal (nivel 2)
+            if (!pared.Raycast(rayo, out float dist)) return;
             Vector3 worldPos = rayo.GetPoint(dist);
 
-            if (!emitiendo) { foreach (var t in trails) if (t) t.Clear(); }   // que el trail no una el punto viejo con el nuevo
+            if (!emitiendo) { foreach (var t in trails) if (t) t.Clear(); }
             transform.position = worldPos;
             Emitir(true);
 

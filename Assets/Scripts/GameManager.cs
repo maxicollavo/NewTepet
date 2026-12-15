@@ -89,7 +89,6 @@ public class GameManager : MonoBehaviour
     {
         if (cam2 == playerCam as ICinemachineCamera)
         {
-            Debug.Log("Vuelve a player");
             OnGameplayMethod();
         }
     }

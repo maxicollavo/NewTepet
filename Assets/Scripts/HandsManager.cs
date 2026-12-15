@@ -21,7 +21,6 @@ public class HandsManager : MonoBehaviour
     {
         Instance = this;
 
-        // Guardar originales lo antes posible (como tu TrackerManager.Start)
         CacheOriginal(leftArm);
         CacheOriginal(rightArm);
     }
@@ -33,7 +32,6 @@ public class HandsManager : MonoBehaviour
             originalRotations.Add(arm, arm.localRotation);
     }
 
-    // Si por algún motivo querés "redefinir" la pose original (ej. luego de una animación)
     public void ResetOriginal(ArmTarget target)
     {
         foreach (var arm in GetArms(target))
@@ -42,10 +40,6 @@ public class HandsManager : MonoBehaviour
             originalRotations[arm] = arm.localRotation;
         }
     }
-
-    // =========================
-    // API PÚBLICA
-    // =========================
 
     public void SetPose(HandPose pose, ArmTarget target = ArmTarget.Both)
     {
@@ -73,17 +67,12 @@ public class HandsManager : MonoBehaviour
         {
             if (arm == null) continue;
 
-            // Aseguramos que existe original sí o sí
             CacheOriginal(arm);
 
             Quaternion original = originalRotations[arm];
             StartArmRoutine(arm, CoRotateToRotation(arm, original, duration));
         }
     }
-
-    // =========================
-    // Internals
-    // =========================
 
     private IEnumerable<Transform> GetArms(ArmTarget target)
     {

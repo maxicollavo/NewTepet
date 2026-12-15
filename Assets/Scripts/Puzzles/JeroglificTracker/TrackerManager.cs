@@ -59,7 +59,6 @@ public class TrackerManager : MonoBehaviour
         if (trail != null)
             trail.gameObject.SetActive(false);
 
-        // Nos suscribimos a cada curva y las dejamos apagadas hasta entrar al puzzle
         foreach (var curve in curveTrackers)
         {
             if (curve == null) continue;
@@ -172,7 +171,6 @@ public class TrackerManager : MonoBehaviour
         if (uiHieroglyph != null)
             uiHieroglyph.SetActive(true);
 
-        // Activamos la detección de las curvas recién cuando la cámara ya llegó al puzzle
         SetCurvesActive(true);
 
         isTransitioning = false;
@@ -182,7 +180,6 @@ public class TrackerManager : MonoBehaviour
     {
         isTransitioning = true;
 
-        // Desactivamos las curvas apenas empieza a salir del puzzle
         SetCurvesActive(false);
 
         if (trail != null)

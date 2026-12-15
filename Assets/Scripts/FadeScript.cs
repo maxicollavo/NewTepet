@@ -37,7 +37,6 @@ public class FadeScript : MonoBehaviour
     {
         canvasObject.SetActive(true);
 
-        // Poner alfa en 0
         foreach (var g in graphics)
         {
             Color c = g.color;
@@ -45,7 +44,6 @@ public class FadeScript : MonoBehaviour
             g.color = c;
         }
 
-        // Fade In
         float alpha = 0;
         while (alpha < 1)
         {
@@ -61,7 +59,6 @@ public class FadeScript : MonoBehaviour
 
         yield return new WaitForSeconds(displayTime);
 
-        // Fade Out
         while (alpha > 0)
         {
             alpha -= Time.deltaTime * fadeSpeed;

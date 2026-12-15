@@ -1,19 +1,15 @@
 using System.Collections;
 using UnityEngine;
 
-// Musica de fondo de todo el juego.
-// - Arranca despues de la intro con un fade.
-// - Suena una vuelta (96 s) y hace una pausa de silencio (solo queda el ambiente), y vuelve.
-// - Se baja sola en los momentos importantes (puzzle resuelto, ascensor/esfinge) para que peguen mas.
 public class MusicaJuego : MonoBehaviour
 {
     public static MusicaJuego Instance;
 
-    [SerializeField] private AudioClip intro;               // arranque con trompetas, va con la cinematica del sarcofago
+    [SerializeField] private AudioClip intro;
     [Range(0f, 1f)] [SerializeField] private float volumenIntro = 0.4f;
     [SerializeField] private AudioClip musica;
     [Range(0f, 1f)] [SerializeField] private float volumen = 0.26f;
-    [SerializeField] private float retrasoInicio = 14f;     // lo que dura la intro
+    [SerializeField] private float retrasoInicio = 14f;
     [SerializeField] private float fade = 4f;
     [SerializeField] private Vector2 silencioEntreVueltas = new Vector2(25f, 45f);
     [Header("Detalles de vida (sonidos sueltos cada tanto)")]
@@ -22,16 +18,16 @@ public class MusicaJuego : MonoBehaviour
     [SerializeField] private Vector2 cadaCuanto = new Vector2(25f, 60f);
     [Header("Bajadas")]
     [Range(0f, 1f)] [SerializeField] private float volumenAlBajar = 0.3f;
-    [SerializeField] private float segundosAscensor = 35f;   // bajando a la esfinge: silencio total
+    [SerializeField] private float segundosAscensor = 35f;
 
     private AudioSource src;
     private AudioSource srcIntro;
     private AudioSource srcDetalle;
     private int ultimoDetalle = -1;
-    private float nivel;          // 0..1 por los fades
+    private float nivel;
     private float objetivo;
-    private float bajadaHasta;    // musica baja (puzzle resuelto)
-    private float silencioHasta;  // musica apagada (ascensor)
+    private float bajadaHasta;
+    private float silencioHasta;
 
     private void Awake()
     {
@@ -72,14 +68,13 @@ public class MusicaJuego : MonoBehaviour
             src.Play();
             objetivo = 1f;
             yield return new WaitForSeconds(Mathf.Max(0f, musica.length - fade));
-            objetivo = 0f;                                   // fade out al final de la vuelta
+            objetivo = 0f;
             yield return new WaitForSeconds(fade);
             src.Stop();
             yield return new WaitForSeconds(Random.Range(silencioEntreVueltas.x, silencioEntreVueltas.y));
         }
     }
 
-    // cada tanto suena algo distinto (viento, arena, piedra, gong, ney lejano...) desde un costado al azar
     private IEnumerator Detalles()
     {
         yield return new WaitForSeconds(retrasoInicio + 15f);
@@ -110,7 +105,6 @@ public class MusicaJuego : MonoBehaviour
 
     private void AlAscensor() { Silenciar(segundosAscensor); }
 
-    // Para llamar desde cualquier lado: baja la musica unos segundos (p. ej. al resolver un puzzle)
     public static void Bajar(float segundos)
     {
         if (Instance) Instance.bajadaHasta = Mathf.Max(Instance.bajadaHasta, Time.time + segundos);

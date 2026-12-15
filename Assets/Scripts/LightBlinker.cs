@@ -25,14 +25,12 @@ public class LightBlinker : MonoBehaviour
 
         if (timer <= 0f)
         {
-            // Cambiar el estado de cada luz
             foreach (Light l in luces)
             {
                 if (l != null)
                     l.enabled = !l.enabled;
             }
 
-            // Reiniciar el temporizador con algo de aleatoriedad
             timer = intervalo + Random.Range(-variacion, variacion);
         }
     }

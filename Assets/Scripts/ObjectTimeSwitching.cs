@@ -36,7 +36,7 @@ public class ObjectTimeSwitching : MonoBehaviour, ISwitcheable
 
         if (activeDC != null && inactiveDC != null)
         {
-            inactiveObj.SetActive(true); // Mostrar antes de restaurar
+            inactiveObj.SetActive(true);
             StartCoroutine(activeDC.DissolveAndRestore(inactiveDC));
         }
 

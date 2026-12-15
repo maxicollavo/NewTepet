@@ -8,7 +8,6 @@ public class PickedObjData : MonoBehaviour
     private Dictionary<ObjectsToPick, bool> pickedObjects = new Dictionary<ObjectsToPick, bool>();
 
     private ObjectsToPick currentPickedObj = ObjectsToPick.None;
-    //Consultar a esta variable para saber el objeto que se tiene en la mano
     public ObjectsToPick CurrentPickedObj => currentPickedObj;
 
     private void Awake()
@@ -29,7 +28,6 @@ public class PickedObjData : MonoBehaviour
         }
     }
 
-    // Llamar a este metodo cuando un objeto sea recogido
     public void MarkAsPicked(ObjectsToPick obj)
     {
         if (pickedObjects.ContainsKey(obj))
@@ -40,7 +38,6 @@ public class PickedObjData : MonoBehaviour
         }
     }
 
-    //Llamar a este metodo cuando se suelte un objeto
     public void MarkAsThrowed(ObjectsToPick obj, bool state)
     {
         if (pickedObjects.ContainsKey(obj))
@@ -63,7 +60,6 @@ public class PickedObjData : MonoBehaviour
         }
     }
 
-    // Llamar a este metodo desde otros scripts para preguntar si ya fue recogido
     public bool WasPicked(ObjectsToPick obj)
     {
         return pickedObjects.TryGetValue(obj, out bool picked) && picked;

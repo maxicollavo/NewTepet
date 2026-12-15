@@ -95,11 +95,6 @@ public class PickToInventory : MonoBehaviour, Interactor
             if (_introLight == null) return;
             _introLight.SetActive(false);
         }
-
-        //if (isOnScale && plateSide != Plate.None)
-        //{
-        //    WeightManager.Instance.ResultMethod(plateSide, type.weight, false, false);
-        //}
     }
 
     public void DisableOutline()
@@ -123,7 +118,7 @@ public class PickToInventory : MonoBehaviour, Interactor
 
     private IEnumerator CannotPick()
     {
-        AudioManager.Instance.PlaySound("uiInterface", 0.5f); // feedback de que no se puede
+        AudioManager.Instance.PlaySound("uiInterface", 0.5f);
         EnableOutline();
         outline.OutlineColor = Color.red;
         yield return new WaitForSeconds(0.5f);

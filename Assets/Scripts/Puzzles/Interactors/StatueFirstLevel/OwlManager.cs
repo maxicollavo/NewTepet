@@ -38,7 +38,6 @@ public class OwlManager : MonoBehaviour
 
     private void CheckWinOnAnimFinish(OwlEvents events, int pos)
     {
-        // Chequeo original de victoria de todos los búhos
         bool allOwlsCorrect = true;
         foreach (var entry in owls)
         {

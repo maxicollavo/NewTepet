@@ -48,7 +48,7 @@ public class ActivateElevator : MonoBehaviour, Interactor
     {
         StartCoroutine(BoundariesOff());
         NewEventManager.TriggerElevatorButtonPressed();
-        AudioManager.Instance?.PlaySound("Ascensor bajando", 0.9f); // antes sonaba al iniciar el juego (estaba en Limites)
+        AudioManager.Instance?.PlaySound("Ascensor bajando", 0.9f);
         activateElevator.SetTrigger("Activate");
         coll.enabled = false;
 
