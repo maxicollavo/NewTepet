@@ -895910,7 +895910,7 @@ Light:
   m_BounceIntensity: 1
   m_ColorTemperature: 6570
   m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 2.059e-42, y: 2.524355e-29, z: 0, w: 6e-45}
+  m_BoundingSphereOverride: {x: 1.0469247e-38, y: 0, z: 0, w: 0}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ShadowRadius: 0
@@ -1580890,6 +1580890,75 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2931583719482117263}
   m_Mesh: {fileID: 8349543727463234374, guid: 4b98b16a7e3dd874783e4e6a1bc54b21, type: 3}
+--- !u!1001 &267582574280841153
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3255080738312494969, guid: 21cc94498f0076744aba2a521087f062, type: 3}
+      propertyPath: fireLight
+      value: 
+      objectReference: {fileID: 165175894}
+    - target: {fileID: 3306472811778575444, guid: 21cc94498f0076744aba2a521087f062, type: 3}
+      propertyPath: torchLightSource
+      value: 
+      objectReference: {fileID: 165175897}
+    - target: {fileID: 4896407032696220129, guid: 21cc94498f0076744aba2a521087f062, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 171.186
+      objectReference: {fileID: 0}
+    - target: {fileID: 4896407032696220129, guid: 21cc94498f0076744aba2a521087f062, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.5238168
+      objectReference: {fileID: 0}
+    - target: {fileID: 4896407032696220129, guid: 21cc94498f0076744aba2a521087f062, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 258.41583
+      objectReference: {fileID: 0}
+    - target: {fileID: 4896407032696220129, guid: 21cc94498f0076744aba2a521087f062, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4896407032696220129, guid: 21cc94498f0076744aba2a521087f062, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4896407032696220129, guid: 21cc94498f0076744aba2a521087f062, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4896407032696220129, guid: 21cc94498f0076744aba2a521087f062, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4896407032696220129, guid: 21cc94498f0076744aba2a521087f062, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4896407032696220129, guid: 21cc94498f0076744aba2a521087f062, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4896407032696220129, guid: 21cc94498f0076744aba2a521087f062, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6623598358631863000, guid: 21cc94498f0076744aba2a521087f062, type: 3}
+      propertyPath: LightsModule.light
+      value: 
+      objectReference: {fileID: 1223417621}
+    - target: {fileID: 9124088911236488152, guid: 21cc94498f0076744aba2a521087f062, type: 3}
+      propertyPath: m_Name
+      value: Sala 1 Menu
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 21cc94498f0076744aba2a521087f062, type: 3}
 --- !u!1 &295476338258483501
 GameObject:
   m_ObjectHideFlags: 0
@@ -1629083,3 +1629152,4 @@ SceneRoots:
   - {fileID: 1565158298}
   - {fileID: 629236056}
   - {fileID: 9104725}
+  - {fileID: 267582574280841153}
