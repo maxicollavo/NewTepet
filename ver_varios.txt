@@ -1,0 +1,201 @@
+##### ESFERAS
+ESFERA LevelOneEnvironment/SecondPart/SpherePuzzle/Sphere_Pivot
+  R LevelOneEnvironment/SecondPart/SpherePuzzle/Sphere_Pivot/EsferaMatJuntos act=False :: [0]EsferaMAT<Universal Render Pipeline/Lit> em=RGBA(0.000, 0.000, 0.000, 1.000)off, [1]StartBallLeft<Shader Graphs/PruebaEsfera>
+  R LevelOneEnvironment/SecondPart/SpherePuzzle/Sphere_Pivot/EsferaMatJuntos/pSphere2 act=False :: [0]Lit<Universal Render Pipeline/Lit> em=RGBA(0.000, 0.000, 0.000, 1.000)off
+  manager LevelOneEnvironment/SecondPart/SpherePuzzle/Manager sphereRenderer=LevelOneEnvironment/SecondPart/SpherePuzzle/MimicSphere (1)/EsferaMatJuntos :: [0]EsferaMAT<Universal Render Pipeline/Lit> em=RGBA(0.000, 0.000, 0.000, 1.000)off, [1]StartBallMat<Shader Graphs/RightSphere>
+  img LevelOneEnvironment/SecondPart/SpherePuzzle/Sphere_Pivot/Posiciones/Escarabajo
+  img LevelOneEnvironment/SecondPart/SpherePuzzle/Sphere_Pivot/Posiciones/1-OjoGanador
+  img LevelOneEnvironment/SecondPart/SpherePuzzle/Sphere_Pivot/Posiciones/2-PiramideGanadora
+  img LevelOneEnvironment/SecondPart/SpherePuzzle/Sphere_Pivot/Posiciones/Ojo
+  img LevelOneEnvironment/SecondPart/SpherePuzzle/Sphere_Pivot/Posiciones/3-BuhoGanador
+  cerca d=2,49 LevelOneEnvironment/FirstPart/Interactables/MainPuzzle/Button/Down act=True :: [0]Botones<Universal Render Pipeline/Lit> em=RGBA(0.019, 0.019, 0.019, 1.000)ON
+  cerca d=2,08 LevelOneEnvironment/FirstPart/Interactables/MainPuzzle/Waypoints/4/4-Top act=True :: [0]Lit<Universal Render Pipeline/Lit> em=RGBA(0.000, 0.000, 0.000, 1.000)off
+  cerca d=2,04 LevelOneEnvironment/FirstPart/Interactables/MainPuzzle/Button/Right act=True :: [0]Botones<Universal Render Pipeline/Lit> em=RGBA(0.019, 0.019, 0.019, 1.000)ON
+  cerca d=2,08 LevelOneEnvironment/FirstPart/Interactables/MainPuzzle/Piece_4/Cube (3) act=True :: [0]Lit<Universal Render Pipeline/Lit> em=RGBA(0.000, 0.000, 0.000, 1.000)off
+  cerca d=0,11 Decals/LevelOne/SecondPart/Interactables/LeftSphereBase act=True :: [0]Stand Esferas<Universal Render Pipeline/Lit> em=RGBA(0.000, 0.000, 0.000, 1.000)off
+  cerca d=2,09 LevelOneEnvironment/FirstPart/Interactables/MainPuzzle/Piece_4/Visuals act=True :: [0]Gato<Universal Render Pipeline/Lit> em=RGBA(0.000, 0.000, 0.000, 1.000)off
+  cerca d=2,42 LevelOneEnvironment/FirstPart/Interactables/MainPuzzle/Waypoints/3/3-Mid act=True :: [0]Lit<Universal Render Pipeline/Lit> em=RGBA(0.000, 0.000, 0.000, 1.000)off
+  cerca d=2,41 LevelOneEnvironment/FirstPart/Interactables/MainPuzzle/Waypoints/3/3-Down act=True :: [0]Lit<Universal Render Pipeline/Lit> em=RGBA(0.000, 0.000, 0.000, 1.000)off
+  cerca d=1,90 LevelOneEnvironment/FirstPart/Interactables/MainPuzzle/Waypoints/4/4-Mid act=True :: [0]Lit<Universal Render Pipeline/Lit> em=RGBA(0.000, 0.000, 0.000, 1.000)off
+ESFERA Nivel 3/Columnas/Pivot_Lvl3_InteractSphere
+  R Nivel 3/Columnas/Pivot_Lvl3_InteractSphere/EsferaMatJuntos act=False :: [0]EsferaMAT<Universal Render Pipeline/Lit> em=RGBA(0.000, 0.000, 0.000, 1.000)off, [1]Level3InteractSphere<Shader Graphs/PruebaEsfera>
+  R Nivel 3/Columnas/Pivot_Lvl3_InteractSphere/EsferaMatJuntos/pSphere2 act=False :: [0]Lit<Universal Render Pipeline/Lit> em=RGBA(0.000, 0.000, 0.000, 1.000)off
+  R Nivel 3/Columnas/Pivot_Lvl3_InteractSphere/CorrectLeftSphere (1) act=False :: [0]MAT_Sparks<Legacy Shaders/Particles/Additive>
+  manager Nivel 3/Columnas/ColumnSphere/ColumnSphereManager sphereRenderer=Nivel 3/BoardSphere/MimicSphere/EsferaMatJuntos :: [0]EsferaMAT<Universal Render Pipeline/Lit> em=RGBA(0.000, 0.000, 0.000, 1.000)off, [1]Level3MimicSphere<Shader Graphs/RightSphere>
+  img Nivel 3/Columnas/Pivot_Lvl3_InteractSphere/Posiciones/1-PiramideGanadora
+  img Nivel 3/Columnas/Pivot_Lvl3_InteractSphere/Posiciones/3-OjoGanador
+  img Nivel 3/Columnas/Pivot_Lvl3_InteractSphere/Posiciones/BuhoGanador
+  img Nivel 3/Columnas/Pivot_Lvl3_InteractSphere/Posiciones/2-Escarabajo
+  img Nivel 3/Columnas/Pivot_Lvl3_InteractSphere/Posiciones/Ojo
+  cerca d=2,43 Nivel 3/Pisos (1)/Piso 1 (67) act=True :: [0]Piso<Universal Render Pipeline/Lit> em=RGBA(0.009, 0.009, 0.009, 1.000)ON
+  cerca d=0,10 Nivel 3/Columnas/ColumnSphere/LeftSphereBase (1) act=True :: [0]Stand Esferas<Universal Render Pipeline/Lit> em=RGBA(0.000, 0.000, 0.000, 1.000)off
+  cerca d=1,82 Nivel 3/Paredes (1)/PARED (140) act=True :: [0]Pared Ladrillos<Universal Render Pipeline/Lit> em=RGBA(0.019, 0.019, 0.019, 1.000)off
+##### LASER ANILLOS
+LVL4 Lvl4_PuzzleManager laser=Laser act=False
+  cerca d=0,00 Laser act=False :: [0]Lit<Universal Render Pipeline/Lit> em=RGBA(0.000, 0.000, 0.000, 1.000)off
+  cerca d=0,03 Baston Laser/Cube act=True :: [0]PortalLaser<Tepet/PortalLaser>
+  cerca d=1,47 Baston Laser act=True :: [0]Baston Laser<Universal Render Pipeline/Lit> em=RGBA(1.000, 0.062, 0.000, 1.000)ON
+BASTON Baston Laser/Cube act=True :: [0]PortalLaser<Tepet/PortalLaser>
+##### OUTLINES
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 3/Puzzle Deslizable (1)/RightMid
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: FeatherPrefab
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: TutorialEnvironment/Doors/GrabPyramid_Door/Anillos Sala 1
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: LevelOneEnvironment/SecondPart/Interactables/TorchPuzzle/Anims/Pivot1/antorcha
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: LevelOneEnvironment/FirstPart/Interactables/Box/PivotAnimCaja/Caja (3)/Ahnk Brazo Roto/Path
+OUT RGBA(1.000, 1.000, 1.000, 1.000) w=2 mode=OutlineAll :: Nivel 4/Mesa Anillos
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 2/Cuenco Izquierda/CuencoIzq
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: DjedPrefab
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Hieroglyfics/Pluma de Maat/PlumaFigure
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 2/Puzzle Deslizable/RightMid
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 3/Columnas/ColumnSphere/LeftSphereBase (1)
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: HeartPrefab
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 1/MainPuzzle (1)/Piece_4
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Hieroglyfics/Circulo/Parte_Negra_Anillo/Path_Right
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 1/MainPuzzle (1)/Button/Left
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 4/Antorchas/TorchesAnims/Pivot1/antorcha
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: LizardPuzzleRoom/Pieces/Piece-UpLeft
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 2/Puzzle Deslizable/MidMid
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 2/Interactor
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 3/Puzzle Deslizable (1)/MidDown
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 4/Antorchas/TorchesAnims/Pivot2/antorcha 2
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 4/Gato
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: LevelOneEnvironment/SecondPart/Interactables/TorchPuzzle/Anims/Pivot2/antorcha 2
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 3/Columnas/Column3Table/R-Piece-Up/R-Piece-Up
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: LevelOneEnvironment/SecondPart/Animations/Cuenco con Sogas/Bola de cuenco
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Hieroglyfics/CirculoDer_Niv3/Parte_Negra_Anillo/Path_Left
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 3/Sarcofago 1 (1)
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Hieroglyfics/Ojo_Level2/Path
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: DoorToMainPuzzle/Placa Dorada (1)
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 4/Antorchas/TorchesAnims/Pivot4/antorcha 4
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Hieroglyfics/Circulo_Niv2/Parte_Negra_Anillo/Path_Right
+OUT RGBA(1.000, 1.000, 1.000, 1.000) w=2 mode=OutlineAll :: Vase (3)
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 3/Columnas/Column3Table
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: LizardPuzzleRoom/Pieces/Piece-MidMid
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: TutorialEnvironment/BotonFalso
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: BeetlePuzzleRoom/Pieces/Piece-UpMid
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: BeetlePuzzleRoom/Pieces/Piece-UpRight
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Hieroglyfics/Bastones/BastonesFigure
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Hieroglyfics/CirculoIzq_Niv3/Parte_Negra_Anillo/Path_Left
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: BeetlePuzzleRoom/Pieces/Piece-UpLeft
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=2 mode=OutlineAll :: Sala 3/Mesa Columnas
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 3/Columnas/Column2Table/L-Piece-Up/L-Piece-Up
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Hieroglyfics/CirculoIzq_Niv3/Parte_Negra_Anillo/Path_Right
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 2/Cuenco (4)
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 2/ExitDoor/Placa Dorada (1)
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 3/RightBackTable/R-Piece-Up/R-Piece-Up
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 3/Columnas/Column4Table/R-Piece-Up/R-Piece-Up
+OUT RGBA(0.868, 0.584, 0.094, 1.000) w=2 mode=OutlineAll :: Nivel 4/PrimerAnillo/Anillo_Chico
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Hieroglyfics/CirculoIzq_Niv3/CirculoFigure
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Hieroglyfics/Pluma de Maat/Path
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 3/Columnas/Column3Table/R-Piece-Mid/R-Piece-Mid
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 2/Cuenco (2)
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Hieroglyfics/CirculoDer_Niv3/Parte_Negra_Anillo/Path_Right
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 1/MainPuzzle (1)/Piece_2
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: LevelOneEnvironment/FirstPart/Interactables/MainPuzzle/Piece_3
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 3/LeftBackTable/L-Piece-/L-Piece-Up
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 1/MainPuzzle (1)/Button/Down
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 3/Columnas/Column1Table/L-Piece-Mid/L-Piece-Mid
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 3/LeftBackTable/L-Piece-/L-Piece-Down
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Hieroglyfics/Ojo_Level2/OjoFigure
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 3/Columnas/Pivot_Lvl3_InteractSphere
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 3/Columnas/Column4Table/R-Piece-Down/R-Piece-Down
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: LevelOneEnvironment/FirstPart/Interactables/MainPuzzle/Button/Up
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: BeetlePuzzleRoom/Pieces/Piece-MidMid
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: LizardPuzzleRoom/Pieces/Piece-UpMid
+OUT RGBA(1.000, 1.000, 1.000, 1.000) w=2 mode=OutlineAll :: Pressure_Plate_4
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 3/RightBackTable
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: LizardPuzzleRoom/Table/Interactor
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: LevelOneEnvironment/SecondPart/Interactables/LeftStatue/Body
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Hieroglyfics/Ojo de Ra/Path
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 3/RightBackTable/R-Piece-Mid/R-Piece-Mid
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: LevelOneEnvironment/SecondPart/SpherePuzzle/Sphere_Pivot
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Decals/LevelOne/SecondPart/Interactables/LeftSphereBase
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: LevelOneEnvironment/FirstPart/Interactables/MainPuzzle/Interactor
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Hieroglyfics/Ojo de Ra/OjoFigure
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: LevelOneEnvironment/FirstPart/Interactables/MainPuzzle/Button/Down
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 4/Placa Dorada (2)
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 1/MainPuzzle (1)/Piece_3
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: LevelOneEnvironment/SecondPart/Interactables/RightStatue/Body
+OUT RGBA(1.000, 1.000, 1.000, 1.000) w=2 mode=OutlineAll :: Hieroglyfics/Bastones/Path
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: BeetlePuzzleRoom/Table/Interactor
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: LevelOneEnvironment/FirstPart/Interactables/MainPuzzle/Piece_4
+OUT RGBA(1.000, 1.000, 1.000, 1.000) w=2 mode=OutlineAll :: Pressure_Plate_2
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 1/MainPuzzle (1)/Button/Right
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 3/Puzzle Deslizable (1)/LeftDown
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: CanopoPrefab
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 2/ExitDoor (1)/Placa Dorada (1)
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 3/Columnas/Column2Table
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 3/Mesa Vacia (1)
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 3/Columnas/Column4Table
+OUT RGBA(1.000, 1.000, 1.000, 1.000) w=5 mode=OutlineAll :: Nivel 4/Anillos/Elevator/Base/Button
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: LevelOneEnvironment/FirstPart/Interactables/Box/PivotAnimCaja/Caja (3)/Ahnk Brazo Roto/CajaFigure
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: LevelOneEnvironment/FirstPart/Interactables/MainPuzzle/Piece_1
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 1/OwlStatue/Interactor
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: LizardPuzzleRoom/Pieces/Piece-MidRight
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 1/MainPuzzle (1)/Button/Up
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 2/Puzzle Deslizable/MidUp
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: BeetlePuzzleRoom/Pieces/Piece-DownMid
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 3/RightBackTable/R-Piece-Down/R-Piece-Down
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Hieroglyfics/Circulo_Niv2/CirculoFigure
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: LevelOneEnvironment/SecondPart/Interactables/TorchPuzzle/Anims/Pivot4/antorcha 4
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 3/Columnas/Column1Table
+OUT RGBA(0.868, 0.584, 0.094, 1.000) w=2 mode=OutlineAll :: Nivel 4/PrimerAnillo
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 3/Puzzle Deslizable (1)/MidUp
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: LevelOneEnvironment/EnterLevel_Door/TutorialHieroglyfic/Ahnk Base Rota/DoorFigure
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: LizardPuzzleRoom/Pieces/Piece-DownLeft
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: LevelOneEnvironment/FirstPart/Interactables/MainPuzzle/Button/Right
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: LizardPuzzleRoom/Pieces/Piece-MidLeft
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 4/Antorchas/TorchesAnims/Pivot3/antorcha 3
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: NivelFinal/Altar/Ataud
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: StonePrefab
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: LevelOneEnvironment/FirstPart/Interactables/Box/Piece
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: LevelOneEnvironment/SecondPart/Interactables/TorchPuzzle/Anims/Pivot3/antorcha 3
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: BeetlePuzzleRoom/Pieces/Piece-MidLeft
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 2/Puzzle Deslizable/MidDown
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 3/Columnas/Mesa Columnas (1)
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: LizardPuzzleRoom/Pieces/Piece-UpRight
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 3/LeftBackTable
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 2/Cuenco Derecha/CuencoDer
+OUT RGBA(1.000, 1.000, 1.000, 1.000) w=2 mode=OutlineAll :: Vase (1)
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: LevelOneEnvironment/FirstPart/Placa Dorada
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 2/Puzzle Deslizable/RightUp
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 3/Puzzle Deslizable (1)/RightUp
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: BeetlePuzzleRoom/Pieces/Piece-MidRight
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Hieroglyfics/Circulo_Niv2/Parte_Negra_Anillo/Path_Left
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: LevelOneEnvironment/FirstPart/Interactables/MainPuzzle/Button/Left
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Hieroglyfics/Circulo/Parte_Negra_Anillo/Path_Left
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: LevelOneEnvironment/FirstPart/Interactables/MainPuzzle/Piece_2
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 3/Columnas/Column1Table/L-Piece-Up/L-Piece-Up
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 2/Cuenco (3)
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 3/Columnas/RecompensaColumnas/SphereToPick
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 3/Owl_Lvl3/Body
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: CuchilloPrefab
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Hieroglyfics/Circulo/CirculoFigure
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 3/LeftBackTable/L-Piece-/L-Piece-Mid
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 3/Columnas/Column2Table/L-Piece-Down/L-Piece-Down
+OUT RGBA(0.868, 0.584, 0.094, 1.000) w=2 mode=OutlineAll :: Nivel 4/TercerAnillo/Anillo_Grande
+OUT RGBA(1.000, 1.000, 1.000, 1.000) w=5 mode=OutlineAll :: Nivel 3/Obelisk/ButtonBase/Button
+OUT RGBA(1.000, 1.000, 1.000, 1.000) w=2 mode=OutlineAll :: Pressure_Plate_3
+OUT RGBA(1.000, 1.000, 1.000, 1.000) w=2 mode=OutlineAll :: Vase (2)
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 1/MainPuzzle (1)/Interactor
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 3/Columnas/Column3Table/R-Piece-Down/R-Piece-Down
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 3/Columnas/Column1Table/L-Piece-Down/L-Piece-Down
+OUT RGBA(1.000, 1.000, 1.000, 1.000) w=2 mode=OutlineAll :: Pressure_Plate_5
+OUT RGBA(1.000, 1.000, 1.000, 1.000) w=2 mode=OutlineAll :: SandCascade
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Hieroglyfics/CirculoDer_Niv3/CirculoFigure
+OUT RGBA(1.000, 1.000, 1.000, 1.000) w=2 mode=OutlineAll :: Pressure_Plate_1
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 3/Columnas/Column2Table/L-Piece-Mid/L-Piece-Mid
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 3/Puzzle Deslizable (1)/MidMid
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 1/MainPuzzle (1)/Piece_1
+OUT RGBA(0.868, 0.584, 0.094, 1.000) w=2 mode=OutlineAll :: Nivel 4/SegundoAnillo/Anillo_Medio
+OUT RGBA(1.000, 1.000, 1.000, 1.000) w=2 mode=OutlineAll :: Vase
+OUT RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll :: Nivel 3/Columnas/Column4Table/R-Piece-Mid/R-Piece-Mid
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: Sala 2/Puzzle Deslizable/RightDown
+OUT RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll :: TutorialEnvironment/GrabPyramid/Pyramid/Pyramid
+##### RESUMEN OUTLINES
+89x RGBA(1.000, 0.980, 0.404, 1.000) w=5 mode=OutlineAll
+47x RGBA(1.000, 0.979, 0.404, 1.000) w=5 mode=OutlineAll
+12x RGBA(1.000, 1.000, 1.000, 1.000) w=2 mode=OutlineAll
+4x RGBA(0.868, 0.584, 0.094, 1.000) w=2 mode=OutlineAll
+2x RGBA(1.000, 1.000, 1.000, 1.000) w=5 mode=OutlineAll
+1x RGBA(1.000, 0.980, 0.404, 1.000) w=2 mode=OutlineAll

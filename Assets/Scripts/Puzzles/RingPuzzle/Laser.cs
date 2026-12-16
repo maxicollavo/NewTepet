@@ -215,6 +215,7 @@ public class Laser : MonoBehaviour
             if (mirrorCounter == 3 && !hasWon)
             {
                 hasWon = true;
+                StartCoroutine(BrillarEsferaCentro(target)); // la esfera del medio se prende al ganar
             }
 
             return;
@@ -229,5 +230,29 @@ public class Laser : MonoBehaviour
     bool IsObjectTargetWinner(GameObject target)
     {
         return (winnerMask.value & (1 << target.layer)) != 0;
+    }
+    [Header("Esfera del medio al ganar")]
+    [SerializeField] Color brilloCentro = new Color(1f, 0.75f, 0.25f);
+    [SerializeField] float intensidadCentro = 4f;
+
+    System.Collections.IEnumerator BrillarEsferaCentro(GameObject target)
+    {
+        var rends = target.GetComponentsInChildren<Renderer>();
+        if (rends.Length == 0 && target.transform.parent) rends = target.transform.parent.GetComponentsInChildren<Renderer>();
+        var mats = new System.Collections.Generic.List<Material>();
+        foreach (var r in rends) if (!(r is LineRenderer) && !(r is ParticleSystemRenderer)) foreach (var m in r.materials) if (m && m.HasProperty("_EmissionColor")) { m.EnableKeyword("_EMISSION"); m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive; mats.Add(m); }
+        var luz = new GameObject("LuzEsferaCentro").AddComponent<Light>();
+        luz.transform.SetParent(target.transform, false);
+        luz.type = LightType.Point; luz.color = brilloCentro; luz.range = 4f; luz.intensity = 0f;
+        float t = 0f;
+        while (true)
+        {
+            t += Time.deltaTime;
+            float sube = Mathf.Clamp01(t / 1.5f);
+            float k = sube * (0.85f + 0.15f * Mathf.Sin(t * 2.5f));
+            foreach (var m in mats) m.SetColor("_EmissionColor", brilloCentro * intensidadCentro * k);
+            luz.intensity = 3f * k;
+            yield return null;
+        }
     }
 }

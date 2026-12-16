@@ -1,0 +1,220 @@
+R LevelOneEnvironment/SecondPart/SpherePuzzle/Sphere_Pivot/EsferaMatJuntos
+  MAT EsferaMAT <Universal Render Pipeline/Lit> Assets/Art/Assets/bola de vidrio/bola y mats/Esfera UN solo mat/EsferaMAT.mat
+     _WorkflowMode = 1
+     _BaseMap = Bola Nueva_Esfera_BaseMap (Assets/Art/Assets/bola de vidrio/bola y mats/Esfera UN solo mat/Bola Nueva_Esfera_BaseMap.png)
+     _BaseColor = RGBA(1.000, 1.000, 1.000, 1.000)
+     _Cutoff = 0,5
+     _Smoothness = 0,5
+     _SmoothnessTextureChannel = 0
+     _Metallic = 0
+     _MetallicGlossMap = -
+     _SpecColor = RGBA(0.200, 0.200, 0.200, 1.000)
+     _SpecGlossMap = -
+     _SpecularHighlights = 1
+     _EnvironmentReflections = 1
+     _BumpScale = 1
+     _BumpMap = Bola Nueva_Esfera_Normal (Assets/Art/Assets/bola de vidrio/bola y mats/Esfera UN solo mat/Bola Nueva_Esfera_Normal.png)
+     _Parallax = 0,005
+     _ParallaxMap = -
+     _OcclusionStrength = 1
+     _OcclusionMap = -
+     _EmissionColor = RGBA(0.000, 0.000, 0.000, 1.000)
+     _EmissionMap = Bola Nueva_Esfera_Emissive (Assets/Art/Assets/bola de vidrio/bola y mats/Esfera UN solo mat/Bola Nueva_Esfera_Emissive.png)
+     _DetailMask = Bola Nueva_Esfera_MaskMap (Assets/Art/Assets/bola de vidrio/bola y mats/Esfera UN solo mat/Bola Nueva_Esfera_MaskMap.png)
+     _DetailAlbedoMapScale = 1
+     _DetailAlbedoMap = -
+     _DetailNormalMapScale = 1
+     _DetailNormalMap = -
+     _ClearCoatMask = 0
+     _ClearCoatSmoothness = 0
+     _Surface = 0
+     _Blend = 0
+     _Cull = 2
+     _AlphaClip = 0
+     _SrcBlend = 1
+     _DstBlend = 0
+     _SrcBlendAlpha = 1
+     _DstBlendAlpha = 0
+     _ZWrite = 1
+     _BlendModePreserveSpecular = 1
+     _AlphaToMask = 0
+     _AddPrecomputedVelocity = 0
+     _ReceiveShadows = 1
+     _QueueOffset = 0
+     _MainTex = Bola Nueva_Esfera_BaseMap (Assets/Art/Assets/bola de vidrio/bola y mats/Esfera UN solo mat/Bola Nueva_Esfera_BaseMap.png)
+     _Color = RGBA(1.000, 1.000, 1.000, 1.000)
+     _GlossMapScale = 0
+     _Glossiness = 0
+     _GlossyReflections = 0
+     unity_Lightmaps = -
+     unity_LightmapsInd = -
+     unity_ShadowMasks = -
+  MAT StartBallLeft <Shader Graphs/PruebaEsfera> Assets/Art/Shaders/StartBallLeft.mat
+     _Texture2D = Bola Nueva_Esfera_Emissive (Assets/Art/Assets/bola de vidrio/bola y mats/Esfera UN solo mat/Bola Nueva_Esfera_Emissive.png)
+     _Color = RGBA(1.000, 0.792, 0.000, 0.000)
+     _bloom = 0,7
+     _OffsetPoint = 1
+     _Fill = 0,075
+     _speed = 2
+     _FillAmount = 0
+     _QueueOffset = 0
+     _QueueControl = 0
+     unity_Lightmaps = -
+     unity_LightmapsInd = -
+     unity_ShadowMasks = -
+R LevelOneEnvironment/SecondPart/SpherePuzzle/Sphere_Pivot/EsferaMatJuntos/pSphere2
+  MAT Lit <Universal Render Pipeline/Lit> Packages/com.unity.render-pipelines.universal/Runtime/Materials/Lit.mat
+     _WorkflowMode = 1
+     _BaseMap = -
+     _BaseColor = RGBA(0.500, 0.500, 0.500, 1.000)
+     _Cutoff = 0,5
+     _Smoothness = 0,5
+     _SmoothnessTextureChannel = 0
+     _Metallic = 0
+     _MetallicGlossMap = -
+     _SpecColor = RGBA(1.000, 1.000, 1.000, 1.000)
+     _SpecGlossMap = -
+     _SpecularHighlights = 1
+     _EnvironmentReflections = 1
+     _BumpScale = 1
+     _BumpMap = -
+     _Parallax = 0,02
+     _ParallaxMap = -
+     _OcclusionStrength = 1
+     _OcclusionMap = -
+     _EmissionColor = RGBA(0.000, 0.000, 0.000, 1.000)
+     _EmissionMap = -
+     _DetailMask = -
+     _DetailAlbedoMapScale = 1
+     _DetailAlbedoMap = -
+     _DetailNormalMapScale = 1
+     _DetailNormalMap = -
+     _ClearCoatMask = 0
+     _ClearCoatSmoothness = 0
+     _Surface = 0
+     _Blend = 0
+     _Cull = 2
+     _AlphaClip = 0
+     _SrcBlend = 1
+     _DstBlend = 0
+     _SrcBlendAlpha = 1
+     _DstBlendAlpha = 0
+     _ZWrite = 1
+     _BlendModePreserveSpecular = 1
+     _AlphaToMask = 0
+     _AddPrecomputedVelocity = 0
+     _ReceiveShadows = 1
+     _QueueOffset = 0
+     _MainTex = -
+     _Color = RGBA(0.500, 0.500, 0.500, 1.000)
+     _GlossMapScale = 1
+     _Glossiness = 0,5
+     _GlossyReflections = 1
+     unity_Lightmaps = -
+     unity_LightmapsInd = -
+     unity_ShadowMasks = -
+##### AUDIOSOURCES
+AS vol=0,35 loop=True awake=False 3d=1,0 max=14 en=True act=True clip=CascadaArena loop :: CascadaArena/SonidoCascada pos=(169.09, -15.39, -8.87)
+AS vol=1,00 loop=False awake=False 3d=1,0 max=6 en=True act=True clip=rocaMoviendose :: Sonidos3D/DoorRoom4 pos=(165.01, 0.51, 117.66)
+AS vol=1,00 loop=False awake=False 3d=1,0 max=2 en=True act=True clip=OpenBoxObject :: Sonidos3D/WinObjectsSounds/OpenBoxObjectGATO pos=(152.34, 1.52, 118.51)
+AS vol=0,12 loop=True awake=False 3d=1,0 max=7 en=True act=True clip=TorchFireLoop_Flaming Torch Sound for Sleeping _ Relaxing Fire Ambience-St.L :: Sala SUBTERRANEA/Luces Esfinge/Antorcha/SonidoFuego pos=(176.09, -14.51, -9.65)
+AS vol=1,00 loop=False awake=False 3d=0,0 max=500 en=True act=True clip=Levitacion Tapa Ataud :: S_IntroAnim/Levitation pos=(171.19, 3.52, 258.42)
+AS vol=1,00 loop=False awake=False 3d=1,0 max=6 en=True act=True clip=rocaMoviendose :: Sonidos3D/LevelFour_MainDoor pos=(179.64, 1.18, -23.55)
+AS vol=0,12 loop=True awake=False 3d=1,0 max=7 en=True act=True clip=TorchFireLoop_Flaming Torch Sound for Sleeping _ Relaxing Fire Ambience-St.L :: Sala SUBTERRANEA/Luces Esfinge/Antorcha (7)/SonidoFuego pos=(164.79, -14.51, -34.45)
+AS vol=1,00 loop=False awake=False 3d=1,0 max=10 en=True act=True clip=Obelisco bajando sonido_obelisco bajando-St.L :: Sonidos3D/WinObjectsSounds/ObeliskMoving pos=(179.24, 3.89, 60.76)
+AS vol=0,12 loop=True awake=False 3d=1,0 max=7 en=True act=True clip=TorchFireLoop_Flaming Torch Sound for Sleeping _ Relaxing Fire Ambience-St.L :: Sala SUBTERRANEA/Luces Esfinge/Antorcha (1)/SonidoFuego pos=(164.59, -14.51, -9.65)
+AS vol=1,00 loop=True awake=False 3d=1,0 max=7 en=True act=True clip=TorchFireLoop_Flaming Torch Sound for Sleeping _ Relaxing Fire Ambience-St.L :: LevelOneEnvironment/SecondPart/Interactables/TorchPuzzle/Anims/Pivot2/antorcha 2 pos=(188.05, 2.73, 134.77)
+AS vol=1,00 loop=False awake=False 3d=1,0 max=2 en=True act=True clip=rocaMoviendose :: Sonidos3D/LevelOne_ExitDoor pos=(180.10, 0.70, 129.12)
+AS vol=0,10 loop=True awake=True 3d=1,0 max=4 en=True act=True clip=Lights_myedit_ai_sfx_0525211230-St.L :: LevelOneEnvironment/FirstPart/Lights/Luz de Tubo pos=(178.52, 0.51, 154.42)
+AS vol=1,00 loop=True awake=False 3d=1,0 max=7 en=True act=True clip=TorchFireLoop_Flaming Torch Sound for Sleeping _ Relaxing Fire Ambience-St.L :: LevelOneEnvironment/SecondPart/Interactables/TorchPuzzle/Anims/Pivot1/antorcha pos=(188.06, 2.62, 143.65)
+AS vol=0,12 loop=True awake=True 3d=0,0 max=20 en=True act=True clip=AmbienteAnillos :: AmbienteGlobal pos=(179.68, 3.23, 2.29)
+AS vol=1,00 loop=False awake=False 3d=1,0 max=12 en=True act=True clip=rocaMoviendose :: Sonidos3D/DoorExitRoom pos=(179.72, 0.51, 93.65)
+AS vol=1,00 loop=True awake=False 3d=1,0 max=7 en=True act=True clip=TorchFireLoop_Flaming Torch Sound for Sleeping _ Relaxing Fire Ambience-St.L :: Sala 4/Antorchas/TorchesAnims/Pivot2/antorcha 2 pos=(139.12, 2.73, 122.92)
+AS vol=1,00 loop=False awake=False 3d=1,0 max=2 en=True act=True clip=rocaMoviendose :: Sonidos3D/3DFirstDecalPuzzleExit pos=(179.86, 2.55, 170.73)
+AS vol=0,12 loop=True awake=False 3d=1,0 max=7 en=True act=True clip=TorchFireLoop_Flaming Torch Sound for Sleeping _ Relaxing Fire Ambience-St.L :: Sala SUBTERRANEA/Luces Esfinge/Antorcha (6)/SonidoFuego pos=(183.69, -14.51, -34.65)
+AS vol=1,00 loop=False awake=False 3d=0,9 max=3 en=True act=True clip=rocaMoviendose :: Sonidos3D/3DOpenLevel pos=(165.67, 2.56, 243.83)
+AS vol=1,00 loop=False awake=False 3d=0,0 max=500 en=True act=True clip=Sonidos Interaccion_4 :: BrickAudio pos=(167.13, 1.90, 64.75)
+AS vol=0,12 loop=True awake=False 3d=1,0 max=7 en=True act=True clip=TorchFireLoop_Flaming Torch Sound for Sleeping _ Relaxing Fire Ambience-St.L :: Sala SUBTERRANEA/Luces Esfinge/Antorcha (5)/SonidoFuego pos=(170.99, -14.51, -34.65)
+AS vol=1,00 loop=True awake=False 3d=1,0 max=7 en=True act=True clip=TorchFireLoop_Flaming Torch Sound for Sleeping _ Relaxing Fire Ambience-St.L :: LevelOneEnvironment/SecondPart/Interactables/TorchPuzzle/Anims/Pivot3/antorcha 3 pos=(171.90, 2.65, 134.75)
+AS vol=1,00 loop=True awake=False 3d=1,0 max=7 en=True act=True clip=TorchFireLoop_Flaming Torch Sound for Sleeping _ Relaxing Fire Ambience-St.L :: LevelOneEnvironment/SecondPart/Interactables/TorchPuzzle/Anims/Pivot4/antorcha 4 pos=(171.97, 2.65, 143.66)
+AS vol=0,10 loop=True awake=True 3d=1,0 max=4 en=True act=True clip=Lights_myedit_ai_sfx_0525211230-St.L :: LevelOneEnvironment/FirstPart/Lights/Luz de Tubo (2) pos=(178.25, 0.51, 167.98)
+AS vol=1,00 loop=True awake=False 3d=1,0 max=7 en=True act=True clip=TorchFireLoop_Flaming Torch Sound for Sleeping _ Relaxing Fire Ambience-St.L :: Sala 4/Antorchas/TorchesAnims/Pivot1/antorcha pos=(148.73, 2.62, 117.41)
+AS vol=0,90 loop=False awake=False 3d=0,0 max=500 en=False act=True clip=Ascensor bajando :: Nivel 4/Anillos/Limites pos=(179.68, 0.23, 2.29)
+AS vol=0,12 loop=True awake=False 3d=1,0 max=7 en=True act=True clip=TorchFireLoop_Flaming Torch Sound for Sleeping _ Relaxing Fire Ambience-St.L :: Sala SUBTERRANEA/Luces Esfinge/Antorcha (3)/SonidoFuego pos=(173.70, -14.51, -22.43)
+AS vol=1,00 loop=False awake=False 3d=1,0 max=2 en=True act=True clip=OpenBox :: Sonidos3D/WinObjectsSounds/OpenBoxObjecttFIRST JERO pos=(186.24, 3.60, 155.94)
+AS vol=1,00 loop=False awake=False 3d=1,0 max=10 en=True act=True clip=WinObject :: Sonidos3D/WinObjectsSounds/WinObcjectCOLUMNS pos=(140.09, 1.52, 87.37)
+AS vol=0,12 loop=True awake=False 3d=1,0 max=7 en=True act=True clip=TorchFireLoop_Flaming Torch Sound for Sleeping _ Relaxing Fire Ambience-St.L :: Sala SUBTERRANEA/Luces Esfinge/Antorcha (2)/SonidoFuego pos=(183.39, -14.51, -9.65)
+AS vol=1,00 loop=False awake=False 3d=1,0 max=6 en=True act=True clip=rocaMoviendose :: Sonidos3D/DoorRoom2 pos=(194.87, 0.51, 101.82)
+AS vol=0,30 loop=False awake=False 3d=0,0 max=500 en=True act=True clip=GiroAnillo2 :: Nivel 4/RingManager pos=(176.85, -1.24, 3.11)
+AS vol=1,00 loop=True awake=False 3d=0,0 max=500 en=True act=True clip=Sonidos de slider_5 :: SliderAUDIO (1) pos=(167.13, 1.90, 64.75)
+AS vol=1,00 loop=False awake=False 3d=1,0 max=5 en=True act=True clip=WinObject :: Sonidos3D/WinObjectsSounds/WinObcjectBUHO pos=(218.16, 1.52, 132.91)
+AS vol=0,12 loop=True awake=False 3d=1,0 max=7 en=True act=True clip=TorchFireLoop_Flaming Torch Sound for Sleeping _ Relaxing Fire Ambience-St.L :: Sala SUBTERRANEA/Luces Esfinge/Antorcha (9)/SonidoFuego pos=(194.79, -14.51, -9.05)
+AS vol=1,00 loop=False awake=False 3d=1,0 max=10 en=True act=True clip=WinObject :: Sonidos3D/WinObjectsSounds/WinObcjectColumnsLevelThree pos=(165.47, 1.52, 67.51)
+AS vol=0,12 loop=True awake=False 3d=1,0 max=7 en=True act=True clip=TorchFireLoop_Flaming Torch Sound for Sleeping _ Relaxing Fire Ambience-St.L :: Sala SUBTERRANEA/Luces Esfinge/Antorcha (4)/SonidoFuego pos=(182.50, -14.51, -22.82)
+AS vol=1,00 loop=False awake=False 3d=1,0 max=3 en=True act=True clip=OpenBoxObject :: Sonidos3D/WinObjectsSounds/OpenBoxObjectBUHO pos=(218.16, 1.52, 132.91)
+AS vol=1,00 loop=False awake=False 3d=0,0 max=500 en=True act=True clip=Sonidos Interaccion_4 :: SliderAUDIO pos=(167.13, 1.90, 64.75)
+AS vol=0,12 loop=True awake=False 3d=1,0 max=7 en=True act=True clip=TorchFireLoop_Flaming Torch Sound for Sleeping _ Relaxing Fire Ambience-St.L :: Sala SUBTERRANEA/Luces Esfinge/Antorcha (8)/SonidoFuego pos=(194.79, -14.51, -34.45)
+AS vol=1,00 loop=False awake=False 3d=1,0 max=3 en=True act=True clip=OpenTramp :: Sonidos3D/OpenTramp3dSound pos=(179.86, 6.39, 137.81)
+AS vol=1,00 loop=False awake=False 3d=1,0 max=2 en=True act=True clip=WinObject :: Sonidos3D/WinObjectsSounds/WinObcjectFIRST JERO pos=(186.03, 2.93, 155.93)
+AS vol=1,00 loop=True awake=False 3d=1,0 max=7 en=True act=True clip=TorchFireLoop_Flaming Torch Sound for Sleeping _ Relaxing Fire Ambience-St.L :: Sala 4/Antorchas/TorchesAnims/Pivot3/antorcha 3 pos=(147.95, 2.65, 137.42)
+AS vol=1,00 loop=False awake=False 3d=1,0 max=2 en=True act=True clip=OpenBoxObject :: Sonidos3D/WinObjectsSounds/OpenBoxObjectColumnsLevelThree pos=(165.46, 1.52, 67.58)
+AS vol=0,50 loop=True awake=False 3d=1,0 max=26 en=False act=True clip=ambiente sala esfinge :: Sala SUBTERRANEA/Sonido ambiente pos=(179.55, -15.39, -22.05)
+AS vol=1,00 loop=False awake=False 3d=1,0 max=6 en=True act=True clip=WinObject :: Sonidos3D/WinObjectsSounds/WinObcjectGATO pos=(152.34, 1.52, 118.51)
+AS vol=1,00 loop=True awake=False 3d=1,0 max=7 en=True act=True clip=TorchFireLoop_Flaming Torch Sound for Sleeping _ Relaxing Fire Ambience-St.L :: TutorialEnvironment/AntorchaIntro/antorcha 4 (1) pos=(182.16, 3.54, 251.01)
+AS vol=1,00 loop=False awake=False 3d=1,0 max=5 en=True act=True clip=rocaMoviendose :: Sonidos3D/3DGrabPyramid pos=(183.27, 2.56, 247.21)
+AS vol=1,00 loop=False awake=False 3d=1,0 max=6 en=True act=True clip=rocaMoviendose :: Sonidos3D/LevelThreeEnterDoorSound pos=(179.72, 0.51, 77.83)
+AS vol=1,00 loop=False awake=False 3d=1,0 max=1 en=True act=True clip=rocaMoviendose :: Sonidos3D/3DFirstDecalPuzzleEnter pos=(179.86, 2.55, 172.10)
+AS vol=1,00 loop=False awake=False 3d=0,0 max=500 en=True act=True clip=- :: FPController pos=(169.55, 1.91, 49.46)
+AS vol=1,00 loop=False awake=False 3d=1,0 max=16 en=True act=True clip=WinObject :: Sonidos3D/WinObjectsSounds/WinObcjectRIO pos=(226.09, 1.52, 83.88)
+AS vol=1,00 loop=False awake=False 3d=1,0 max=2 en=True act=True clip=OpenBoxObject :: Sonidos3D/WinObjectsSounds/OpenBoxObjectCOLUMNS pos=(140.09, 1.52, 87.37)
+AS vol=1,00 loop=False awake=False 3d=1,0 max=6 en=True act=True clip=rocaMoviendose :: Sonidos3D/DoorRoom3 pos=(165.18, 0.51, 101.57)
+AS vol=1,00 loop=False awake=False 3d=1,0 max=6 en=True act=True clip=rocaMoviendose :: Sonidos3D/DoorRoom1 pos=(195.23, 0.51, 117.83)
+AS vol=1,00 loop=True awake=False 3d=1,0 max=7 en=True act=True clip=TorchFireLoop_Flaming Torch Sound for Sleeping _ Relaxing Fire Ambience-St.L :: Sala 4/Antorchas/TorchesAnims/Pivot4/antorcha 4 pos=(157.28, 2.65, 132.08)
+AS vol=1,00 loop=False awake=False 3d=1,0 max=2 en=True act=True clip=OpenBoxObject :: Sonidos3D/WinObjectsSounds/OpenBoxObjectRIO pos=(226.09, 1.52, 83.88)
+MUSICA volumenIntro = 0,22
+MUSICA volumen = 0,26
+MUSICA retrasoInicio = 14
+MUSICA fade = 4
+MUSICA volumenDetalles = 0,05
+MUSICA volumenAlBajar = 0,3
+MUSICA segundosAscensor = 35
+##### ANILLOS
+COMP RingPuzzleManager :: Nivel 4/RingManager act=True
+   m_Script -> RingPuzzleManager (MonoScript)
+   controller -> Nivel 4/Mesa Anillos (RingPuzzleController)
+   rotationSound -> Nivel 4/RingManager (AudioSource)
+   laser -> Laser (Laser)
+COMP RingPuzzleController :: Nivel 4/Mesa Anillos act=True
+   m_Script -> RingPuzzleController (MonoScript)
+   puzzleCam -> Nivel 4/RingPuzzle_CM (GameObject)
+   uiRingPuzzle -> tutorialAnillos (GameObject)
+COMP Ring :: Nivel 4/PrimerAnillo act=True
+   m_Script -> Ring (MonoScript)
+COMP Lvl4_PuzzleManager :: Lvl4_PuzzleManager act=True
+   m_Script -> Lvl4_PuzzleManager (MonoScript)
+   laser -> Laser (GameObject)
+   door -> DoorToMainPuzzle (Animator)
+   doorSound -> Sonidos3D/LevelFour_MainDoor (AudioSource)
+COMP Ring :: Nivel 4/PrimerAnillo/Anillo_Chico act=True
+   m_Script -> Ring (MonoScript)
+COMP LaserVisuales :: Baston Laser act=True
+   m_Script -> LaserVisuales (MonoScript)
+   laser -> Laser (GameObject)
+   portal -> Baston Laser/Cube (MeshRenderer)
+   baston -> Baston Laser (MeshRenderer)
+   salaAnillos -> Nivel 4 (Transform)
+COMP Ring :: Nivel 4/SegundoAnillo/Anillo_Medio act=True
+   m_Script -> Ring (MonoScript)
+COMP Ring :: Nivel 4/TercerAnillo/Anillo_Grande act=True
+   m_Script -> Ring (MonoScript)
+   ringMaterialShader -> Shader Graphs_AnillosShader (Material)
+COMP Laser :: Laser act=False
+   m_Script -> Laser (MonoScript)
+COMP LaserStatue :: Nivel 4/SegundoAnillo/Stand Moneda Cuadrado act=True
+   m_Script -> LaserStatue (MonoScript)
+   laserPoint -> Nivel 4/SegundoAnillo/Stand Moneda Cuadrado/LaserPoint (Transform)
+COMP LaserStatue :: Nivel 4/TercerAnillo/Stand Moneda Diamante act=True
+   m_Script -> LaserStatue (MonoScript)
+   laserPoint -> Nivel 4/TercerAnillo/Stand Moneda Diamante/LaserPoint (Transform)
+ANILLO-R TutorialEnvironment/Doors/GrabPyramid_Door/Anillos Sala 1/Centro act=True pos=(183.04, 4.52, 247.11) :: [0]Anillos Sala 1<Universal Render Pipeline/Lit> em=RGBA(0.000, 0.000, 0.000, 1.000)off
+ANILLO-R Nivel 4/Anillos/Centro (1) act=True pos=(179.61, 13.15, 2.27) :: [0]Anillos<Universal Render Pipeline/Lit> em=RGBA(0.054, 0.022, 0.000, 1.000)ON

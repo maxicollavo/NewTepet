@@ -1,0 +1,168 @@
+playing=False t=1,436196
+right=Camera/PyramidCam/RightArm  left=Camera/PyramidCam/LeftArm
+PADRE Camera/PyramidCam lp=0,0000,0,0000,0,0000 lr=0,0000,0,0000,0,0000 ls=1,0000,1,0000,1,0000
+PADRE Camera lp=170,6330,2,9240,259,2350 lr=328,3889,89,9985,0,0008 ls=1,0000,1,0000,1,0000
+RightArm lp=0,5180,-0,2360,0,2480 lr=0,0000,0,0000,0,0000 ls=1,0000,1,0000,1,0000 act=True
+  [BrazoVivo en=True]
+  Hand Pyramid lp=-0,2240,0,1000,0,6600 lr=0,0000,0,0000,0,0000 ls=0,0665,0,0665,0,0665 act=False
+    [PyramidAnimations en=True]
+    ReadVertex lp=-0,4501,2,6272,-0,4500 lr=0,0000,0,0000,0,0000 ls=0,9173,0,7671,0,9173 act=True
+      LaserVertex lp=0,4906,0,2774,0,4906 lr=0,0000,0,0000,0,0000 ls=1,0902,1,3037,1,0902 act=True
+    polySurface10 lp=-1,2726,1,2515,1,2727 lr=0,0000,0,0000,0,0000 ls=3,4856,3,4856,3,4856 act=False
+    polySurface11 lp=0,0000,1,5539,-0,0001 lr=0,0000,0,0000,0,0000 ls=0,9173,0,9173,0,9173 act=True
+    TimeVertex lp=-1,2688,1,2579,-1,2687 lr=0,0000,0,0000,0,0000 ls=3,4856,3,4856,3,4856 act=False
+    polySurface16 lp=1,2696,1,2566,-1,2695 lr=0,0000,0,0000,0,0000 ls=3,4856,3,4856,3,4856 act=False
+    polySurface17 lp=1,2560,1,2793,1,2561 lr=0,0000,0,0000,0,0000 ls=3,4856,3,4856,3,4856 act=False
+    top lp=0,0000,2,6400,0,0000 lr=0,0000,0,0000,0,0000 ls=1,0000,1,0000,1,0000 act=True
+  brazoconSkin (3) lp=0,1299,-0,0400,0,6800 lr=20,9700,258,6260,348,5080 ls=0,1174,0,1174,0,1174 act=True
+    [SignalReceiver en=True]
+    LowPolyRig lp=0,9700,0,0000,0,0000 lr=0,0000,0,0000,0,0000 ls=1,0000,1,0000,1,0000 act=True
+    plano de benda lp=-0,2800,0,1800,-0,7300 lr=357,8535,267,8653,359,2262 ls=633,9363,679,0135,111,7618 act=False
+    Main lp=-5,5278,-0,6168,0,3559 lr=353,0070,181,1060,7,4580 ls=1,0000,1,0000,1,0000 act=True
+      Muñeca lp=-2,7219,-0,2572,-0,0026 lr=1,8190,358,2390,345,4550 ls=1,0000,1,0000,1,0000 act=True
+        Palma lp=-1,3808,0,1263,-0,0107 lr=0,0000,309,8940,0,0000 ls=1,0000,1,0000,1,0000 act=True
+          Finger1 lp=-0,7484,0,0572,-0,0215 lr=0,0000,47,3800,352,2260 ls=1,0000,1,0000,1,0000 act=True
+            joint2 lp=-0,5159,0,1535,-0,2027 lr=0,0000,4,8294,0,0000 ls=1,0000,1,0000,1,0000 act=True
+              joint3 lp=-0,5647,0,2625,0,0689 lr=0,0000,176,3478,0,0000 ls=1,0000,1,0000,1,0000 act=True
+          Finger2 lp=-0,5398,0,2097,0,1667 lr=0,0000,54,4350,0,0000 ls=1,0000,1,0000,1,0000 act=True
+            joint5 lp=-0,5333,0,1441,-0,0368 lr=0,0000,351,2019,0,0000 ls=1,0000,1,0000,1,0000 act=True
+              joint6 lp=-0,5814,0,2687,-0,0221 lr=0,0000,325,2311,0,0000 ls=1,0000,1,0000,1,0000 act=True
+          joint7 lp=-0,3866,0,2357,0,3142 lr=0,0000,45,0680,0,0000 ls=1,0000,1,0000,1,0000 act=True
+            joint8 lp=-0,3634,0,1131,0,0623 lr=0,0000,4,7213,0,0000 ls=1,0000,1,0000,1,0000 act=True
+              joint9 lp=-0,8290,0,2629,-0,0382 lr=0,0000,321,0784,0,0000 ls=1,0000,1,0000,1,0000 act=True
+          joint10 lp=0,1764,0,3651,0,6209 lr=0,0000,65,9873,359,6924 ls=1,0000,1,0000,1,0000 act=True
+            joint11 lp=-0,3512,0,0602,0,0099 lr=9,5150,13,7750,349,2840 ls=1,0000,1,0000,1,0000 act=True
+              joint12 lp=-0,4879,0,1305,-0,1254 lr=0,0000,301,1012,0,0000 ls=1,0000,1,0000,1,0000 act=True
+          joint13 lp=-0,1876,0,2871,0,3914 lr=0,0000,53,7185,0,0000 ls=1,0000,1,0000,1,0000 act=True
+            joint14 lp=-0,3782,0,1248,0,0564 lr=0,0000,13,2740,0,0000 ls=1,0000,1,0000,1,0000 act=True
+              joint15 lp=-0,6674,0,2437,-0,1766 lr=0,0000,303,8754,0,0000 ls=1,0000,1,0000,1,0000 act=True
+ANIMATOR Camera/PyramidCam/RightArm enabled=True ctrl=null applyRoot=False
+ANIMATOR Camera/PyramidCam enabled=True ctrl=null applyRoot=False
+ANIMATOR Camera/PyramidCam/RightArm/brazoconSkin (3) enabled=False ctrl=BrazoDer applyRoot=True
+  clip HandleIdle len=3,833333
+    Main/Muñeca/Palma/Finger2 m_LocalPosition.x v0=-0,5398072 vEnd=-0,5398072
+    Main/Muñeca/Palma/Finger2 m_LocalPosition.y v0=0,2096631 vEnd=0,2096631
+    Main/Muñeca/Palma/Finger2 m_LocalPosition.z v0=0,1667203 vEnd=0,1667203
+    Main/Muñeca/Palma/joint7 m_LocalPosition.x v0=-0,3865595 vEnd=-0,3865595
+    Main/Muñeca/Palma/joint7 m_LocalPosition.y v0=0,235663 vEnd=0,235663
+    Main/Muñeca/Palma/joint7 m_LocalPosition.z v0=0,3142043 vEnd=0,3142043
+    Main/Muñeca/Palma/joint7 localEulerAnglesRaw.x v0=0 vEnd=0
+    Main/Muñeca/Palma/joint7 localEulerAnglesRaw.y v0=45,068 vEnd=45,068
+    Main/Muñeca/Palma/joint7 localEulerAnglesRaw.z v0=0 vEnd=0
+    Main/Muñeca/Palma/Finger2 localEulerAnglesRaw.x v0=0 vEnd=0
+    Main/Muñeca/Palma/Finger2 localEulerAnglesRaw.y v0=54,435 vEnd=54,435
+    Main/Muñeca/Palma/Finger2 localEulerAnglesRaw.z v0=0 vEnd=0
+    Main/Muñeca/Palma/Finger1 m_LocalPosition.x v0=-0,7484272 vEnd=-0,7484272
+    Main/Muñeca/Palma/Finger1 m_LocalPosition.y v0=0,05718345 vEnd=0,05718345
+    Main/Muñeca/Palma/Finger1 m_LocalPosition.z v0=-0,02152557 vEnd=-0,02152557
+    Main/Muñeca/Palma/Finger1 localEulerAnglesRaw.x v0=0 vEnd=0
+    Main/Muñeca/Palma/Finger1 localEulerAnglesRaw.y v0=47,38 vEnd=47,38
+    Main/Muñeca/Palma/Finger1 localEulerAnglesRaw.z v0=-7,774 vEnd=-7,774
+    Main/Muñeca/Palma m_LocalPosition.x v0=-1,38078 vEnd=-1,38078
+    Main/Muñeca/Palma m_LocalPosition.y v0=0,1263064 vEnd=0,1263064
+    Main/Muñeca/Palma m_LocalPosition.z v0=-0,01072807 vEnd=-0,01072807
+    Main/Muñeca/Palma localEulerAnglesRaw.x v0=0 vEnd=0
+    Main/Muñeca/Palma localEulerAnglesRaw.y v0=-50,106 vEnd=-50,106
+    Main/Muñeca/Palma localEulerAnglesRaw.z v0=0 vEnd=0
+    Main/Muñeca m_LocalPosition.x v0=-2,721944 vEnd=-2,721944
+    Main/Muñeca m_LocalPosition.y v0=-0,2572443 vEnd=-0,2572443
+    Main/Muñeca m_LocalPosition.z v0=-0,002575465 vEnd=-0,002575465
+    Main/Muñeca localEulerAnglesRaw.x v0=1,819 vEnd=1,819
+    Main/Muñeca localEulerAnglesRaw.y v0=-1,761 vEnd=-1,761
+    Main/Muñeca localEulerAnglesRaw.z v0=-14,545 vEnd=-14,545
+    Main m_LocalPosition.x v0=-5,527799 vEnd=-5,527799
+    Main m_LocalPosition.y v0=-0,6167844 vEnd=-0,6167844
+    Main m_LocalPosition.z v0=0,3559183 vEnd=0,3559183
+    Main localEulerAnglesRaw.x v0=-6,993 vEnd=-6,993
+    Main localEulerAnglesRaw.y v0=181,106 vEnd=181,106
+    Main localEulerAnglesRaw.z v0=7,458 vEnd=7,458
+  clip HandOpen len=2,5
+    Main m_LocalPosition.x v0=-5,889943 vEnd=-5,889943
+    Main m_LocalPosition.y v0=-0,4699641 vEnd=-0,4699641
+    Main m_LocalPosition.z v0=0,5200396 vEnd=0,5200396
+    Main/Muñeca m_LocalPosition.x v0=-2,721972 vEnd=-2,721972
+    Main/Muñeca m_LocalPosition.y v0=-0,2572512 vEnd=-0,2572512
+    Main/Muñeca m_LocalPosition.z v0=-0,002561294 vEnd=-0,002561294
+    Main/Muñeca localEulerAnglesRaw.x v0=0 vEnd=0
+    Main/Muñeca localEulerAnglesRaw.y v0=1,548 vEnd=1,548
+    Main/Muñeca localEulerAnglesRaw.z v0=1,961 vEnd=1,961
+    Main localEulerAnglesRaw.x v0=0,117 vEnd=0,117
+    Main localEulerAnglesRaw.y v0=-175,034 vEnd=-175,034
+    Main localEulerAnglesRaw.z v0=-1,957 vEnd=-1,957
+    Main/Muñeca/Palma/Finger1 m_LocalPosition.x v0=-0,7484272 vEnd=-0,7484272
+    Main/Muñeca/Palma/Finger1 m_LocalPosition.y v0=0,05718345 vEnd=0,05718345
+    Main/Muñeca/Palma/Finger1 m_LocalPosition.z v0=-0,02152557 vEnd=-0,02152557
+    Main/Muñeca/Palma/Finger1 localEulerAnglesRaw.x v0=0 vEnd=0
+    Main/Muñeca/Palma/Finger1 localEulerAnglesRaw.y v0=47,38 vEnd=47,38
+    Main/Muñeca/Palma/Finger1 localEulerAnglesRaw.z v0=-7,774 vEnd=-7,774
+    Main/Muñeca/Palma/Finger2 m_LocalPosition.x v0=-0,5398072 vEnd=-0,5398072
+    Main/Muñeca/Palma/Finger2 m_LocalPosition.y v0=0,2096631 vEnd=0,2096631
+    Main/Muñeca/Palma/Finger2 m_LocalPosition.z v0=0,1667203 vEnd=0,1667203
+    Main/Muñeca/Palma/Finger2 localEulerAnglesRaw.x v0=0 vEnd=0
+    Main/Muñeca/Palma/Finger2 localEulerAnglesRaw.y v0=54,435 vEnd=54,435
+    Main/Muñeca/Palma/Finger2 localEulerAnglesRaw.z v0=0 vEnd=0
+    Main/Muñeca/Palma/joint10 m_LocalPosition.x v0=0,1763836 vEnd=0,1763836
+    Main/Muñeca/Palma/joint10 m_LocalPosition.y v0=0,3650923 vEnd=0,3650923
+    Main/Muñeca/Palma/joint10 m_LocalPosition.z v0=0,6208992 vEnd=0,6208992
+    Main/Muñeca/Palma/joint10 localEulerAnglesRaw.x v0=0 vEnd=0
+    Main/Muñeca/Palma/joint10 localEulerAnglesRaw.y v0=65,987 vEnd=65,987
+    Main/Muñeca/Palma/joint10 localEulerAnglesRaw.z v0=-0,308 vEnd=-0,308
+    Main/Muñeca/Palma/joint13 m_LocalPosition.x v0=-0,187642 vEnd=-0,187642
+    Main/Muñeca/Palma/joint13 m_LocalPosition.y v0=0,2870508 vEnd=0,2870508
+    Main/Muñeca/Palma/joint13 m_LocalPosition.z v0=0,3913699 vEnd=0,3913699
+    Main/Muñeca/Palma/joint13 localEulerAnglesRaw.x v0=0 vEnd=0
+    Main/Muñeca/Palma/joint13 localEulerAnglesRaw.y v0=53,719 vEnd=53,719
+    Main/Muñeca/Palma/joint13 localEulerAnglesRaw.z v0=0 vEnd=0
+    Main/Muñeca/Palma/joint7 m_LocalPosition.x v0=-0,3865595 vEnd=-0,3865595
+    Main/Muñeca/Palma/joint7 m_LocalPosition.y v0=0,235663 vEnd=0,235663
+    Main/Muñeca/Palma/joint7 m_LocalPosition.z v0=0,3142043 vEnd=0,3142043
+    Main/Muñeca/Palma/joint7 localEulerAnglesRaw.x v0=0 vEnd=0
+    Main/Muñeca/Palma/joint7 localEulerAnglesRaw.y v0=45,068 vEnd=45,068
+    Main/Muñeca/Palma/joint7 localEulerAnglesRaw.z v0=0 vEnd=0
+    Main/Muñeca/Palma m_LocalPosition.x v0=-1,38078 vEnd=-1,38078
+    Main/Muñeca/Palma m_LocalPosition.y v0=0,1263064 vEnd=0,1263064
+    Main/Muñeca/Palma m_LocalPosition.z v0=-0,01072807 vEnd=-0,01072807
+    Main/Muñeca/Palma localEulerAnglesRaw.x v0=0 vEnd=0
+    Main/Muñeca/Palma localEulerAnglesRaw.y v0=-50,106 vEnd=-50,106
+    Main/Muñeca/Palma localEulerAnglesRaw.z v0=0 vEnd=0
+    Main/Muñeca/Palma/joint13/joint14 m_LocalPosition.x v0=-0,3781754 vEnd=-0,3781754
+    Main/Muñeca/Palma/joint13/joint14 m_LocalPosition.y v0=0,124821 vEnd=0,124821
+    Main/Muñeca/Palma/joint13/joint14 m_LocalPosition.z v0=0,05637461 vEnd=0,05637461
+    Main/Muñeca/Palma/joint13/joint14 localEulerAnglesRaw.x v0=0 vEnd=0
+    Main/Muñeca/Palma/joint13/joint14 localEulerAnglesRaw.y v0=13,274 vEnd=13,274
+    Main/Muñeca/Palma/joint13/joint14 localEulerAnglesRaw.z v0=0 vEnd=0
+ANIMATOR Camera/PyramidCam/RightArm/Hand Pyramid enabled=False ctrl=Hand Pyramid applyRoot=False
+  clip IdleOnRead len=4
+     m_LocalPosition.x v0=-0,1 vEnd=-0,1
+     m_LocalPosition.y v0=-0,03900003 vEnd=-0,03900003
+     m_LocalPosition.z v0=0,5730071 vEnd=0,5730071
+     localEulerAnglesRaw.x v0=0 vEnd=0
+     localEulerAnglesRaw.y v0=0 vEnd=0
+     localEulerAnglesRaw.z v0=0 vEnd=0
+  clip IdleOnTime len=1
+  clip EnterOnPuzzle len=1
+    ReadVertex m_LocalPosition.x v0=-0,450094 vEnd=-0,450094
+    ReadVertex m_LocalPosition.y v0=2,627241 vEnd=2,627241
+    ReadVertex m_LocalPosition.z v0=-0,45 vEnd=-0,45
+TIMELINE SphereTimeline/PutSphereInBase track Activation Track (2) -> Camera/PyramidCam
+  tclip Active start=0 dur=1
+TIMELINE PD_IntroAnim/StartAnimation track Animation Track (3) -> Camera/PyramidCam
+  infiniteClip Recorded (3) len=3 post=None
+     localEulerAnglesRaw.x keys=3 v0=0,234 vEnd=0,234 tEnd=3
+     localEulerAnglesRaw.y keys=3 v0=0 vEnd=0 tEnd=3
+     localEulerAnglesRaw.z keys=3 v0=0 vEnd=0 tEnd=3
+TIMELINE PD_IntroAnim/StartAnimation track Animation Track (5) -> Camera/PyramidCam/RightArm
+  infiniteClip Recorded (5) len=5,75 post=None
+     localEulerAnglesRaw.x keys=6 v0=0 vEnd=0 tEnd=5,75
+     localEulerAnglesRaw.y keys=6 v0=0 vEnd=0 tEnd=5,75
+     localEulerAnglesRaw.z keys=6 v0=0 vEnd=0 tEnd=5,75
+     m_LocalPosition.x keys=6 v0=-1,460314E-05 vEnd=-1,460314E-05 tEnd=5,75
+     m_LocalPosition.y keys=6 v0=0,001267552 vEnd=0,001267552 tEnd=5,75
+     m_LocalPosition.z keys=6 v0=0,2682874 vEnd=0,2682874 tEnd=5,75
+TIMELINE PD_IntroAnim/StartAnimation track Signal Track (2) -> Camera/PyramidCam/RightArm/brazoconSkin (3)
+TIMELINE ColumnSphereTimeline/ColumnSphereTimeline track Activation Track (1) -> Camera/PyramidCam
+  tclip Active start=0 dur=1
+TIMELINE PieceTravelToBoard/PieceTravelToBoardTimeline track Activation Track (2) -> Camera/PyramidCam
+  tclip Active start=0 dur=1,5
+TIMELINE GrabPyramid/GrabPyramidTimeline track Activation Track (3) -> Camera/PyramidCam/RightArm/Hand Pyramid
+  tclip Active start=1,8 dur=6,78333333333333

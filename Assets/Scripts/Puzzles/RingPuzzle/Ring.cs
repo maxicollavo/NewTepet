@@ -17,7 +17,7 @@ public class Ring : MonoBehaviour
         outline = GetComponent<Outline>();
         outline.enabled = false;
 
-        ColorUtility.TryParseHtmlString("#DD9518", out hoverColor);
+        ColorUtility.TryParseHtmlString("#FFFA67", out hoverColor);
         ColorUtility.TryParseHtmlString("#FF0003", out selectedColor);
     }
 

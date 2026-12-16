@@ -265,9 +265,31 @@ public class RotateSphere : MonoBehaviour, Interactor
         SetInteractionColliders(false);
 
         mimicSphere.SetBool("CanStart", false);
+        StartCoroutine(PrenderLineas()); // se prenden las lineas de arriba y abajo de las imagenes
 
         TurnPuzzleCamera(false);
         NewEventManager.TriggerGameplay();
+    }
+
+    [Header("Lineas al ganar")]
+    [SerializeField] Texture lineasEmision;
+    [SerializeField] Color colorLineas = new Color(1f, 0.75f, 0.2f);
+    [SerializeField] float intensidadLineas = 3f;
+
+    private IEnumerator PrenderLineas()
+    {
+        if (lineasEmision == null || child == null) yield break;
+        var mat = child.GetComponent<MeshRenderer>().materials[0];
+        mat.SetTexture("_EmissionMap", lineasEmision);
+        mat.EnableKeyword("_EMISSION");
+        mat.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+        float t = 0f;
+        while (t < 1f)
+        {
+            t += Time.deltaTime / 1.2f;
+            mat.SetColor("_EmissionColor", colorLineas * (intensidadLineas * Mathf.SmoothStep(0f, 1f, t)));
+            yield return null;
+        }
     }
 
     public enum SphereStates

@@ -3,7 +3,6 @@ using UnityEngine;
 public class Lvl4_PuzzleManager : MonoBehaviour
 {
     [HideInInspector] public int winCounter;
-    private int laserGoal = 1;
     private int doorGoal = 2;
 
     [SerializeField] private GameObject laser;
@@ -20,17 +19,21 @@ public class Lvl4_PuzzleManager : MonoBehaviour
         NewEventManager.LvlFour_OnPuzzleSolved -= PuzzleSolved;
     }
 
+    // Cuenta los puzzles resueltos: con los dos se abre la puerta.
+    // El laser ya no sale con el primero que ganes: lo prende el puzzle del escarabajo (ActivarLaser).
     public void PuzzleSolved()
     {
         winCounter++;
-
-        if (winCounter == laserGoal)
-            laser.SetActive(true);
 
         if (winCounter == doorGoal)
         {
             door.SetTrigger("Open");
             doorSound.Play();
         }
+    }
+
+    public void ActivarLaser()
+    {
+        if (laser != null) laser.SetActive(true);
     }
 }

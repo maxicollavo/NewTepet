@@ -332,7 +332,7 @@ public class BoardPuzzleManager : MonoBehaviour
         button.EnableOutline();
         button.outline.OutlineColor = Color.red;
         yield return new WaitForSeconds(0.5f);
-        button.outline.OutlineColor = Color.white;
+        button.outline.OutlineColor = new Color(1f, 0.98f, 0.404f, 1f);
         button.DisableOutline();
         isMoving = false;
     }
