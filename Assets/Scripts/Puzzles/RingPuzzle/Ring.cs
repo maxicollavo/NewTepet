@@ -15,6 +15,18 @@ public class Ring : MonoBehaviour
     private void Awake()
     {
         outline = GetComponent<Outline>();
+        // PrimerAnillo tiene el outline en el padre y agarraba tambien el stand y la gema:
+        // si hay un outline hijo que cubre solo el anillo, usamos ese
+        if (outline != null && GetComponentsInChildren<Renderer>(true).Length > 1)
+        {
+            foreach (var o in GetComponentsInChildren<Outline>(true))
+            {
+                if (o == outline || o.GetComponentsInChildren<Renderer>(true).Length != 1) continue;
+                outline.enabled = false;
+                outline = o;
+                break;
+            }
+        }
         outline.enabled = false;
 
         ColorUtility.TryParseHtmlString("#FFFA67", out hoverColor);

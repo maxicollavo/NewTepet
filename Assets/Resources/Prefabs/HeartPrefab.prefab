@@ -103,7 +103,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   outlineMode: 0
-  outlineColor: {r: 1, g: 1, b: 1, a: 1}
+  outlineColor: {r: 1, g: 0.98, b: 0.404, a: 1}
   outlineWidth: 5
   precomputeOutline: 0
   bakeKeys: []
@@ -138,6 +138,9 @@ MonoBehaviour:
   isOnScale: 0
   canBePicked: 0
   plateSide: 0
+  _disablesIntroLight: 0
+  _introLight: {fileID: 0}
+  isVase: 0
 --- !u!65 &4142106182452480016
 BoxCollider:
   m_ObjectHideFlags: 0

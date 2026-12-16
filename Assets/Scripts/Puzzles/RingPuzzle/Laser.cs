@@ -241,6 +241,15 @@ public class Laser : MonoBehaviour
         if (rends.Length == 0 && target.transform.parent) rends = target.transform.parent.GetComponentsInChildren<Renderer>();
         var mats = new System.Collections.Generic.List<Material>();
         foreach (var r in rends) if (!(r is LineRenderer) && !(r is ParticleSystemRenderer)) foreach (var m in r.materials) if (m && m.HasProperty("_EmissionColor")) { m.EnableKeyword("_EMISSION"); m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive; mats.Add(m); }
+        // particulas de la esfera (objeto "ParticleGem_Centro", hijo de la esfera, apagado hasta ganar)
+        var parts = target.transform.Find("ParticleGem_Centro");
+        if (parts == null && target.transform.parent) parts = target.transform.parent.Find("ParticleGem_Centro");
+        if (parts != null)
+        {
+            parts.gameObject.SetActive(true);
+            foreach (var p in parts.GetComponentsInChildren<ParticleSystem>(true)) p.Play();
+        }
+
         var luz = new GameObject("LuzEsferaCentro").AddComponent<Light>();
         luz.transform.SetParent(target.transform, false);
         luz.type = LightType.Point; luz.color = brilloCentro; luz.range = 4f; luz.intensity = 0f;

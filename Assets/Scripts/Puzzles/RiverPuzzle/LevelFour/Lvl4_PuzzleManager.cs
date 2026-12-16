@@ -29,7 +29,20 @@ public class Lvl4_PuzzleManager : MonoBehaviour
         {
             door.SetTrigger("Open");
             doorSound.Play();
+            StartCoroutine(EsconderPuerta());
         }
+    }
+
+    // la puerta baja y despues desaparece (antes quedaba a medio bajar / flotando en la sala de la esfinge)
+    private System.Collections.IEnumerator EsconderPuerta()
+    {
+        yield return null;
+        yield return null;
+        float largo = door.GetCurrentAnimatorStateInfo(0).length;
+        var siguiente = door.GetNextAnimatorStateInfo(0);
+        if (siguiente.length > 0f) largo = siguiente.length;
+        yield return new WaitForSeconds(Mathf.Clamp(largo, 0.5f, 10f) + 0.2f);
+        door.gameObject.SetActive(false);
     }
 
     public void ActivarLaser()

@@ -19,6 +19,21 @@ public class FollowMouseClick : MonoBehaviour
     private void OnEnable()
     {
         NewEventManager.OnPaused += PauseTriggered;
+        AjustarPared();
+    }
+
+    // El Trail es uno solo para todos los jeroglificos: cada vez que se prende
+    // arma el plano sobre la pared que esta mirando la camara del puzzle.
+    // (antes quedaba fijo en el jeroglifico del nivel 3 y en los demas el laser no aparecia)
+    void AjustarPared()
+    {
+        if (cam == null) cam = Camera.main;
+        if (cam == null) return;
+        Ray centro = cam.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+        if (Physics.Raycast(centro, out RaycastHit hit, 30f, ~0, QueryTriggerInteraction.Ignore))
+            pared = new Plane(-cam.transform.forward, hit.point);
+        else
+            pared = new Plane(-cam.transform.forward, cam.transform.position + cam.transform.forward * 1.5f);
     }
 
     private void OnDisable()

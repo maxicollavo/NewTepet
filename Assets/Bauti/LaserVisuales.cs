@@ -64,11 +64,35 @@ public class LaserVisuales : MonoBehaviour
     void Update()
     {
         if (terminado) return;
-        if (!prendido && laser && laser.activeInHierarchy) prendido = true;
+        if (!prendido && laser && laser.activeInHierarchy) { prendido = true; StartCoroutine(SonidoLaser()); }
         if (!prendido) { foreach (var l in luces) if (l) l.enabled = false; return; }
         t = Mathf.Min(1f, t + Time.deltaTime / duracion);
         Aplicar(Mathf.SmoothStep(0f, 1f, t));
         if (t >= 1f) Terminar();
+    }
+
+    [Header("Sonido al prenderse")]
+    public float volumenCarga = 0.5f;
+    public float volumenDisparo = 0.7f;
+    public float volumenZumbido = 0.15f;
+
+    // carga -> disparo -> zumbido constante mientras el laser esta prendido
+    System.Collections.IEnumerator SonidoLaser()
+    {
+        AudioManager.Instance?.PlaySound("Lights_myedit_ai_sfx_0525211230-St.L", volumenCarga);
+        yield return new WaitForSeconds(0.5f);
+        AudioManager.Instance?.PlaySound("Sonido Seco Magia", volumenDisparo);
+        var clip = Resources.Load<AudioClip>("Sounds/Laser");
+        if (clip && baston)
+        {
+            var a = baston.gameObject.AddComponent<AudioSource>();
+            a.clip = clip; a.loop = true; a.playOnAwake = false;
+            a.spatialBlend = 0.8f; a.maxDistance = 25f; a.volume = 0f;
+            a.Play();
+            float e = 0f;
+            while (e < 1.5f) { e += Time.deltaTime; a.volume = volumenZumbido * (e / 1.5f); yield return null; }
+            a.volume = volumenZumbido;
+        }
     }
 
     void Aplicar(float k)

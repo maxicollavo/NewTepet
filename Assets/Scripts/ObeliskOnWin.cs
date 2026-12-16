@@ -46,18 +46,18 @@ public class ObeliskOnWin : MonoBehaviour
             obeliskTransform.position.z
         );
 
-        StartCoroutine(MoveObelisk(obeliskTransform.position, targetPosition));
-
         counter++;
+        bool ultimo = counter >= 4;
+        StartCoroutine(MoveObelisk(obeliskTransform.position, targetPosition, ultimo));
 
-        if (counter >= 4)
+        if (ultimo)
         {
             hasWon = true;
             buttonColl.enabled = true;
         }
     }
 
-    private IEnumerator MoveObelisk(Vector3 start, Vector3 end)
+    private IEnumerator MoveObelisk(Vector3 start, Vector3 end, bool ultimo = false)
     {
         shake.TriggerShake(moveDuration, 0.1f);
         ObeliskMoveSound.Play();
@@ -71,5 +71,26 @@ public class ObeliskOnWin : MonoBehaviour
         }
 
         obeliskTransform.position = end;
+        if (ultimo) StartCoroutine(PrenderBoton()); // el boton queda en posicion: se prende su brillo
+    }
+
+    [Header("Brillo del boton al quedar en posicion")]
+    [SerializeField] Color colorBoton = new Color(1f, 0.75f, 0.2f);
+    [SerializeField] float intensidadBoton = 2f;
+
+    private IEnumerator PrenderBoton()
+    {
+        if (buttonColl == null) yield break;
+        var mats = new List<Material>();
+        foreach (var r in buttonColl.GetComponentsInChildren<Renderer>())
+            foreach (var m in r.materials)
+                if (m.HasProperty("_EmissionColor")) { m.EnableKeyword("_EMISSION"); m.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive; mats.Add(m); }
+        float t = 0f;
+        while (t < 1f)
+        {
+            t += Time.deltaTime / 1.5f;
+            foreach (var m in mats) m.SetColor("_EmissionColor", colorBoton * (intensidadBoton * Mathf.SmoothStep(0f, 1f, t)));
+            yield return null;
+        }
     }
 }

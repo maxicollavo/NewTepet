@@ -16,6 +16,12 @@ public class AnillosDespiertan : MonoBehaviour
     public float bajada = 0.5f;
     public float entreAnillos = 0.35f;
 
+    [Header("Sonidos (nombre del clip en Resources/Sounds, vacio = sin sonido)")]
+    public string sonidoTemblor = "";
+    public float volumenTemblor = 0.4f;
+    public string sonidoAnillo = "GiroAnillo2";
+    public float volumenAnillo = 0.35f;
+
     bool hecho;
 
     void Start()
@@ -36,7 +42,7 @@ public class AnillosDespiertan : MonoBehaviour
 
         var shake = FindObjectOfType<CameraShake>();
         if (shake) shake.TriggerShake(0.8f, 0.12f);
-        AudioManager.Instance?.PlaySound("Ascensor bajando", 0.5f);
+        if (!string.IsNullOrEmpty(sonidoTemblor)) AudioManager.Instance?.PlaySound(sonidoTemblor, volumenTemblor);
         yield return new WaitForSeconds(0.4f);
 
         // anillos ordenados de chico a grande (por indice)
@@ -64,7 +70,7 @@ public class AnillosDespiertan : MonoBehaviour
         Transform t = r.transform.parent && r.transform.parent.name != "Nivel 4" ? r.transform.parent : r.transform;
         Vector3 inicio = t.localPosition;
         Vector3 arribaPos = inicio + t.parent.InverseTransformVector(Vector3.up * altura);
-        AudioManager.Instance?.PlaySound("ColumnaGira", 0.45f);
+        if (!string.IsNullOrEmpty(sonidoAnillo)) AudioManager.Instance?.PlaySound(sonidoAnillo, volumenAnillo);
 
         float e = 0f;
         while (e < subida)
