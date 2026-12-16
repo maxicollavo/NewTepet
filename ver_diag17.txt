@@ -1,0 +1,89 @@
+##### PARTICULAS
+Nivel 4/SegundoAnillo/Stand Moneda Cuadrado/ ParticleGem_Rojo mat=MAT_Sparks <Legacy Shaders/Particles/Additive> supported=True Assets/Trabajos/Fire/Materials/MAT_Sparks.mat mode=Billboard
+     _TintColor = RGBA(0.779, 0.779, 0.779, 0.553)
+     _MainTex = Tex
+Nivel 4/TercerAnillo/Stand Moneda Diamante/ ParticleGem_Verde mat=MAT_Sparks <Legacy Shaders/Particles/Additive> supported=True Assets/Trabajos/Fire/Materials/MAT_Sparks.mat mode=Billboard
+     _TintColor = RGBA(0.779, 0.779, 0.779, 0.553)
+     _MainTex = Tex
+Nivel 4/Anillos/Elevator/Goal/ParticleGem_Centro mat=null mode=Billboard
+Nivel 4/PrimerAnillo/Stand Moneda Circulo/ ParticleGem_Rosa mat=MAT_Sparks <Legacy Shaders/Particles/Additive> supported=True Assets/Trabajos/Fire/Materials/MAT_Sparks.mat mode=Billboard
+     _TintColor = RGBA(0.779, 0.779, 0.779, 0.553)
+     _MainTex = Tex
+##### SALAS COCODRILO / ESCARABAJO
+LizardPuzzleRoom: PuzzleDefiner en=True :: LizardPuzzleRoom/CM_LizardPuzzle act=False coll=no outline=NO
+LizardPuzzleRoom: RiverWaypoint en=True :: LizardPuzzleRoom/Waypoints/Up/Target-UpLeft act=True coll=no outline=NO
+LizardPuzzleRoom: RiverWaypoint en=True :: LizardPuzzleRoom/Waypoints/Up/Target-UpMid act=True coll=no outline=NO
+LizardPuzzleRoom: RiverWaypoint en=True :: LizardPuzzleRoom/Waypoints/Up/Target-UpRight act=True coll=no outline=NO
+LizardPuzzleRoom: RiverWaypoint en=True :: LizardPuzzleRoom/Waypoints/Mid/Target-MidLeft act=True coll=no outline=NO
+LizardPuzzleRoom: RiverWaypoint en=True :: LizardPuzzleRoom/Waypoints/Mid/Target-MidMid act=True coll=no outline=NO
+LizardPuzzleRoom: RiverWaypoint en=True :: LizardPuzzleRoom/Waypoints/Mid/Target-MidRight act=True coll=no outline=NO
+LizardPuzzleRoom: RiverWaypoint en=True :: LizardPuzzleRoom/Waypoints/Down/Target-DownLeft act=True coll=no outline=NO
+LizardPuzzleRoom: RiverWaypoint en=True :: LizardPuzzleRoom/Waypoints/Down/Target-DownMid act=True coll=no outline=NO
+LizardPuzzleRoom: RiverWaypoint en=True :: LizardPuzzleRoom/Waypoints/Down/Target-DownRight act=True coll=no outline=NO
+LizardPuzzleRoom: Outline en=True :: LizardPuzzleRoom/Pieces/Piece-UpRight act=True coll=True outline=si
+LizardPuzzleRoom: RiverPiece en=True :: LizardPuzzleRoom/Pieces/Piece-UpRight act=True coll=True outline=si
+LizardPuzzleRoom: Outline en=True :: LizardPuzzleRoom/Pieces/Piece-UpMid act=True coll=True outline=si
+LizardPuzzleRoom: RiverPiece en=True :: LizardPuzzleRoom/Pieces/Piece-UpMid act=True coll=True outline=si
+LizardPuzzleRoom: Outline en=True :: LizardPuzzleRoom/Pieces/Piece-UpLeft act=True coll=True outline=si
+LizardPuzzleRoom: RiverPiece en=True :: LizardPuzzleRoom/Pieces/Piece-UpLeft act=True coll=True outline=si
+LizardPuzzleRoom: Outline en=True :: LizardPuzzleRoom/Pieces/Piece-MidRight act=True coll=True outline=si
+LizardPuzzleRoom: RiverPiece en=True :: LizardPuzzleRoom/Pieces/Piece-MidRight act=True coll=True outline=si
+LizardPuzzleRoom: Outline en=True :: LizardPuzzleRoom/Pieces/Piece-MidMid act=True coll=True outline=si
+LizardPuzzleRoom: RiverPiece en=True :: LizardPuzzleRoom/Pieces/Piece-MidMid act=True coll=True outline=si
+LizardPuzzleRoom: Outline en=True :: LizardPuzzleRoom/Pieces/Piece-MidLeft act=True coll=True outline=si
+LizardPuzzleRoom: RiverPiece en=True :: LizardPuzzleRoom/Pieces/Piece-MidLeft act=True coll=True outline=si
+LizardPuzzleRoom: Outline en=True :: LizardPuzzleRoom/Pieces/Piece-DownLeft act=True coll=True outline=si
+LizardPuzzleRoom: RiverPiece en=True :: LizardPuzzleRoom/Pieces/Piece-DownLeft act=True coll=True outline=si
+LizardPuzzleRoom: Outline en=True :: LizardPuzzleRoom/Table/Interactor act=True coll=True outline=si
+LizardPuzzleRoom: PuzzleInteractor en=True :: LizardPuzzleRoom/Table/Interactor act=True coll=True outline=si
+LizardPuzzleRoom: RiverPuzzleManager en=True :: LizardPuzzleRoom/LizardManager act=True coll=no outline=NO
+BeetlePuzzleRoom: PuzzleDefiner en=True :: BeetlePuzzleRoom/CM_BeetlePuzzle act=False coll=no outline=NO
+BeetlePuzzleRoom: RiverWaypoint en=True :: BeetlePuzzleRoom/Waypoints/Up/Target-UpLeft act=True coll=no outline=NO
+BeetlePuzzleRoom: RiverWaypoint en=True :: BeetlePuzzleRoom/Waypoints/Up/Target-UpMid act=True coll=no outline=NO
+BeetlePuzzleRoom: RiverWaypoint en=True :: BeetlePuzzleRoom/Waypoints/Up/Target-UpRight act=True coll=no outline=NO
+BeetlePuzzleRoom: RiverWaypoint en=True :: BeetlePuzzleRoom/Waypoints/Mid/Target-MidLeft act=True coll=no outline=NO
+BeetlePuzzleRoom: RiverWaypoint en=True :: BeetlePuzzleRoom/Waypoints/Mid/Target-MidMid act=True coll=no outline=NO
+BeetlePuzzleRoom: RiverWaypoint en=True :: BeetlePuzzleRoom/Waypoints/Mid/Target-MidRight act=True coll=no outline=NO
+BeetlePuzzleRoom: RiverWaypoint en=True :: BeetlePuzzleRoom/Waypoints/Down/Target-DownLeft act=True coll=no outline=NO
+BeetlePuzzleRoom: RiverWaypoint en=True :: BeetlePuzzleRoom/Waypoints/Down/Target-DownMid act=True coll=no outline=NO
+BeetlePuzzleRoom: RiverWaypoint en=True :: BeetlePuzzleRoom/Waypoints/Down/Target-DownRight act=True coll=no outline=NO
+BeetlePuzzleRoom: Outline en=True :: BeetlePuzzleRoom/Pieces/Piece-UpRight act=True coll=True outline=si
+BeetlePuzzleRoom: RiverPiece en=True :: BeetlePuzzleRoom/Pieces/Piece-UpRight act=True coll=True outline=si
+BeetlePuzzleRoom: Outline en=True :: BeetlePuzzleRoom/Pieces/Piece-UpMid act=True coll=True outline=si
+BeetlePuzzleRoom: RiverPiece en=True :: BeetlePuzzleRoom/Pieces/Piece-UpMid act=True coll=True outline=si
+BeetlePuzzleRoom: Outline en=True :: BeetlePuzzleRoom/Pieces/Piece-UpLeft act=True coll=True outline=si
+BeetlePuzzleRoom: RiverPiece en=True :: BeetlePuzzleRoom/Pieces/Piece-UpLeft act=True coll=True outline=si
+BeetlePuzzleRoom: Outline en=True :: BeetlePuzzleRoom/Pieces/Piece-MidRight act=True coll=True outline=si
+BeetlePuzzleRoom: RiverPiece en=True :: BeetlePuzzleRoom/Pieces/Piece-MidRight act=True coll=True outline=si
+BeetlePuzzleRoom: Outline en=True :: BeetlePuzzleRoom/Pieces/Piece-MidMid act=True coll=True outline=si
+BeetlePuzzleRoom: RiverPiece en=True :: BeetlePuzzleRoom/Pieces/Piece-MidMid act=True coll=True outline=si
+BeetlePuzzleRoom: Outline en=True :: BeetlePuzzleRoom/Pieces/Piece-MidLeft act=True coll=True outline=si
+BeetlePuzzleRoom: RiverPiece en=True :: BeetlePuzzleRoom/Pieces/Piece-MidLeft act=True coll=True outline=si
+BeetlePuzzleRoom: Outline en=True :: BeetlePuzzleRoom/Pieces/Piece-DownMid act=True coll=True outline=si
+BeetlePuzzleRoom: RiverPiece en=True :: BeetlePuzzleRoom/Pieces/Piece-DownMid act=True coll=True outline=si
+BeetlePuzzleRoom: Outline en=True :: BeetlePuzzleRoom/Table/Interactor act=True coll=True outline=si
+BeetlePuzzleRoom: PuzzleInteractor en=True :: BeetlePuzzleRoom/Table/Interactor act=True coll=True outline=si
+BeetlePuzzleRoom: RiverPuzzleManager en=True :: BeetlePuzzleRoom/BeetleManager act=True coll=no outline=NO
+##### SENSIBILIDAD EN SCRIPTS
+Assets\Scripts\FPSController.cs:20: public float mouseSensitivity = 2f;
+Assets\Scripts\FPSController.cs:58: public float newSensitivity;
+Assets\Scripts\FPSController.cs:95: newSensitivity = sensSlider.value;
+Assets\Scripts\FPSController.cs:132: mouseInput.x = inputHandler.LookInput.x * mouseSensitivity;
+Assets\Scripts\FPSController.cs:139: verticalRotation -= mouseInput.y * mouseSensitivity;
+Assets\Scripts\FPSController.cs:280: public void SetMouseSensitivity(float newSensitivity)
+Assets\Scripts\FPSController.cs:282: mouseSensitivity = newSensitivity;
+##### ESCENAS EN BUILD
+ON  Assets/Scenes/EscenasEstaticas/MenuScene.unity
+ON  Assets/Scenes/Level_One.unity
+ON  Assets/Scenes/EscenasEstaticas/Endgame.unity
+off Assets/Scenes/Level_Two.unity
+off Assets/Scenes/TestScene.unity
+off Assets/Scenes/EscenasEstaticas/EndDemoScene.unity
+off Assets/Scenes/EscenasEstaticas/LostScene.unity
+off Assets/Scenes/FirstLevel.unity
+off Assets/Scenes/LevelOnePruebas.unity
+off Assets/Scenes/Bauti pruebas.unity
+off Assets/Scenes/Tablero Pruebas.unity
+off Assets/Scenes/EscenasEstaticas/Options.unity
+off Assets/Scenes/Bau.unity
+off Assets/Scenes/Level_One 1.unity

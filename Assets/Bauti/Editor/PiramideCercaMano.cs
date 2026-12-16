@@ -37,4 +37,37 @@ public static class PiramideCercaMano
             }
         }
     }
+
+    // Acomoda la piramide a mano (Transform, en modo edicion) y corre este menu:
+    // copia esa posicion a la animacion IdleOnRead, que es la que manda en el juego.
+    [MenuItem("Tepet/aa Piramide: usar posicion actual del Transform")]
+    static void UsarActual()
+    {
+        foreach (var pa in Object.FindObjectsByType<PyramidAnimations>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            var a = pa.GetComponent<Animator>();
+            if (!a || !a.runtimeAnimatorController) continue;
+            Vector3 d = pa.transform.localPosition;
+            foreach (var c in a.runtimeAnimatorController.animationClips)
+            {
+                if (c.name != "IdleOnRead") continue;
+                Undo.RecordObject(c, "piramide");
+                string[] ejes = { "x", "y", "z" };
+                for (int i = 0; i < 3; i++)
+                {
+                    var b = EditorCurveBinding.FloatCurve("", typeof(Transform), "m_LocalPosition." + ejes[i]);
+                    var cu = AnimationUtility.GetEditorCurve(c, b);
+                    if (cu == null) continue;
+                    float delta = d[i] - cu.keys[0].value;
+                    var keys = cu.keys;
+                    for (int k = 0; k < keys.Length; k++) keys[k].value += delta;
+                    cu.keys = keys;
+                    AnimationUtility.SetEditorCurve(c, b, cu);
+                }
+                EditorUtility.SetDirty(c);
+                AssetDatabase.SaveAssets();
+                Debug.Log("[Piramide] IdleOnRead ahora en " + d.ToString("F3"));
+            }
+        }
+    }
 }
