@@ -11,7 +11,6 @@ public class Ring : MonoBehaviour
     private Color hoverColor;
     private Color selectedColor;
 
-    public Material ringMaterialShader;
     private void Awake()
     {
         outline = GetComponent<Outline>();
