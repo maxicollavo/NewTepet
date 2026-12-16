@@ -1,4 +1,4 @@
-using System;
+using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(Collider))]
@@ -11,89 +11,240 @@ public class RotatableDial : MonoBehaviour
         Z
     }
 
-    [Header("Configuraci�n")]
+    [Header("Configuración")]
     public bool canRotateDial = true;
     public RotationAxis rotationAxis = RotationAxis.Z;
     public Space rotationSpace = Space.Self;
-    public float minCenterRadius = 0.05f;
 
-    private Camera cam;
-    private float startAngle;
-    private bool isDragging;
+    [Header("Giro por teclas (A / D)")]
+    public float stepAngle = 45f;
+    public float rotationSpeed = 360f;
+    public bool invertKeys = false;
 
-    private Vector3 dragAxisWorld;
-    private Vector3 dragRefDir;
+    [Header("Outline")]
+    public string hoverHexColor = "#FFFA67";
+    public string selectedHexColor = "#FF0003";
 
     private static RotatableDial currentlySelectedDial;
+    public static RotatableDial CurrentlySelectedDial => currentlySelectedDial;
+
+    private Outline outline;
+    private Color hoverColor;
+    private Color selectedColor;
+
+    private bool isHovered;
+    private bool isSelected;
+
+    private Quaternion _targetRotation;
+    private Coroutine _rotateRoutine;
 
     private void Awake()
     {
-        cam = Camera.main;
+        _targetRotation = rotationSpace == Space.Self ? transform.localRotation : transform.rotation;
+
+        SetupOutline();
+
+        if (!ColorUtility.TryParseHtmlString(hoverHexColor, out hoverColor))
+            hoverColor = Color.yellow;
+
+        if (!ColorUtility.TryParseHtmlString(selectedHexColor, out selectedColor))
+            selectedColor = Color.red;
+    }
+
+    private void OnEnable()
+    {
+        _targetRotation = rotationSpace == Space.Self ? transform.localRotation : transform.rotation;
+    }
+
+    private void OnDisable()
+    {
+        isHovered = false;
+
+        if (isSelected)
+        {
+            isSelected = false;
+            if (currentlySelectedDial == this)
+                currentlySelectedDial = null;
+        }
+
+        if (outline != null)
+            outline.enabled = false;
+    }
+
+    private void SetupOutline()
+    {
+        outline = GetComponent<Outline>();
+
+        // Si el Outline del padre abarca más de un Renderer, buscamos un Outline hijo con un solo Renderer
+        if (outline != null && GetComponentsInChildren<Renderer>(true).Length > 1)
+        {
+            foreach (var o in GetComponentsInChildren<Outline>(true))
+            {
+                if (o == outline || o.GetComponentsInChildren<Renderer>(true).Length != 1)
+                    continue;
+
+                outline.enabled = false;
+                outline = o;
+                break;
+            }
+        }
+
+        if (outline != null)
+            outline.enabled = false;
+    }
+
+    private void OnMouseEnter()
+    {
+        if (!canRotateDial)
+            return;
+
+        isHovered = true;
+
+        if (!isSelected)
+        {
+            EnableHoverOutline();
+        }
+    }
+
+    private void OnMouseExit()
+    {
+        isHovered = false;
+
+        if (!isSelected)
+        {
+            DisableOutline();
+        }
+        else
+        {
+            // Si estaba seleccionado y salimos del hover, mantenemos el color de seleccionado
+            EnableSelectedOutline();
+        }
     }
 
     private void OnMouseDown()
     {
         if (!canRotateDial)
-        {
-            return;
-        }
-
-        if (cam == null)
-            cam = Camera.main;
-
-        dragAxisWorld = rotationSpace == Space.Self
-            ? transform.TransformDirection(GetAxisVector()).normalized
-            : GetAxisVector().normalized;
-
-        // Fijamos una referencia estable en el plano al iniciar el drag
-        dragRefDir = Vector3.ProjectOnPlane(
-            rotationSpace == Space.Self ? transform.up : Vector3.up,
-            dragAxisWorld
-        );
-
-        if (dragRefDir.sqrMagnitude < 0.0001f)
-        {
-            dragRefDir = Vector3.ProjectOnPlane(
-                rotationSpace == Space.Self ? transform.right : Vector3.right,
-                dragAxisWorld
-            );
-        }
-
-        dragRefDir.Normalize();
-
-        if (!TryGetPointerAngle(out startAngle))
             return;
 
-        isDragging = true;
+        SelectThisDial();
+
+        _targetRotation = rotationSpace == Space.Self ? transform.localRotation : transform.rotation;
+    }
+
+    public void SelectThisDial()
+    {
+        RotatableDial previousDial = currentlySelectedDial;
         currentlySelectedDial = this;
+
+        if (previousDial != null && previousDial != this)
+        {
+            previousDial.DeselectDial();
+        }
+
+        isSelected = true;
+        EnableSelectedOutline();
+        Debug.Log($"Dial seleccionado: {name}");
     }
 
-    private void OnMouseDrag()
+    public void DeselectDial()
     {
-        if (!canRotateDial || !isDragging)
-            return;
+        isSelected = false;
 
-        if (!TryGetPointerAngle(out float currentAngle))
-            return;
-
-        float deltaAngle = Mathf.DeltaAngle(startAngle, currentAngle);
-        if (Mathf.Abs(deltaAngle) < 0.001f)
-            return;
-
-        transform.Rotate(GetAxisVector() * deltaAngle, rotationSpace);
-        startAngle = currentAngle;
-    }
-
-    private void OnMouseUp()
-    {
-        if (!isDragging)
-            return;
-
-        isDragging = false;
         if (currentlySelectedDial == this)
         {
             currentlySelectedDial = null;
         }
+
+        // Si el mouse sigue encima del anterior, queda con outline de hover; si no, se apaga
+        if (isHovered && canRotateDial)
+        {
+            EnableHoverOutline();
+        }
+        else
+        {
+            DisableOutline();
+        }
+    }
+
+    public static void ClearSelection()
+    {
+        if (currentlySelectedDial != null)
+        {
+            currentlySelectedDial.DeselectDial();
+        }
+    }
+
+    private void Update()
+    {
+        if (!canRotateDial || currentlySelectedDial != this)
+            return;
+
+        float direction = invertKeys ? -1f : 1f;
+
+        if (Input.GetKeyDown(KeyCode.A))
+        {
+            RotateByStep(stepAngle * direction);
+        }
+        else if (Input.GetKeyDown(KeyCode.D))
+        {
+            RotateByStep(-stepAngle * direction);
+        }
+    }
+
+    public void RotateByStep(float deltaAngle)
+    {
+        Vector3 axis = GetAxisVector();
+
+        if (rotationSpace == Space.Self)
+        {
+            _targetRotation = _targetRotation * Quaternion.AngleAxis(deltaAngle, axis);
+        }
+        else
+        {
+            _targetRotation = Quaternion.AngleAxis(deltaAngle, axis) * _targetRotation;
+        }
+
+        if (rotationSpeed <= 0f)
+        {
+            ApplyRotation(_targetRotation);
+            return;
+        }
+
+        if (_rotateRoutine != null)
+        {
+            StopCoroutine(_rotateRoutine);
+        }
+        _rotateRoutine = StartCoroutine(RotateSmoothly());
+    }
+
+    private IEnumerator RotateSmoothly()
+    {
+        while (Quaternion.Angle(GetCurrentRotation(), _targetRotation) > 0.01f)
+        {
+            Quaternion nextRot = Quaternion.RotateTowards(
+                GetCurrentRotation(),
+                _targetRotation,
+                rotationSpeed * Time.deltaTime
+            );
+            ApplyRotation(nextRot);
+            yield return null;
+        }
+
+        ApplyRotation(_targetRotation);
+        _rotateRoutine = null;
+    }
+
+    private Quaternion GetCurrentRotation()
+    {
+        return rotationSpace == Space.Self ? transform.localRotation : transform.rotation;
+    }
+
+    private void ApplyRotation(Quaternion rot)
+    {
+        if (rotationSpace == Space.Self)
+            transform.localRotation = rot;
+        else
+            transform.rotation = rot;
     }
 
     private Vector3 GetAxisVector()
@@ -106,25 +257,28 @@ public class RotatableDial : MonoBehaviour
         }
     }
 
-    private bool TryGetPointerAngle(out float angle)
+    public void DisableOutline()
     {
-        angle = 0f;
-        if (cam == null) return false;
+        if (outline != null)
+            outline.enabled = false;
+    }
 
-        Plane rotationPlane = new Plane(dragAxisWorld, transform.position);
-        Ray ray = cam.ScreenPointToRay(Input.mousePosition);
+    public void EnableHoverOutline()
+    {
+        if (outline == null) return;
+        ChangeOutlineColor(hoverColor);
+        outline.enabled = true;
+    }
 
-        if (!rotationPlane.Raycast(ray, out float enter))
-            return false;
+    public void EnableSelectedOutline()
+    {
+        if (outline == null) return;
+        ChangeOutlineColor(selectedColor);
+        outline.enabled = true;
+    }
 
-        Vector3 hitPoint = ray.GetPoint(enter);
-        Vector3 radialDir = Vector3.ProjectOnPlane(hitPoint - transform.position, dragAxisWorld);
-
-        if (radialDir.sqrMagnitude < minCenterRadius * minCenterRadius)
-            return false;
-
-        radialDir.Normalize();
-        angle = Vector3.SignedAngle(dragRefDir, radialDir, dragAxisWorld);
-        return true;
+    private void ChangeOutlineColor(Color color)
+    {
+        outline.OutlineColor = color;
     }
 }

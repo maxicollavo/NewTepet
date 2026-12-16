@@ -30,7 +30,7 @@ public class Ring : MonoBehaviour
         outline.enabled = false;
 
         ColorUtility.TryParseHtmlString("#FFFA67", out hoverColor);
-        ColorUtility.TryParseHtmlString("#FF0003", out selectedColor);
+        ColorUtility.TryParseHtmlString("#FF7067", out selectedColor);
     }
 
     public void OnStartRotation()

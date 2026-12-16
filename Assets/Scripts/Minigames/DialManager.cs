@@ -55,7 +55,15 @@ public class DialManager : MonoBehaviour
     {
         foreach (var d in _rotatableDialArray)
         {
+            if (d == null) continue;
             d.canRotateDial = state;
+            if (!state)
+                d.DisableOutline();
+        }
+
+        if (!state)
+        {
+            RotatableDial.ClearSelection();
         }
     }
 
@@ -97,6 +105,7 @@ public class DialManager : MonoBehaviour
 
     private void ExitDialMethod()
     {
+        RotatableDial.ClearSelection();
         Execute(false, NewEventManager.TriggerGameplay);
     }
 
@@ -143,7 +152,7 @@ public class DialManager : MonoBehaviour
 
             GameplayStates(false);
 
-            // ReciÈn ac· terminÛ de volver la c·mara al jugador
+            // Reci√©n ac√° termin√≥ de volver la c√°mara al jugador
             if (!hasWon && enterDialColl != null)
                 enterDialColl.enabled = true;
         }
@@ -190,6 +199,7 @@ public class DialManager : MonoBehaviour
     private void Reward()
     {
         hasWon = true;
+        RotatableDial.ClearSelection();
         ExitDialMethod();
         if (_buttonGo != null && _buttonGo.TryGetComponent(out BoxCollider btnCol))
             btnCol.enabled = false;
