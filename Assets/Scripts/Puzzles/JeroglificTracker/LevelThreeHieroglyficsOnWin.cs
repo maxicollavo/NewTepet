@@ -17,6 +17,11 @@ public class LevelThreeHieroglyficsOnWin : MonoBehaviour
     [SerializeField] CinemachineCamera cam;
     private CinemachineBrain brain;
     public Renderer[] targetRenderers;
+
+    [Header("Emissive Settings")]
+    [SerializeField] private Color emissionColor = Color.yellow;
+    [SerializeField, Range(0f, 1f)] private float previewIntensity = 0.5f;
+
     [Header("La Trampilla, hacia donde va a mirar el jugador")]
     [SerializeField] Transform[] lookAtTargets;
     Transform originalLookAt;
@@ -34,7 +39,7 @@ public class LevelThreeHieroglyficsOnWin : MonoBehaviour
         if (hasEndedCinematic) return;
 
         counter++;
-        Debug.Log($"El contador está en {counter}");
+        Debug.Log($"El contador estÃ¡ en {counter}");
         CheckPuzzleWin();
     }
 
@@ -82,7 +87,8 @@ public class LevelThreeHieroglyficsOnWin : MonoBehaviour
             if (mats.Length > 0)
             {
                 mats[0].EnableKeyword("_EMISSION");
-                mats[0].SetColor("_EmissionColor", Color.yellow);
+                // Multiplicamos el color por 0.5f para encenderlo al 50%
+                mats[0].SetColor("_EmissionColor", emissionColor * previewIntensity);
                 item.materials = mats;
             }
         }
