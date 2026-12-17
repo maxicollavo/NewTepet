@@ -40,6 +40,16 @@ public class GameManager : MonoBehaviour
         Instance = this;
     }
 
+    private void OnEnable()
+    {
+        NewEventManager.OnPaused += ApplyPauseState;
+    }
+
+    private void OnDisable()
+    {
+        NewEventManager.OnPaused -= ApplyPauseState;
+    }
+
     private void Start()
     {
         SpawnPlayer();
@@ -137,11 +147,21 @@ public class GameManager : MonoBehaviour
     private void PauseTrigger()
     {
         pauseTriggered = !pauseTriggered;
-        NewEventManager.TriggerPause(pauseTriggered);
-        PlayerInputHandler.Instance.EnableLook(!pauseTriggered);
-        pauseMenu.SetActive(pauseTriggered);
 
-        if (pauseTriggered)
+        if (pauseMenu != null)
+            pauseMenu.SetActive(pauseTriggered);
+
+        NewEventManager.TriggerPause(pauseTriggered);
+    }
+
+    private void ApplyPauseState(bool isPaused)
+    {
+        pauseTriggered = isPaused;
+
+        if (PlayerInputHandler.Instance != null)
+            PlayerInputHandler.Instance.EnableLook(!isPaused);
+
+        if (isPaused)
         {
             Time.timeScale = 0;
             Cursor.lockState = CursorLockMode.None;
