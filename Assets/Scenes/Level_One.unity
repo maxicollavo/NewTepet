@@ -699614,6 +699614,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rotateSphere: {fileID: 946344733}
   mimicSphere: {fileID: 1048042763}
+  mimicSphereAnim: {fileID: 0}
   offValue: 0
 --- !u!95 &962132921
 Animator:
@@ -846616,7 +846617,7 @@ MonoBehaviour:
     onTrigger:
       m_PersistentCalls:
         m_Calls:
-        - m_Target: {fileID: 1867192029}
+        - m_Target: {fileID: 1867192034}
           m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
           m_MethodName: SetTrigger
           m_Mode: 5
@@ -846644,6 +846645,23 @@ MonoBehaviour:
             m_FloatArgument: 0
             m_StringArgument: Open
             m_BoolArgument: 0
+          m_CallState: 2
+  - category: PrimerNivel
+    buttonName: ActivarBaseEsfera
+    onTrigger:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1629263395}
+          m_TargetAssemblyTypeName: Cheats, Assembly-CSharp
+          m_MethodName: ActivarEsferaNivelUno
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
           m_CallState: 2
 --- !u!1001 &1162177481
 PrefabInstance:
@@ -1156819,6 +1156837,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rotateSphere: {fileID: 1929306250}
   mimicSphere: {fileID: 1116727784098650117}
+  mimicSphereAnim: {fileID: 0}
   offValue: -10
 --- !u!95 &1525645264
 Animator:
@@ -1217444,6 +1217463,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   piezaTablero: {fileID: 895491774}
   boardManager_NivelUno: {fileID: 1719674621}
+  esferaBase: {fileID: 946344729}
+  colliderBase: {fileID: 1171212164}
+  mimicSphere: {fileID: 962132920}
 --- !u!1 &1629959679
 GameObject:
   m_ObjectHideFlags: 0

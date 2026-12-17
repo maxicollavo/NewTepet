@@ -8,7 +8,7 @@ public class MimicSphereActions : MonoBehaviour
     [SerializeField] GameObject mimicSphere;
     MeshRenderer mimicSphereRend;
     Material mimicSphereFillMat;
-    Animator mimicSphereAnim;
+    [HideInInspector] public Animator mimicSphereAnim;
 
     public float offValue;
 
