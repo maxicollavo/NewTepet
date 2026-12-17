@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class RotateSphere : MonoBehaviour, Interactor
 {
-    [Header("Interacción")]
+    [Header("Interacciï¿½n")]
     private Outline outline;
     private bool canUse = true;
     [HideInInspector] public bool hasWon;
@@ -18,7 +18,7 @@ public class RotateSphere : MonoBehaviour, Interactor
     public GameObject uiPuzzle;
     public float proximityTolerance;
 
-    [Header("Rotación")]
+    [Header("Rotaciï¿½n")]
     private Transform pivot;
     Animator anim;
     private bool isRotating;
@@ -161,13 +161,13 @@ public class RotateSphere : MonoBehaviour, Interactor
     public void EnableOutline()
     {
         outline.enabled = true;
-        UIManager.Instance.ChangeCursor(true);
+        UIManager.Instance.ChangeCursorOnInteract(true);
     }
 
     public void DisableOutline()
     {
         outline.enabled = false;
-        UIManager.Instance.ChangeCursor(false);
+        UIManager.Instance.ChangeCursorOnInteract(false);
     }
 
     public void Interact()

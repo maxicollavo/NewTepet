@@ -1,11 +1,15 @@
 using System;
 using UnityEngine;
 
-[RequireComponent(typeof(Outline), typeof(BoxCollider))]
+// Se quitó [RequireComponent] para permitir piezas fijas sin Outline ni BoxCollider
 public class RiverPiece : MonoBehaviour
 {
     public Action<RiverPiece> OnPieceSelected;
     public RiverWaypoint currentWp;
+
+    [Header("Settings")]
+    [Tooltip("Marcar en true para la pieza fija que ya está en su posición ganadora")]
+    public bool isFixed;
 
     [Header("Outline")]
     public string hoverHexColor = "#F39A32";
@@ -27,8 +31,16 @@ public class RiverPiece : MonoBehaviour
 
     private void Awake()
     {
-        coll = GetComponent<BoxCollider>();
+        // TryGetComponent es más seguro y evita basura en memoria si no existen
+        TryGetComponent(out coll);
         bloom = GetComponent<BloomController>();
+
+        if (isFixed)
+        {
+            OnPositionWinner = true;
+            return; // Si es fija, no necesita configurar outlines ni colores
+        }
+
         SetupOutline();
 
         if (!ColorUtility.TryParseHtmlString(hoverHexColor, out hoverColor))
@@ -53,10 +65,10 @@ public class RiverPiece : MonoBehaviour
 
     private void SetupOutline()
     {
-        outline = GetComponent<Outline>();
+        if (!TryGetComponent(out outline)) return;
 
         // Si el Outline del padre abarca más de un Renderer, buscamos un Outline hijo con un solo Renderer
-        if (outline != null && GetComponentsInChildren<Renderer>(true).Length > 1)
+        if (GetComponentsInChildren<Renderer>(true).Length > 1)
         {
             foreach (var o in GetComponentsInChildren<Outline>(true))
             {
@@ -75,6 +87,8 @@ public class RiverPiece : MonoBehaviour
 
     private void OnMouseEnter()
     {
+        if (isFixed) return;
+
         isHovered = true;
 
         if (!IsSelected)
@@ -85,6 +99,8 @@ public class RiverPiece : MonoBehaviour
 
     private void OnMouseExit()
     {
+        if (isFixed) return;
+
         isHovered = false;
 
         if (!IsSelected)
@@ -99,20 +115,26 @@ public class RiverPiece : MonoBehaviour
 
     private void OnMouseDown()
     {
-        if (IsSelected) return;
+        if (isFixed || IsSelected) return;
         SelectedPiece();
     }
 
     public void SelectedPiece()
     {
+        if (isFixed) return;
+
         IsSelected = true;
-        AudioManager.Instance.PlaySound("SelectPiece");
+        if (AudioManager.Instance != null)
+            AudioManager.Instance.PlaySound("SelectPiece");
+            
         EnableSelectedOutline();
         OnPieceSelected?.Invoke(this);
     }
 
     public void DeselectPiece()
     {
+        if (isFixed) return;
+
         IsSelected = false;
 
         if (isHovered)
@@ -133,20 +155,21 @@ public class RiverPiece : MonoBehaviour
 
     public void EnableHoverOutline()
     {
-        if (outline == null) return;
+        if (outline == null || isFixed) return;
         ChangeOutlineColor(hoverColor);
         outline.enabled = true;
     }
 
     public void EnableSelectedOutline()
     {
-        if (outline == null) return;
+        if (outline == null || isFixed) return;
         ChangeOutlineColor(selectedColor);
         outline.enabled = true;
     }
 
     private void ChangeOutlineColor(Color color)
     {
-        outline.OutlineColor = color;
+        if (outline != null)
+            outline.OutlineColor = color;
     }
 }

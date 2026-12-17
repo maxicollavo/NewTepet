@@ -23,7 +23,7 @@ public class ActivateLasers : MonoBehaviour, Interactor
     {
         outline.enabled = false;
 
-        UIManager.Instance.ChangeCursor(false);
+        UIManager.Instance.ChangeCursorOnInteract(false);
     }
 
     void EnableOutline()
@@ -35,7 +35,7 @@ public class ActivateLasers : MonoBehaviour, Interactor
     {
         EnableOutline();
 
-        UIManager.Instance.ChangeCursor(true);
+        UIManager.Instance.ChangeCursorOnInteract(true);
     }
 
     public void Interact()
@@ -46,6 +46,6 @@ public class ActivateLasers : MonoBehaviour, Interactor
         outline.enabled = false;
         foreach (var laser in lasers)
             laser.SetActive(true);
-        UIManager.Instance.ChangeCursor(false);
+        UIManager.Instance.ChangeCursorOnInteract(false);
     }
 }

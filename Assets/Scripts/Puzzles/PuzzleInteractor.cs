@@ -36,7 +36,7 @@ public class PuzzleInteractor : MonoBehaviour, Interactor
             outline.enabled = false;
 
         if (UIManager.Instance != null)
-            UIManager.Instance.ChangeCursor(false);
+            UIManager.Instance.ChangeCursorOnInteract(false);
     }
 
     public void EnableOutline()
@@ -50,6 +50,6 @@ public class PuzzleInteractor : MonoBehaviour, Interactor
         EnableOutline();
 
         if (UIManager.Instance != null)
-            UIManager.Instance.ChangeCursor(true);
+            UIManager.Instance.ChangeCursorOnInteract(true);
     }
 }

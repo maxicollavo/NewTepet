@@ -39,7 +39,7 @@ public class OnScaleActions : MonoBehaviour, Interactor
     public void DisableOutline()
     {
         outline.enabled = false;
-        UIManager.Instance.ChangeCursor(false);
+        UIManager.Instance.ChangeCursorOnInteract(false);
     }
 
     public IEnumerator CannotEnter()
@@ -55,7 +55,7 @@ public class OnScaleActions : MonoBehaviour, Interactor
     public void EnableOutline()
     {
         outline.enabled = true;
-        UIManager.Instance.ChangeCursor(true);
+        UIManager.Instance.ChangeCursorOnInteract(true);
     }
 
     public void Interact()

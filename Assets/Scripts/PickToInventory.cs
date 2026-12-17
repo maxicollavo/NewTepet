@@ -100,7 +100,7 @@ public class PickToInventory : MonoBehaviour, Interactor
     public void DisableOutline()
     {
         outline.enabled = false;
-        UIManager.Instance.ChangeCursor(false);
+        UIManager.Instance.ChangeCursorOnInteract(false);
     }
 
     void EnableOutline()
@@ -113,7 +113,7 @@ public class PickToInventory : MonoBehaviour, Interactor
         if (!canBePicked) return;
 
         EnableOutline();
-        UIManager.Instance.ChangeCursor(true);
+        UIManager.Instance.ChangeCursorOnInteract(true);
     }
 
     private IEnumerator CannotPick()

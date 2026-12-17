@@ -26,20 +26,20 @@ public class Jeroglific : MonoBehaviour, IRead
     public void Aiming()
     {
         outline.enabled = true;
-        UIManager.Instance.ChangeCursor(true);
+        UIManager.Instance.ChangeCursorOnInteract(true);
     }
 
     public void DisableOutline()
     {
         outline.enabled = false;
-        UIManager.Instance.ChangeCursor(false);
+        UIManager.Instance.ChangeCursorOnInteract(false);
     }
 
     public void Read()
     {
         outline.enabled = false;
         StartCoroutine(SetSubtitle());
-        UIManager.Instance.ChangeCursor(false);
+        UIManager.Instance.ChangeCursorOnInteract(false);
         NewEventManager.TriggerFreeze(true);
     }
 

@@ -50,7 +50,7 @@ public class MimicInteraction : MonoBehaviour, Interactor
     {
         outline.enabled = false;
 
-        UIManager.Instance.ChangeCursor(false);
+        UIManager.Instance.ChangeCursorOnInteract(false);
     }
 
     public void EnableOutline()
@@ -64,7 +64,7 @@ public class MimicInteraction : MonoBehaviour, Interactor
 
         EnableOutline();
 
-        UIManager.Instance.ChangeCursor(true);
+        UIManager.Instance.ChangeCursorOnInteract(true);
     }
 
     private void TurnCamera(bool state)

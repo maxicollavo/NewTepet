@@ -37,7 +37,7 @@ public class FakeWallInteractor : MonoBehaviour, Interactor
     {
         outline.enabled = false;
 
-        UIManager.Instance.ChangeCursor(false);
+        UIManager.Instance.ChangeCursorOnInteract(false);
     }
 
     void EnableOutline()
@@ -49,6 +49,6 @@ public class FakeWallInteractor : MonoBehaviour, Interactor
     {
         EnableOutline();
 
-        UIManager.Instance.ChangeCursor(true);
+        UIManager.Instance.ChangeCursorOnInteract(true);
     }
 }

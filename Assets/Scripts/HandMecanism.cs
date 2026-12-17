@@ -26,7 +26,7 @@ public class HandMecanism : MonoBehaviour, Interactor
     {
         outline.enabled = false;
 
-        UIManager.Instance.ChangeCursor(false);
+        UIManager.Instance.ChangeCursorOnInteract(false);
     }
 
     void EnableOutline()
@@ -38,13 +38,13 @@ public class HandMecanism : MonoBehaviour, Interactor
     {
         EnableOutline();
 
-        UIManager.Instance.ChangeCursor(true);
+        UIManager.Instance.ChangeCursorOnInteract(true);
     }
 
     private IEnumerator TouchButtonCoroutine()
     {
         coll.enabled = false;
-        UIManager.Instance.ChangeCursor(false);
+        UIManager.Instance.ChangeCursorOnInteract(false);
         touchButton.SetTrigger("Interact");
         DisableOutline();
         yield return new WaitForSeconds(1f);

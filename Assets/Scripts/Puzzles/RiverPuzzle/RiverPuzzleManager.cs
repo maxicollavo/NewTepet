@@ -45,12 +45,17 @@ public class RiverPuzzleManager : MonoBehaviour
     PuzzleInteractor interactor;
     PuzzleDefiner definer;
 
-
     private void Awake()
     {
         foreach (var piece in pieces)
         {
-            colliders.Add(piece.gameObject.GetComponent<BoxCollider>());
+            if (piece == null) continue;
+
+            // Solo agregamos el collider si la pieza realmente tiene uno (ignora la pieza fija)
+            if (piece.TryGetComponent(out BoxCollider boxColl))
+            {
+                colliders.Add(boxColl);
+            }
         }
 
         interactorCollider = interactorGO.GetComponent<BoxCollider>();
@@ -61,31 +66,45 @@ public class RiverPuzzleManager : MonoBehaviour
     private void Start()
     {
         movePiece.OnButtonPressed += GetButtonPressed;
+        
         foreach (var p in pieces)
         {
-            p.OnPieceSelected += GetSelectedPiece;
+            if (p != null && !p.isFixed)
+                p.OnPieceSelected += GetSelectedPiece;
         }
 
-
-        for (int i = 0; i < pieces.Length; i++)
+        // Aseguramos no pasarnos del largo de ninguno de los dos arrays
+        int count = Mathf.Min(pieces.Length, targets.Length);
+        for (int i = 0; i < count; i++)
         {
-            pieceTargetMap[pieces[i]] = targets[i];
+            if (pieces[i] != null && targets[i] != null)
+            {
+                pieceTargetMap[pieces[i]] = targets[i];
+            }
         }
 
         foreach (var c in colliders)
         {
-            c.enabled = false;
+            if (c != null)
+                c.enabled = false;
         }
 
         interactor.PuzzleAction += OnPuzzleMethod;
     }
 
-       
     private void OnDestroy()
     {
-        foreach (var p in pieces) p.OnPieceSelected -= GetSelectedPiece;
-        interactor.PuzzleAction -= OnPuzzleMethod;
-        movePiece.OnButtonPressed -= GetButtonPressed;
+        foreach (var p in pieces)
+        {
+            if (p != null && !p.isFixed)
+                p.OnPieceSelected -= GetSelectedPiece;
+        }
+
+        if (interactor != null)
+            interactor.PuzzleAction -= OnPuzzleMethod;
+            
+        if (movePiece != null)
+            movePiece.OnButtonPressed -= GetButtonPressed;
     }
 
     private void Update()
@@ -98,14 +117,12 @@ public class RiverPuzzleManager : MonoBehaviour
             previousState = currentState;
         }
 
-
         if (!canGoBack) return;
 
         if (currentState && Input.GetKeyDown(KeyCode.Mouse1))
         {
             BackToGameplay();
         }
-
     }
 
     void GetButtonPressed(Vector2 pressedDirection, IButtonInput button)
@@ -227,26 +244,22 @@ public class RiverPuzzleManager : MonoBehaviour
 
     private void TurnPuzzleCamera(bool state)
     {
-        if (state)
-        {
-            CM_PuzzleCamera.SetActive(true);
-        }
-        else
-        {
-            CM_PuzzleCamera.SetActive(false);
-        }
+        CM_PuzzleCamera.SetActive(state);
     }
 
     void SwitchColliders(bool state)
     {
         foreach (var c in colliders)
         {
-            c.enabled = state;
+            if (c != null)
+                c.enabled = state;
         }
     }
 
     void GetSelectedPiece(RiverPiece piece)
     {
+        if (piece.isFixed) return;
+
         if (selectedPiece != null)
         {
             selectedPiece.DeselectPiece();
@@ -290,7 +303,11 @@ public class RiverPuzzleManager : MonoBehaviour
     {
         foreach (RiverPiece piece in pieces)
         {
-            piece.coll.enabled = state;
+            // Protegemos con null-check porque la pieza fija no tiene BoxCollider
+            if (piece != null && piece.coll != null)
+            {
+                piece.coll.enabled = state;
+            }
         }
     }
 
@@ -303,12 +320,12 @@ public class RiverPuzzleManager : MonoBehaviour
         if (wp == targetWp)
         {
             piece.OnPositionWinner = true;
-            piece.bloom.ActiveBloom();
+            if (piece.bloom != null) piece.bloom.ActiveBloom();
         }
         else 
         {
             piece.OnPositionWinner = false;
-            piece.bloom.DesactiveBloom();
+            if (piece.bloom != null) piece.bloom.DesactiveBloom();
         }
 
         CheckWin();
@@ -318,7 +335,7 @@ public class RiverPuzzleManager : MonoBehaviour
     {
         foreach (var piece in pieces)
         {
-            if (!piece.OnPositionWinner) return;
+            if (piece != null && !piece.OnPositionWinner) return;
         }
 
         Win();
@@ -329,7 +346,11 @@ public class RiverPuzzleManager : MonoBehaviour
         HasWon = true;
         BackToGameplay();
         OnWin?.Invoke();
-        foreach (var piece in pieces) piece.DisableOutline();
+        foreach (var piece in pieces)
+        {
+            if (piece != null)
+                piece.DisableOutline();
+        }
 
         if (wallColl != null)
             wallColl.enabled = true;
@@ -344,5 +365,4 @@ public class RiverPuzzleManager : MonoBehaviour
         interactor.outline.OutlineColor = originalColor;
         interactor.DisableOutline();
     }
-
 }

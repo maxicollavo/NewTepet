@@ -29,13 +29,13 @@ public class ApoyarJarron : MonoBehaviour, Interactor
     {
         if (!TieneJarronEnMano(out _)) return;
         if (outline) outline.enabled = true;
-        UIManager.Instance.ChangeCursor(true);
+        UIManager.Instance.ChangeCursorOnInteract(true);
     }
 
     public void DisableOutline()
     {
         if (outline) outline.enabled = false;
-        UIManager.Instance.ChangeCursor(false);
+        UIManager.Instance.ChangeCursorOnInteract(false);
     }
 
     public void Interact()

@@ -76,7 +76,7 @@ public class Ring : MonoBehaviour
         else if (isHovered && RingPuzzleManager.Instance.canInteract)
         {
             EnableHoverOutline();
-            UIManager.Instance.ChangeCursor(true);
+            UIManager.Instance.ChangeCursorOnInteract(true);
         }
     }
 
@@ -94,7 +94,7 @@ public class Ring : MonoBehaviour
         if (!RingPuzzleManager.Instance.canInteract || isSelected) return;
 
         EnableHoverOutline();
-        UIManager.Instance.ChangeCursor(true);
+        UIManager.Instance.ChangeCursorOnInteract(true);
     }
 
     private void OnMouseExit()
@@ -110,7 +110,7 @@ public class Ring : MonoBehaviour
         else
         {
             EnableSelectedOutline();
-            UIManager.Instance.ChangeCursor(false);
+            UIManager.Instance.ChangeCursorOnInteract(false);
         }
     }
 
@@ -120,7 +120,7 @@ public class Ring : MonoBehaviour
             outline.enabled = false;
 
         if (UIManager.Instance != null)
-            UIManager.Instance.ChangeCursor(false);
+            UIManager.Instance.ChangeCursorOnInteract(false);
     }
 
     public void EnableHoverOutline()

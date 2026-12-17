@@ -22,7 +22,7 @@ public class PyramidPicking : MonoBehaviour, Interactor
     {
         outline.enabled = false;
 
-        UIManager.Instance.ChangeCursor(false);
+        UIManager.Instance.ChangeCursorOnInteract(false);
     }
 
     void EnableOutline()
@@ -34,14 +34,14 @@ public class PyramidPicking : MonoBehaviour, Interactor
     {
         EnableOutline();
 
-        UIManager.Instance.ChangeCursor(true);
+        UIManager.Instance.ChangeCursorOnInteract(true);
     }
 
     private void GrabPyramid()
     {
         DisableOutline();
         OnPicking?.Invoke(this);
-        UIManager.Instance.ChangeCursor(false);
+        UIManager.Instance.ChangeCursorOnInteract(false);
         coll.enabled = false;
     }
 

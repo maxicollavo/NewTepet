@@ -22,13 +22,13 @@ public class EnterRingPuzzle : MonoBehaviour, Interactor
     public void Aiming()
     {
         EnableOutline();
-        UIManager.Instance.ChangeCursor(true);
+        UIManager.Instance.ChangeCursorOnInteract(true);
     }
 
     public void DisableOutline()
     {
         outline.enabled = false;
-        UIManager.Instance.ChangeCursor(false);
+        UIManager.Instance.ChangeCursorOnInteract(false);
     }
     void EnableOutline()
     {

@@ -28,7 +28,7 @@ public class OwlInteraction : MonoBehaviour, Interactor
     public void DisableOutline()
     {
         outline.enabled = false;
-        UIManager.Instance.ChangeCursor(false);
+        UIManager.Instance.ChangeCursorOnInteract(false);
     }
 
     void EnableOutline()
@@ -39,7 +39,7 @@ public class OwlInteraction : MonoBehaviour, Interactor
     public void Aiming()
     {
         EnableOutline();
-        UIManager.Instance.ChangeCursor(true);
+        UIManager.Instance.ChangeCursorOnInteract(true);
     }
 
     public void Interact()

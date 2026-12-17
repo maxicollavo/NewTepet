@@ -50,7 +50,7 @@ public class SarcoInteract : MonoBehaviour, Interactor
     public void DisableOutline()
     {
         outline.enabled = false;
-        UIManager.Instance.ChangeCursor(false);
+        UIManager.Instance.ChangeCursorOnInteract(false);
     }
 
     void EnableOutline()
@@ -63,6 +63,6 @@ public class SarcoInteract : MonoBehaviour, Interactor
         if (!canInteract) return;
 
         EnableOutline();
-        UIManager.Instance.ChangeCursor(true);
+        UIManager.Instance.ChangeCursorOnInteract(true);
     }
 }

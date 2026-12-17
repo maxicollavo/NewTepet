@@ -4,7 +4,7 @@ public class UIManager : MonoBehaviour
 {
     [Header("Singleton")]
     public GameObject idleCH;
-    public GameObject readCH;
+    public GameObject interactCH;
 
     public static UIManager Instance { get; set; }
 
@@ -17,19 +17,21 @@ public class UIManager : MonoBehaviour
         }
 
         Instance = this;
+
+        interactCH.SetActive(false);
     }
 
-    public void ChangeCursor(bool OnRead)
+    public void ChangeCursorOnInteract(bool OnInteract)
     {
-        if (OnRead)
+        if (OnInteract)
         {
-            readCH.SetActive(true);
+            interactCH.SetActive(true);
             idleCH.SetActive(false);
         }
         else
         {
             idleCH.SetActive(true);
-            readCH.SetActive(false);
+            interactCH.SetActive(false);
         }
     }
 }

@@ -32,7 +32,7 @@ public class EnterColumnPuzzle : MonoBehaviour, Interactor
     {
         outline.enabled = false;
 
-        UIManager.Instance.ChangeCursor(false);
+        UIManager.Instance.ChangeCursorOnInteract(false);
     }
 
     public void EnableOutline()
@@ -45,7 +45,7 @@ public class EnterColumnPuzzle : MonoBehaviour, Interactor
         if (!canInteract) return;
 
         EnableOutline();
-        UIManager.Instance.ChangeCursor(true);
+        UIManager.Instance.ChangeCursorOnInteract(true);
     }
 
     public void EnterPuzzle(bool state)

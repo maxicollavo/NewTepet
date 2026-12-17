@@ -38,7 +38,7 @@ public class RingPuzzleController : MonoBehaviour, Interactor
     {
         outline.enabled = false;
 
-        UIManager.Instance.ChangeCursor(false);
+        UIManager.Instance.ChangeCursorOnInteract(false);
     }
 
     public void EnableOutline()
@@ -51,7 +51,7 @@ public class RingPuzzleController : MonoBehaviour, Interactor
         if (onPuzzle) return;
 
         EnableOutline();
-        UIManager.Instance.ChangeCursor(true);
+        UIManager.Instance.ChangeCursorOnInteract(true);
     }
 
     public IEnumerator EnterPuzzle()
