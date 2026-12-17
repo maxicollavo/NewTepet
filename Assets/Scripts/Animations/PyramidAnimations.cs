@@ -10,7 +10,7 @@ public class PyramidAnimations : MonoBehaviour
     [Tooltip("Segundos que espera tras encenderse antes de empezar a flotar/rotar.")]
     public float startDelay = 1.5f;
 
-    [Tooltip("Si está activo, usa tiempo real (útil si Time.timeScale es 0 durante una cinemática).")]
+    [Tooltip("Si estÃ¡ activo, usa tiempo real (Ãºtil si Time.timeScale es 0 durante una cinemÃ¡tica).")]
     public bool useUnscaledTime = true;
 
     [Header("Idle Floating Settings")]
@@ -40,6 +40,7 @@ public class PyramidAnimations : MonoBehaviour
     private float floatingFactor = 1f;
 
     private bool canAnimate = false;
+    private bool isPaused = false;
     private float animTime = 0f;
 
     private Vector3 interactOffset = Vector3.zero;
@@ -48,6 +49,8 @@ public class PyramidAnimations : MonoBehaviour
 
     void OnEnable()
     {
+        NewEventManager.OnPaused += HandlePaused; 
+
         initialLocalPosition = transform.localPosition;
         initialLocalRotation = transform.localRotation;
         interactOffset = Vector3.zero;
@@ -63,6 +66,8 @@ public class PyramidAnimations : MonoBehaviour
 
     void OnDisable()
     {
+        NewEventManager.OnPaused -= HandlePaused;
+
         if (delayCoroutine != null)
         {
             StopCoroutine(delayCoroutine);
@@ -78,14 +83,24 @@ public class PyramidAnimations : MonoBehaviour
         canAnimate = false;
     }
 
+    private void HandlePaused(bool paused)
+    {
+        isPaused = paused;
+    }
+
     private IEnumerator EnableAnimationAfterDelay()
     {
         if (startDelay > 0f)
         {
-            if (useUnscaledTime)
-                yield return new WaitForSecondsRealtime(startDelay);
-            else
-                yield return new WaitForSeconds(startDelay);
+            float elapsed = 0f;
+            while (elapsed < startDelay)
+            {
+                if (!isPaused)
+                {
+                    elapsed += useUnscaledTime ? Time.unscaledDeltaTime : Time.deltaTime;
+                }
+                yield return null;
+            }
         }
 
         initialLocalPosition = transform.localPosition;
@@ -97,7 +112,7 @@ public class PyramidAnimations : MonoBehaviour
 
     void Update()
     {
-        if (!canAnimate) return;
+        if (!canAnimate || isPaused) return;
 
         float delta = useUnscaledTime ? Time.unscaledDeltaTime : Time.deltaTime;
         animTime += delta;
@@ -122,7 +137,7 @@ public class PyramidAnimations : MonoBehaviour
 
     public void PlayInteractAnimation()
     {
-        if (!gameObject.activeInHierarchy || !canAnimate) return;
+        if (!gameObject.activeInHierarchy || !canAnimate || isPaused) return;
 
         if (interactCoroutine != null)
         {
@@ -138,6 +153,12 @@ public class PyramidAnimations : MonoBehaviour
 
         while (elapsed < interactDuration)
         {
+            if (isPaused)
+            {
+                yield return null;
+                continue;
+            }
+
             delta = useUnscaledTime ? Time.unscaledDeltaTime : Time.deltaTime;
             elapsed += delta;
             float normalizedTime = Mathf.Clamp01(elapsed / interactDuration);
