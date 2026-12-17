@@ -257178,6 +257178,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentWp: {fileID: 1918477951}
+  hoverHexColor: '#F39A32'
+  selectedHexColor: '#8CFF68'
   coll: {fileID: 0}
   IsSelected: 0
   OnPositionWinner: 0
@@ -472981,6 +472983,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentWp: {fileID: 76043878}
+  hoverHexColor: '#F39A32'
+  selectedHexColor: '#8CFF68'
   coll: {fileID: 0}
   IsSelected: 0
   OnPositionWinner: 0
@@ -576619,6 +576623,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentWp: {fileID: 1650459181}
+  hoverHexColor: '#F39A32'
+  selectedHexColor: '#8CFF68'
   coll: {fileID: 0}
   IsSelected: 0
   OnPositionWinner: 0
@@ -635821,6 +635827,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentWp: {fileID: 1308398783}
+  hoverHexColor: '#F39A32'
+  selectedHexColor: '#8CFF68'
   coll: {fileID: 0}
   IsSelected: 0
   OnPositionWinner: 0
@@ -700580,7 +700588,7 @@ GameObject:
   - component: {fileID: 968430515}
   - component: {fileID: 968430516}
   m_Layer: 0
-  m_Name: Decal Projector (20)
+  m_Name: ChacalDecal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -700595,8 +700603,8 @@ Transform:
   m_GameObject: {fileID: 968430514}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: 0.0000014454124}
-  m_LocalPosition: {x: 28.088, y: 0.454, z: -89.123}
-  m_LocalScale: {x: 0.037998687, y: 0.062867574, z: 0.062867574}
+  m_LocalPosition: {x: 28.088, y: 0.393, z: -89.123}
+  m_LocalScale: {x: 0.03799869, y: 0.04334735, z: 0.062867574}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1938112772}
@@ -700618,7 +700626,7 @@ MonoBehaviour:
   m_FadeScale: 1
   m_StartAngleFade: 180
   m_EndAngleFade: 180
-  m_UVScale: {x: 1, y: 1.5}
+  m_UVScale: {x: -1, y: 0.98}
   m_UVBias: {x: 0, y: 0.01604936}
   m_DecalLayerMask: 1
   m_ScaleMode: 1
@@ -825872,6 +825880,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentWp: {fileID: 1726563009}
+  hoverHexColor: '#F39A32'
+  selectedHexColor: '#8CFF68'
   coll: {fileID: 0}
   IsSelected: 0
   OnPositionWinner: 0
@@ -826346,7 +826356,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1120822183
 RectTransform:
   m_ObjectHideFlags: 0
@@ -925654,6 +925664,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentWp: {fileID: 1299933623}
+  hoverHexColor: '#F39A32'
+  selectedHexColor: '#8CFF68'
   coll: {fileID: 0}
   IsSelected: 0
   OnPositionWinner: 0
@@ -1403543,6 +1403555,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentWp: {fileID: 1414512001}
+  hoverHexColor: '#F39A32'
+  selectedHexColor: '#8CFF68'
   coll: {fileID: 0}
   IsSelected: 0
   OnPositionWinner: 0
@@ -1423280,7 +1423294,7 @@ GameObject:
   - component: {fileID: 1884823411}
   - component: {fileID: 1884823412}
   m_Layer: 0
-  m_Name: Decal Projector (17)
+  m_Name: BuhoDecal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1429422,7 +1429436,7 @@ GameObject:
   - component: {fileID: 1894205573}
   - component: {fileID: 1894205574}
   m_Layer: 0
-  m_Name: Decal Projector (19)
+  m_Name: GatoDecal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1510760,7 +1510774,7 @@ GameObject:
   - component: {fileID: 2021995556}
   - component: {fileID: 2021995557}
   m_Layer: 0
-  m_Name: Decal Projector (18)
+  m_Name: EscarabajoDecal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1534765,6 +1534779,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   currentWp: {fileID: 1984648628}
+  hoverHexColor: '#F39A32'
+  selectedHexColor: '#8CFF68'
   coll: {fileID: 0}
   IsSelected: 0
   OnPositionWinner: 0
@@ -1621172,8 +1621188,8 @@ MonoBehaviour:
   stepAngle: 45
   rotationSpeed: 100
   invertKeys: 1
-  hoverHexColor: '#FFFA67'
-  selectedHexColor: '#FF7067'
+  hoverHexColor: '#F39A32'
+  selectedHexColor: '#8CFF68'
 --- !u!64 &4729727008272147847
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -1623010,8 +1623026,8 @@ MonoBehaviour:
   stepAngle: 45
   rotationSpeed: 100
   invertKeys: 1
-  hoverHexColor: '#FFFA67'
-  selectedHexColor: '#FF7067'
+  hoverHexColor: '#F39A32'
+  selectedHexColor: '#8CFF68'
 --- !u!64 &5795359231434882214
 MeshCollider:
   m_ObjectHideFlags: 0
