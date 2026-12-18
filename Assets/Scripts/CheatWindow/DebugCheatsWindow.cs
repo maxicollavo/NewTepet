@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,6 +10,13 @@ using UnityEngine.InputSystem;
 
 public class DebugCheatsWindow : MonoBehaviour
 {
+    public enum SelectorType
+    {
+        None,
+        Objects,
+        Doors
+    }
+
     [System.Serializable]
     public class CheatAction
     {
@@ -16,33 +24,55 @@ public class DebugCheatsWindow : MonoBehaviour
         public string category = "General";
         [Tooltip("Nombre del botón (ej: PiramideEnMano, AbrirPuerta)")]
         public string buttonName;
+
+        [Header("Selector Desplegable (Opcional)")]
+        [Tooltip("Elige si este botón lleva un selector de Objetos o de Puertas al lado")]
+        public SelectorType selectorType = SelectorType.None;
+
         [Tooltip("Acción o método a ejecutar al hacer clic")]
         public UnityEvent onTrigger;
+
+        // Estado independiente por cada botón para que no interfieran entre sí
+        [HideInInspector] public int selectedIndex = 0;
+        [HideInInspector] public bool isDropdownOpen = false;
     }
 
     [Header("Settings")]
-    [Tooltip("Tecla para el Input Manager clásico")]
     public KeyCode legacyToggleKey = KeyCode.Tab;
 
 #if ENABLE_INPUT_SYSTEM
-    [Tooltip("Tecla para el New Input System")]
     public Key newInputToggleKey = Key.Tab;
 #endif
 
-    [Tooltip("Muestra un botón discreto en la esquina superior izquierda para abrir sin teclado")]
     public bool showCornerButton = true;
 
     [Header("Cheats List")]
     public List<CheatAction> cheats = new List<CheatAction>();
 
+    private readonly ObjectsToPick[] allowedObjects = new ObjectsToPick[]
+    {
+        ObjectsToPick.Knife,
+        ObjectsToPick.Canopo,
+        ObjectsToPick.Heart,
+        ObjectsToPick.Djed
+    };
+
+    private readonly Cheats.NumeroPuerta[] allowedDoors = new Cheats.NumeroPuerta[]
+    {
+        Cheats.NumeroPuerta.Puerta_2,
+        Cheats.NumeroPuerta.Puerta_7,
+        Cheats.NumeroPuerta.Puerta_9,
+        Cheats.NumeroPuerta.Puerta_28,
+        Cheats.NumeroPuerta.Salida
+    };
+
     private bool isOpen = false;
-    private Rect windowRect = new Rect(20, 45, 320, 480);
+    private Rect windowRect = new Rect(20, 45, 360, 480);
     private Vector2 scrollPosition;
     private string searchFilter = "";
 
     private Dictionary<string, bool> categoryFoldouts = new Dictionary<string, bool>();
 
-    // Guardamos cómo estaba el cursor antes de abrir los cheats (por si estabas en un puzzle)
     private CursorLockMode previousLockMode = CursorLockMode.Locked;
     private bool previousCursorVisible = false;
 
@@ -60,16 +90,11 @@ public class DebugCheatsWindow : MonoBehaviour
     {
 #if ENABLE_INPUT_SYSTEM
         if (Keyboard.current != null && Keyboard.current[newInputToggleKey].wasPressedThisFrame)
-        {
             return true;
-        }
 #endif
-
 #if ENABLE_LEGACY_INPUT_MANAGER
         if (Input.GetKeyDown(legacyToggleKey))
-        {
             return true;
-        }
 #endif
         return false;
     }
@@ -80,14 +105,13 @@ public class DebugCheatsWindow : MonoBehaviour
 
         if (isOpen)
         {
-            // Guardamos el estado exacto del cursor antes de abrir
             previousLockMode = Cursor.lockState;
             previousCursorVisible = Cursor.visible;
-
             NewEventManager.TriggerPause(true);
         }
         else
         {
+            foreach (var c in cheats) c.isDropdownOpen = false;
             NewEventManager.TriggerPause(false);
             StartCoroutine(RestoreCursorNextFrame());
         }
@@ -95,7 +119,6 @@ public class DebugCheatsWindow : MonoBehaviour
 
     private IEnumerator RestoreCursorNextFrame()
     {
-        // Esperamos al final del frame para que OnGUI no pise el bloqueo del cursor
         yield return new WaitForEndOfFrame();
 
         if (!isOpen)
@@ -141,7 +164,7 @@ public class DebugCheatsWindow : MonoBehaviour
         scrollPosition = GUILayout.BeginScrollView(scrollPosition);
 
         var groupedCheats = cheats
-            .Where(c => string.IsNullOrEmpty(searchFilter) || 
+            .Where(c => string.IsNullOrEmpty(searchFilter) ||
                         c.buttonName.ToLower().Contains(searchFilter.ToLower()) ||
                         c.category.ToLower().Contains(searchFilter.ToLower()))
             .GroupBy(c => string.IsNullOrWhiteSpace(c.category) ? "General" : c.category);
@@ -167,13 +190,47 @@ public class DebugCheatsWindow : MonoBehaviour
             {
                 foreach (var cheat in group)
                 {
+                    string[] options = GetOptionsForSelector(cheat.selectorType);
+
                     GUILayout.BeginHorizontal();
                     GUILayout.Space(16);
+
                     if (GUILayout.Button(cheat.buttonName, GUILayout.Height(28)))
                     {
+                        ApplySelectorValueToCheats(cheat);
                         cheat.onTrigger?.Invoke();
                     }
+
+                    if (cheat.selectorType != SelectorType.None && options != null && options.Length > 0)
+                    {
+                        cheat.selectedIndex = Mathf.Clamp(cheat.selectedIndex, 0, options.Length - 1);
+                        string currentName = options[cheat.selectedIndex];
+
+                        GUI.backgroundColor = new Color(1f, 0.92f, 0.65f);
+                        if (GUILayout.Button(currentName + (cheat.isDropdownOpen ? " ▲" : " ▼"), GUILayout.Width(135), GUILayout.Height(28)))
+                        {
+                            cheat.isDropdownOpen = !cheat.isDropdownOpen;
+                        }
+                        GUI.backgroundColor = Color.white;
+                    }
+
                     GUILayout.EndHorizontal();
+
+                    if (cheat.selectorType != SelectorType.None && cheat.isDropdownOpen && options != null)
+                    {
+                        GUILayout.BeginVertical("box");
+                        for (int i = 0; i < options.Length; i++)
+                        {
+                            GUI.backgroundColor = (i == cheat.selectedIndex) ? Color.green : Color.white;
+                            if (GUILayout.Button(options[i], GUILayout.Height(22)))
+                            {
+                                cheat.selectedIndex = i;
+                                cheat.isDropdownOpen = false;
+                            }
+                        }
+                        GUI.backgroundColor = Color.white;
+                        GUILayout.EndVertical();
+                    }
                 }
                 GUILayout.Space(6);
             }
@@ -190,6 +247,40 @@ public class DebugCheatsWindow : MonoBehaviour
         }
 
         GUI.DragWindow(new Rect(0, 0, 10000, 25));
+    }
+
+    private string[] GetOptionsForSelector(SelectorType type)
+    {
+        switch (type)
+        {
+            case SelectorType.Objects:
+                return allowedObjects.Select(o => o.ToString()).ToArray();
+            case SelectorType.Doors:
+                return allowedDoors.Select(d => d.ToString().Replace("Puerta_", "")).ToArray();
+            default:
+                return null;
+        }
+    }
+
+    private void ApplySelectorValueToCheats(CheatAction cheat)
+    {
+        if (cheat.selectorType == SelectorType.None || cheat.onTrigger == null) return;
+
+        for (int i = 0; i < cheat.onTrigger.GetPersistentEventCount(); i++)
+        {
+            if (cheat.onTrigger.GetPersistentTarget(i) is Cheats targetCheats)
+            {
+                if (cheat.selectorType == SelectorType.Objects)
+                {
+                    targetCheats.objetoSeleccionadoEnDebug = allowedObjects[cheat.selectedIndex];
+                }
+                else if (cheat.selectorType == SelectorType.Doors)
+                {
+                    targetCheats.puertaSeleccionadaEnDebug = allowedDoors[cheat.selectedIndex];
+                }
+                break;
+            }
+        }
     }
 #endif
 }

@@ -675748,7 +675748,7 @@ MonoBehaviour:
   - {fileID: 82974995}
   activateElevator: {fileID: 9062672224385781054}
   canvasBlackScreen: {fileID: 379525569}
-  endCreditsWaitOnSeconds: 6
+  endCreditsWaitOnSeconds: 10
 --- !u!65 &935439374
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -846580,6 +846580,7 @@ MonoBehaviour:
   cheats:
   - category: Intro
     buttonName: PiramideEnMano
+    selectorType: 0
     onTrigger:
       m_PersistentCalls:
         m_Calls:
@@ -846595,8 +846596,11 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 1
           m_CallState: 2
+    selectedIndex: 0
+    isDropdownOpen: 0
   - category: Intro
     buttonName: AbrirPrimerPuerta
+    selectorType: 0
     onTrigger:
       m_PersistentCalls:
         m_Calls:
@@ -846612,8 +846616,11 @@ MonoBehaviour:
             m_StringArgument: Open
             m_BoolArgument: 0
           m_CallState: 2
+    selectedIndex: 0
+    isDropdownOpen: 0
   - category: Intro
     buttonName: AbrirSegundaPuerta
+    selectorType: 0
     onTrigger:
       m_PersistentCalls:
         m_Calls:
@@ -846629,8 +846636,11 @@ MonoBehaviour:
             m_StringArgument: Open
             m_BoolArgument: 0
           m_CallState: 2
+    selectedIndex: 0
+    isDropdownOpen: 0
   - category: PrimerNivel
     buttonName: ActivarTablero
+    selectorType: 0
     onTrigger:
       m_PersistentCalls:
         m_Calls:
@@ -846646,15 +846656,18 @@ MonoBehaviour:
             m_StringArgument: Open
             m_BoolArgument: 0
           m_CallState: 2
+    selectedIndex: 0
+    isDropdownOpen: 0
   - category: PrimerNivel
     buttonName: ActivarBaseEsfera
+    selectorType: 0
     onTrigger:
       m_PersistentCalls:
         m_Calls:
         - m_Target: {fileID: 1629263395}
           m_TargetAssemblyTypeName: Cheats, Assembly-CSharp
-          m_MethodName: ActivarEsferaNivelUno
-          m_Mode: 1
+          m_MethodName: ActivarEsfera
+          m_Mode: 3
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
             m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -846663,6 +846676,228 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 1
           m_CallState: 2
+    selectedIndex: 0
+    isDropdownOpen: 0
+  - category: PrimerNivel
+    buttonName: AbrirPuertaSalida
+    selectorType: 0
+    onTrigger:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 947530555}
+          m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
+          m_MethodName: SetTrigger
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Open
+            m_BoolArgument: 0
+          m_CallState: 2
+    selectedIndex: 0
+    isDropdownOpen: 0
+  - category: SegundoNivel
+    buttonName: SpawnearObjEnMano
+    selectorType: 0
+    onTrigger:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1629263395}
+          m_TargetAssemblyTypeName: Cheats, Assembly-CSharp
+          m_MethodName: ActivarObjetoSeleccionado
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    selectedIndex: 0
+    isDropdownOpen: 0
+  - category: SegundoNivel
+    buttonName: MostrarPesos
+    selectorType: 0
+    onTrigger:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1629263395}
+          m_TargetAssemblyTypeName: Cheats, Assembly-CSharp
+          m_MethodName: ToggleMostrarPeso
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    selectedIndex: 0
+    isDropdownOpen: 0
+  - category: SegundoNivel
+    buttonName: MostrarPesos
+    selectorType: 0
+    onTrigger:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1629263395}
+          m_TargetAssemblyTypeName: Cheats, Assembly-CSharp
+          m_MethodName: ToggleMostrarPeso
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    selectedIndex: 0
+    isDropdownOpen: 0
+  - category: SegundoNivel
+    buttonName: AbrirPuerta
+    selectorType: 2
+    onTrigger:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1629263395}
+          m_TargetAssemblyTypeName: Cheats, Assembly-CSharp
+          m_MethodName: AbrirPuertaSeleccionada
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    selectedIndex: 0
+    isDropdownOpen: 0
+  - category: TercerNivel
+    buttonName: ActivarBaseEsfera
+    selectorType: 0
+    onTrigger:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1629263395}
+          m_TargetAssemblyTypeName: Cheats, Assembly-CSharp
+          m_MethodName: ActivarEsfera
+          m_Mode: 3
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 1
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    selectedIndex: 0
+    isDropdownOpen: 0
+  - category: TercerNivel
+    buttonName: ActivarPuzzleRio
+    selectorType: 0
+    onTrigger:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1629263395}
+          m_TargetAssemblyTypeName: Cheats, Assembly-CSharp
+          m_MethodName: ActivarPuzzleRio
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 1
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    selectedIndex: 0
+    isDropdownOpen: 0
+  - category: TercerNivel
+    buttonName: AbrirPuertaSalida
+    selectorType: 0
+    onTrigger:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1902910151}
+          m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
+          m_MethodName: SetTrigger
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Open
+            m_BoolArgument: 0
+          m_CallState: 2
+    selectedIndex: 0
+    isDropdownOpen: 0
+  - category: CuartoNivel
+    buttonName: ActivarLaser
+    selectorType: 0
+    onTrigger:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1790634395}
+          m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_MethodName: SetActive
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Open
+            m_BoolArgument: 1
+          m_CallState: 2
+    selectedIndex: 0
+    isDropdownOpen: 0
+  - category: CuartoNivel
+    buttonName: AbrirPuertaPrincipal
+    selectorType: 0
+    onTrigger:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 828965549}
+          m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
+          m_MethodName: SetTrigger
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Open
+            m_BoolArgument: 1
+          m_CallState: 2
+    selectedIndex: 0
+    isDropdownOpen: 0
+  - category: CuartoNivel
+    buttonName: ActivarAscensor
+    selectorType: 0
+    onTrigger:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 935439374}
+          m_TargetAssemblyTypeName: UnityEngine.Collider, UnityEngine
+          m_MethodName: set_enabled
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Open
+            m_BoolArgument: 1
+          m_CallState: 2
+    selectedIndex: 0
+    isDropdownOpen: 0
 --- !u!1001 &1162177481
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -918150,7 +918385,7 @@ Transform:
   m_GameObject: {fileID: 1243014340}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -1, z: -0, w: -0.0000057518473}
-  m_LocalPosition: {x: 190.3, y: 1.91, z: 64.5}
+  m_LocalPosition: {x: 172.81, y: 1.91, z: 255.58}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1217463,9 +1217698,44 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   piezaTablero: {fileID: 895491774}
   boardManager_NivelUno: {fileID: 1719674621}
-  esferaBase: {fileID: 946344729}
-  colliderBase: {fileID: 1171212164}
-  mimicSphere: {fileID: 962132920}
+  puzzlesEsfera:
+  - nombrePuzzle: Nivel Uno
+    esferaBase: {fileID: 946344729}
+    colliderBase: {fileID: 1171212164}
+    mimicSphere: {fileID: 962132920}
+  - nombrePuzzle: Nivel Tres
+    esferaBase: {fileID: 1929306247}
+    colliderBase: {fileID: 600306162}
+    mimicSphere: {fileID: 1525645263}
+  objetosDisponibles:
+  - tipoObjeto: 5
+    objetoEnEscena: {fileID: 8969322926127371702}
+  - tipoObjeto: 6
+    objetoEnEscena: {fileID: 1495019385613080088}
+  - tipoObjeto: 7
+    objetoEnEscena: {fileID: 7452518935744754516}
+  - tipoObjeto: 8
+    objetoEnEscena: {fileID: 4844349384423471476}
+  objetoSeleccionadoEnDebug: 0
+  doorAnims:
+  - {fileID: 2045023655}
+  - {fileID: 987859734}
+  - {fileID: 1033241825}
+  - {fileID: 335641910}
+  - {fileID: 576790191}
+  puertaSeleccionadaEnDebug: 0
+  anims:
+  - {fileID: 596230637}
+  - {fileID: 596230636}
+  riverManager: {fileID: 348594252}
+  targetRenderers:
+  - {fileID: 51808859}
+  - {fileID: 848242105}
+  - {fileID: 329409643}
+  - {fileID: 2043414694}
+  - {fileID: 976447463}
+  emissionColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  previewIntensity: 0.5
 --- !u!1 &1629959679
 GameObject:
   m_ObjectHideFlags: 0
@@ -1588768,6 +1589038,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e86e7c8282b6e3d499216b0778c24169, type: 3}
+--- !u!1 &1495019385613080088 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2550045363761531806, guid: e86e7c8282b6e3d499216b0778c24169, type: 3}
+  m_PrefabInstance: {fileID: 1495019385613080087}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1552683467277281772
 GameObject:
   m_ObjectHideFlags: 0
@@ -1621792,6 +1622067,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 14b71e8a35b9a35469b132300bb11180, type: 3}
+--- !u!1 &4844349384423471476 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2199028104130062649, guid: 14b71e8a35b9a35469b132300bb11180, type: 3}
+  m_PrefabInstance: {fileID: 4844349384423471475}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &4866194183045148706
 GameObject:
   m_ObjectHideFlags: 0
@@ -1630918,6 +1631198,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 89b8f01976727994fbfc60ef20aa3b21, type: 3}
+--- !u!1 &7452518935744754516 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1494205570263369753, guid: 89b8f01976727994fbfc60ef20aa3b21, type: 3}
+  m_PrefabInstance: {fileID: 7452518935744754515}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &7479901587567335740
 GameObject:
   m_ObjectHideFlags: 0
@@ -1633571,6 +1633856,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 48f913130ff93de49a835628cbc19d4e, type: 3}
+--- !u!1 &8969322926127371702 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6176483809441740937, guid: 48f913130ff93de49a835628cbc19d4e, type: 3}
+  m_PrefabInstance: {fileID: 8969322926127371701}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &8973463187706665626
 GameObject:
   m_ObjectHideFlags: 0
