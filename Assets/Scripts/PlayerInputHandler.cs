@@ -65,4 +65,12 @@ public class PlayerInputHandler : MonoBehaviour
         else
             lookAction.Disable();
     }
+
+    public void EnableMovement(bool enable)
+    {
+        if (enable)
+            moveAction.Enable();
+        else
+            moveAction.Disable();
+    }
 }

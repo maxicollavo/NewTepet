@@ -13,6 +13,15 @@ public class Cheats : MonoBehaviour
         Salida
     }
 
+    public enum NivelSpawn
+    {
+        Intro,
+        Nivel_1,
+        Nivel_2,
+        Nivel_3,
+        Nivel_4
+    }
+
     [System.Serializable]
     public struct CheatObjetoData
     {
@@ -49,6 +58,48 @@ public class Cheats : MonoBehaviour
     [SerializeField] Renderer[] targetRenderers;
     [SerializeField] private Color emissionColor = Color.yellow;
     [SerializeField, Range(0f, 1f)] private float previewIntensity = 0.5f;
+
+    [Header("Teleport Niveles")]
+    [SerializeField] Transform playerTransform;
+    [Tooltip("Asigna los 5 spawns en orden: Intro, Nivel 1, Nivel 2, Nivel 3, Nivel 4")]
+    [SerializeField] List<Transform> levelSpawnPoints;
+    [HideInInspector] public NivelSpawn nivelSeleccionadoEnDebug;
+    [SerializeField] GameObject canvasBlackScreen;
+
+    private void TeleportPlayerToLevel()
+    {
+        int index = (int)nivelSeleccionadoEnDebug;
+
+        if (playerTransform == null || levelSpawnPoints == null || index < 0 || index >= levelSpawnPoints.Count || levelSpawnPoints[index] == null)
+            return;
+
+        Transform targetSpawn = levelSpawnPoints[index];
+
+        CharacterController cc = playerTransform.GetComponent<CharacterController>();
+        if (cc != null) cc.enabled = false;
+
+        playerTransform.SetPositionAndRotation(targetSpawn.position, targetSpawn.rotation);
+
+        if (cc != null) cc.enabled = true;
+    }
+
+
+    private IEnumerator TeleportPlayerCoroutine()
+    {
+        yield return null;
+        canvasBlackScreen.SetActive(true);
+        FadeBlackImage.Instance.StartFadeToBlack(2f);
+        yield return new WaitForSecondsRealtime(3f);
+        TeleportPlayerToLevel();
+        yield return new WaitForSecondsRealtime(2f);
+        FadeBlackImage.Instance.StartFadeFromBlack(2f);
+        canvasBlackScreen.SetActive(false);
+    }
+
+    public void TeleportCallback()
+    {
+        StartCoroutine(TeleportPlayerCoroutine());
+    }
 
     public void ActivarPiezaTableroNivelUno()
     {
@@ -133,7 +184,6 @@ public class Cheats : MonoBehaviour
             if (mats.Length > 0)
             {
                 mats[0].EnableKeyword("_EMISSION");
-                // Multiplicamos el color por 0.5f para encenderlo al 50%
                 mats[0].SetColor("_EmissionColor", emissionColor * previewIntensity);
                 item.materials = mats;
             }

@@ -14,7 +14,8 @@ public class DebugCheatsWindow : MonoBehaviour
     {
         None,
         Objects,
-        Doors
+        Doors,
+        Levels
     }
 
     [System.Serializable]
@@ -26,13 +27,12 @@ public class DebugCheatsWindow : MonoBehaviour
         public string buttonName;
 
         [Header("Selector Desplegable (Opcional)")]
-        [Tooltip("Elige si este botón lleva un selector de Objetos o de Puertas al lado")]
+        [Tooltip("Elige si este botón lleva un selector de Objetos, Puertas o Niveles al lado")]
         public SelectorType selectorType = SelectorType.None;
 
         [Tooltip("Acción o método a ejecutar al hacer clic")]
         public UnityEvent onTrigger;
 
-        // Estado independiente por cada botón para que no interfieran entre sí
         [HideInInspector] public int selectedIndex = 0;
         [HideInInspector] public bool isDropdownOpen = false;
     }
@@ -64,6 +64,15 @@ public class DebugCheatsWindow : MonoBehaviour
         Cheats.NumeroPuerta.Puerta_9,
         Cheats.NumeroPuerta.Puerta_28,
         Cheats.NumeroPuerta.Salida
+    };
+
+    private readonly Cheats.NivelSpawn[] allowedLevels = new Cheats.NivelSpawn[]
+    {
+        Cheats.NivelSpawn.Intro,
+        Cheats.NivelSpawn.Nivel_1,
+        Cheats.NivelSpawn.Nivel_2,
+        Cheats.NivelSpawn.Nivel_3,
+        Cheats.NivelSpawn.Nivel_4
     };
 
     private bool isOpen = false;
@@ -199,7 +208,12 @@ public class DebugCheatsWindow : MonoBehaviour
                     {
                         ApplySelectorValueToCheats(cheat);
                         cheat.onTrigger?.Invoke();
+
+                        GUIUtility.hotControl = 0;
+                        GUI.FocusControl(null);
+                        ToggleWindow();
                     }
+
 
                     if (cheat.selectorType != SelectorType.None && options != null && options.Length > 0)
                     {
@@ -257,6 +271,8 @@ public class DebugCheatsWindow : MonoBehaviour
                 return allowedObjects.Select(o => o.ToString()).ToArray();
             case SelectorType.Doors:
                 return allowedDoors.Select(d => d.ToString().Replace("Puerta_", "")).ToArray();
+            case SelectorType.Levels:
+                return allowedLevels.Select(l => l.ToString().Replace("_", " ")).ToArray();
             default:
                 return null;
         }
@@ -277,6 +293,10 @@ public class DebugCheatsWindow : MonoBehaviour
                 else if (cheat.selectorType == SelectorType.Doors)
                 {
                     targetCheats.puertaSeleccionadaEnDebug = allowedDoors[cheat.selectedIndex];
+                }
+                else if (cheat.selectorType == SelectorType.Levels)
+                {
+                    targetCheats.nivelSeleccionadoEnDebug = allowedLevels[cheat.selectedIndex];
                 }
                 break;
             }
