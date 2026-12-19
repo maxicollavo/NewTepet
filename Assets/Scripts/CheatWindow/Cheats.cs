@@ -75,7 +75,7 @@ public class Cheats : MonoBehaviour
 
         Transform targetSpawn = levelSpawnPoints[index];
 
-        CharacterController cc = playerTransform.GetComponent<CharacterController>();
+        CharacterController cc = playerTransform.gameObject.GetComponent<CharacterController>();
         if (cc != null) cc.enabled = false;
 
         playerTransform.SetPositionAndRotation(targetSpawn.position, targetSpawn.rotation);
