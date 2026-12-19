@@ -12,10 +12,7 @@ public enum ObjectsToPick
     Canopo,
     Djed,
     Heart,
-    Vase0,
-    Vase1,
-    Vase2,
-    Vase3,
+    Vase,
     None
 }
 
@@ -59,16 +56,8 @@ public class PickToInventory : MonoBehaviour, Interactor
         }
     }
 
-    [SerializeField] private bool isVase;
-
     public void Interact()
     {
-        if (isVase)
-        {
-            Vase vase = gameObject.GetComponent<Vase>();
-            VaseWeightManager.Instance.actualIndex = vase.vaseIndex;
-        }
-
         if (!canBePicked) return;
 
         if (HandInventory.IsHoldingSomething())
