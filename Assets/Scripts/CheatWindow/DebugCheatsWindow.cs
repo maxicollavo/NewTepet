@@ -87,12 +87,10 @@ public class DebugCheatsWindow : MonoBehaviour
 
     private void Update()
     {
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
         if (WasToggleKeyPressed())
         {
             ToggleWindow();
         }
-#endif
     }
 
     private bool WasToggleKeyPressed()
@@ -137,7 +135,6 @@ public class DebugCheatsWindow : MonoBehaviour
         }
     }
 
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
     private void OnGUI()
     {
         if (showCornerButton)
@@ -302,5 +299,4 @@ public class DebugCheatsWindow : MonoBehaviour
             }
         }
     }
-#endif
 }
