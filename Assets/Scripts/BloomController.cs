@@ -6,7 +6,7 @@ public class BloomController : MonoBehaviour
     private Renderer rend;
     private MaterialPropertyBlock block;
 
-    public float bloomValue = 0f;
+    public float bloomValue;
 
     [Header("Bloom setting")]
     public int bloomTarget = 37;
@@ -19,6 +19,10 @@ public class BloomController : MonoBehaviour
     {
         rend = GetComponent<Renderer>();
         block = new MaterialPropertyBlock();
+
+        // Sincroniza el estado inicial con el bloomValue configurado en el Inspector
+        active = bloomValue > bloomNull;
+        UpdateBloom();
     }
 
     private void Update()
