@@ -14,6 +14,8 @@ public class HandsManager : MonoBehaviour
     [SerializeField] private float timer = 0.5f;
     public float PoseDuration => timer;
 
+    public bool LockPose { get; set; }
+
     private readonly Dictionary<Transform, Quaternion> originalRotations = new();
     private readonly Dictionary<Transform, Coroutine> running = new();
 
@@ -43,6 +45,8 @@ public class HandsManager : MonoBehaviour
 
     public void SetPose(HandPose pose, ArmTarget target = ArmTarget.Both)
     {
+        if (LockPose) return;
+
         switch (pose)
         {
             case HandPose.Puzzle:
@@ -57,12 +61,16 @@ public class HandsManager : MonoBehaviour
 
     public void RotateToX(ArmTarget target, float targetX, float duration)
     {
+        if (LockPose) return;
+
         foreach (var arm in GetArms(target))
             StartArmRoutine(arm, CoRotateArmToX(arm, targetX, duration));
     }
 
     public void Restore(ArmTarget target, float duration)
     {
+        if (LockPose) return;
+
         foreach (var arm in GetArms(target))
         {
             if (arm == null) continue;

@@ -17,7 +17,6 @@ public class HieroglyficManager : MonoBehaviour
     [SerializeField] CinemachineCamera cam;
     private CinemachineBrain brain;
     [SerializeField] Transform lookAtTarget;
-    Transform originalLookAt;
     [SerializeField] Light[] owlLights;
     [SerializeField] OwlManager owlManager;
     [SerializeField] AudioSource OpenTramp3DSound;
@@ -49,8 +48,9 @@ public class HieroglyficManager : MonoBehaviour
     {
         if (hasEndedCinematic) return;
 
-        if (counter == 2 & owlManager.hasWon)
+        if (counter == 2 && owlManager.hasWon)
         {
+            NewEventManager.TriggerFreeze(true);
             hasWonPuzzle = true;
             OnWinAction?.Invoke(this);
             owlManager.DeactivateColliders();
@@ -60,11 +60,43 @@ public class HieroglyficManager : MonoBehaviour
 
     private IEnumerator Cinematic()
     {
-        OpenTramp3DSound.Play();
+        if (cam != null && cam.gameObject.activeInHierarchy)
+        {
+            cam.LookAt = null;
+            cam.gameObject.SetActive(false);
+            yield return null;
+
+            if (brain != null)
+            {
+                while (brain.IsBlending)
+                    yield return null;
+            }
+        }
+        else
+        {
+            yield return new WaitForSeconds(0.5f);
+        }
+
+        HandsManager.Instance.LockPose = false;
+        HandsManager.Instance.SetPose(HandPose.Puzzle);
+        HandsManager.Instance.LockPose = true;
+        yield return new WaitForSeconds(HandsManager.Instance.PoseDuration);
+
         NewEventManager.TriggerCinematic();
-        originalLookAt = cam.LookAt;
-        cam.LookAt = lookAtTarget;
+        cam.LookAt = null;
+
+        if (Camera.main != null)
+        {
+            cam.transform.SetPositionAndRotation(Camera.main.transform.position, Camera.main.transform.rotation);
+        }
+
         cam.gameObject.SetActive(true);
+        yield return null;
+
+        cam.LookAt = lookAtTarget;
+        yield return new WaitForSeconds(0.25f);
+
+        OpenTramp3DSound.Play();
 
         yield return new WaitForSeconds(0.5f);
         foreach (var light in lights)
@@ -72,7 +104,7 @@ public class HieroglyficManager : MonoBehaviour
             light.intensity = 5;
         }
 
-        yield return new WaitForSeconds(1.5f);
+        yield return new WaitForSeconds(1f);
         cinematic.Play();
         AudioManager.Instance.PlaySound("OpenTramp");
         RockGO.gameObject.SetActive(true);
@@ -82,18 +114,30 @@ public class HieroglyficManager : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
 
         AudioManager.Instance.PlaySound("StopBall");
-        yield return new WaitForSeconds(2f);
-        cam.LookAt = originalLookAt;
-        cam.gameObject.SetActive(false);
+        yield return new WaitForSeconds(1f);
 
-        yield return new WaitForSeconds(0.75f);
+        cam.LookAt = null;
+        cam.gameObject.SetActive(false);
+        yield return null;
+
+        if (brain != null)
+        {
+            while (brain.IsBlending)
+                yield return null;
+        }
+
+        yield return new WaitForSeconds(0.5f);
         foreach (var light in lights)
         {
             light.intensity = 30;
         }
 
-        yield return new WaitForSeconds(1.5f);
+        HandsManager.Instance.LockPose = false;
+        HandsManager.Instance.SetPose(HandPose.Gameplay);
         hasEndedCinematic = true;
+
+        yield return new WaitForSeconds(0.5f);
+        NewEventManager.TriggerFreeze(false);
         NewEventManager.TriggerGameplay();
     }
 }

@@ -13,10 +13,14 @@ public class PutSphereInBase : MonoBehaviour, Interactor
     [SerializeField] private Transform sphereInHand;
     [SerializeField] private Transform spherePivot;
 
+    private Color originalColor;
+    private bool isFlashingRed;
+
     private void Awake()
     {
         outline = GetComponent<Outline>();
         coll = GetComponent<BoxCollider>();
+        originalColor = outline.OutlineColor;
     }
 
     private void Start()
@@ -26,12 +30,18 @@ public class PutSphereInBase : MonoBehaviour, Interactor
 
     public void DisableOutline()
     {
+        if (isFlashingRed) return;
+
         outline.enabled = false;
         UIManager.Instance.ChangeCursorOnInteract(false);
     }
 
     void EnableOutline()
     {
+        if (!isFlashingRed)
+        {
+            outline.OutlineColor = originalColor;
+        }
         outline.enabled = true;
     }
 
@@ -47,7 +57,7 @@ public class PutSphereInBase : MonoBehaviour, Interactor
         {
             StartCoroutine(EnterPuzzleCoroutine());
         }
-        else
+        else if (!isFlashingRed)
         {
             StartCoroutine(CannotPick());
         }
@@ -60,20 +70,25 @@ public class PutSphereInBase : MonoBehaviour, Interactor
         ParabolaController.Instance.FollowParabolaTo(sphereInHand, spherePivot);
         PickedObjData.Instance.MarkAsThrowed(requiredObj, false);
         coll.enabled = false;
+        isFlashingRed = false;
         DisableOutline();
         yield return new WaitForSeconds(0.5f);
         sphere.gameObject.SetActive(true);
         AudioManager.Instance.PlaySound("EsferaEncaja", 0.9f);
         sphereInHand.gameObject.SetActive(false);
     }
+
     private IEnumerator CannotPick()
     {
+        isFlashingRed = true;
         AudioManager.Instance.PlaySound("uiInterface", 0.5f);
-        EnableOutline();
-        var originalColor = outline.OutlineColor;
         outline.OutlineColor = Color.red;
+        outline.enabled = true;
+
         yield return new WaitForSeconds(0.5f);
+
         outline.OutlineColor = originalColor;
+        isFlashingRed = false;
         DisableOutline();
     }
 }

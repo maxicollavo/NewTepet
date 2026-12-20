@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class RotateSphere : MonoBehaviour, Interactor
 {
-    [Header("Interacci�n")]
+    [Header("Interacción")]
     private Outline outline;
     private bool canUse = true;
     [HideInInspector] public bool hasWon;
@@ -18,7 +18,7 @@ public class RotateSphere : MonoBehaviour, Interactor
     public GameObject uiPuzzle;
     public float proximityTolerance;
 
-    [Header("Rotaci�n")]
+    [Header("Rotación")]
     private Transform pivot;
     Animator anim;
     private bool isRotating;
@@ -198,6 +198,10 @@ public class RotateSphere : MonoBehaviour, Interactor
 
         DisableOutline();
         SetInteractionColliders(false);
+
+        HandsManager.Instance.SetPose(HandPose.Puzzle);
+        yield return new WaitForSeconds(0.5f);
+
         TurnPuzzleCamera(true);
 
         yield return new WaitForSeconds(1.5f);
@@ -229,6 +233,9 @@ public class RotateSphere : MonoBehaviour, Interactor
 
         yield return new WaitForSeconds(1.5f);
 
+        HandsManager.Instance.SetPose(HandPose.Gameplay);
+        yield return new WaitForSeconds(0.5f);
+
         if (!hasWon)
         {
             canUse = true;
@@ -258,7 +265,7 @@ public class RotateSphere : MonoBehaviour, Interactor
     {
         canUse = false;
         hasWon = true;
-        isTransitioning = false;
+        onPuzzle = false;
 
         uiPuzzle.SetActive(false);
         DisableOutline();
@@ -266,9 +273,21 @@ public class RotateSphere : MonoBehaviour, Interactor
 
         mimicSphere.SetBool("CanStart", false);
         StartCoroutine(PrenderLineas()); // se prenden las lineas de arriba y abajo de las imagenes
+        StartCoroutine(WinExitCoroutine());
+    }
 
+    private IEnumerator WinExitCoroutine()
+    {
+        isTransitioning = true;
         TurnPuzzleCamera(false);
+
+        yield return new WaitForSeconds(1.5f);
+
+        HandsManager.Instance.SetPose(HandPose.Gameplay);
+        yield return new WaitForSeconds(0.5f);
+
         NewEventManager.TriggerGameplay();
+        isTransitioning = false;
     }
 
     [Header("Lineas al ganar")]
