@@ -1,56 +1,97 @@
+using System;
+using System.Collections;
 using UnityEngine;
 
 public class PressurePlateSpawnManager : MonoBehaviour
 {
+    public event Action OnPlateStateChanged;
+
     [Header("Puntos de Spawn (4 por rejilla)")]
     [SerializeField] private Transform[] spawns;
 
     [Header("Objetivo de esta rejilla")]
-    [SerializeField] private int targetSandLevel; // Ej: 1, 2, 3, 4 o 5
+    [SerializeField] private int targetSandLevel;
 
     [HideInInspector] public int usedSpawns { get; private set; }
+    public bool isConfirmed { get; private set; }
 
     private GameObject[] occupiedSpawns;
+    private bool isPlacing;
 
     private void Awake()
     {
         occupiedSpawns = new GameObject[spawns.Length];
     }
 
-    public bool TrySpawnVase(PlateVase heldVase)
+    public bool CanPlaceVase()
     {
-        if (heldVase == null) return false;
+        if (isPlacing) return false;
+
+        for (int i = 0; i < spawns.Length; i++)
+        {
+            if (occupiedSpawns[i] == null) return true;
+        }
+        return false;
+    }
+
+    public void PlaceVaseWithParabola(PlateVase heldVase, ObjectsToPick requiredObj)
+    {
+        if (heldVase == null || !CanPlaceVase()) return;
 
         for (int i = 0; i < spawns.Length; i++)
         {
             if (occupiedSpawns[i] == null)
             {
-                // 1. Ocupamos el slot y subimos usedSpawns
-                occupiedSpawns[i] = heldVase.gameObject;
-                usedSpawns++;
-
-                // 2. Asignamos la referencia de esta rejilla e índice ANTES de encenderla
-                heldVase.currentPlate = this;
-                heldVase.spawnIndex = i;
-                heldVase.ClearHeldReference();
-
-                // 3. Movemos la vasija al spawnPoint y la volvemos a activar
-                heldVase.transform.SetPositionAndRotation(spawns[i].position, spawns[i].rotation);
-                heldVase.UpdateSandVisuals();
-                heldVase.gameObject.SetActive(true);
-
-                // Aseguramos que se pueda volver a agarrar
-                if (heldVase.TryGetComponent(out PickToInventory pickScript))
-                {
-                    pickScript.canBePicked = true;
-                }
-
-                CheckPlateCondition();
-                return true;
+                StartCoroutine(PlaceVaseCoroutine(heldVase, i, requiredObj));
+                return;
             }
         }
+    }
 
-        return false; // Los 4 spawns están ocupados
+    private IEnumerator PlaceVaseCoroutine(PlateVase heldVase, int spawnIndex, ObjectsToPick requiredObj)
+    {
+        isPlacing = true;
+
+        occupiedSpawns[spawnIndex] = heldVase.gameObject;
+        usedSpawns++;
+        PickedObjData.Instance.MarkAsThrowed(requiredObj, false);
+
+        Transform handVaseTransform = HandVaseVisual.Instance != null
+            ? HandVaseVisual.Instance.GetHandVaseTransform(heldVase.vaseIndex)
+            : null;
+
+        GameObject flyingDummy = null;
+
+        if (handVaseTransform != null && ParabolaController.Instance != null)
+        {
+            flyingDummy = Instantiate(handVaseTransform.gameObject, handVaseTransform.position, handVaseTransform.rotation);
+            heldVase.ClearHeldReference();
+
+            ParabolaController.Instance.FollowParabolaTo(flyingDummy.transform, spawns[spawnIndex]);
+            yield return new WaitForSeconds(0.7f);
+
+            Destroy(flyingDummy);
+        }
+        else
+        {
+            heldVase.ClearHeldReference();
+        }
+
+        heldVase.currentPlate = this;
+        heldVase.spawnIndex = spawnIndex;
+        heldVase.transform.SetPositionAndRotation(spawns[spawnIndex].position, spawns[spawnIndex].rotation);
+        heldVase.UpdateSandVisuals();
+        heldVase.gameObject.SetActive(true);
+
+        if (heldVase.TryGetComponent(out PickToInventory pickScript))
+        {
+            pickScript.canBePicked = true;
+        }
+
+        AudioManager.Instance.PlaySound("Grab");
+        CheckPlateCondition();
+
+        isPlacing = false;
     }
 
     public void ReleaseSpawn(int index)
@@ -61,6 +102,11 @@ public class PressurePlateSpawnManager : MonoBehaviour
             usedSpawns--;
             CheckPlateCondition();
         }
+    }
+
+    public void OnVaseSandChanged()
+    {
+        CheckPlateCondition();
     }
 
     private void CheckPlateCondition()
@@ -75,7 +121,18 @@ public class PressurePlateSpawnManager : MonoBehaviour
             }
         }
 
-        bool isCorrect = (currentSand == targetSandLevel);
-        Debug.Log($"{gameObject.name} -> UsedSpawns: {usedSpawns} | Arena: {currentSand}/{targetSandLevel} | Correcto: {isCorrect}");
+        bool wasConfirmed = isConfirmed;
+        isConfirmed = (currentSand == targetSandLevel);
+
+        if (isConfirmed && !wasConfirmed)
+        {
+            Debug.Log($"[BASE CONFIRMADA] {gameObject.name} alcanzó {currentSand}/{targetSandLevel} de arena.");
+        }
+        else if (!isConfirmed && wasConfirmed)
+        {
+            Debug.Log($"[BASE DESCONFIRMADA] {gameObject.name} ahora tiene {currentSand}/{targetSandLevel} de arena.");
+        }
+
+        OnPlateStateChanged?.Invoke();
     }
 }

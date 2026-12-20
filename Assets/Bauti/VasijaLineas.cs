@@ -3,7 +3,6 @@ using UnityEngine;
 // Prende las lineas de la vasija segun cuanta arena tiene (1 linea por nivel).
 // En la vasija del piso lee su PlateVase; en la copia de la mano lee la vasija que lleva el jugador.
 // Solo lee el estado del puzzle, no lo cambia.
-[RequireComponent(typeof(Renderer))]
 public class VasijaLineas : MonoBehaviour
 {
     [Tooltip("Solo para la copia de la mano: indice de la vasija (0-4). En la del piso dejar -1.")]
@@ -24,7 +23,7 @@ public class VasijaLineas : MonoBehaviour
 
     private void Awake()
     {
-        rend = GetComponent<Renderer>();
+        rend = GetComponentInChildren<Renderer>();
         pv = GetComponent<PlateVase>();
         mpb = new MaterialPropertyBlock();
         Aplicar(0, 0f);

@@ -7,8 +7,8 @@ public class HandVaseVisual : MonoBehaviour
     [System.Serializable]
     public struct HandVaseEntry
     {
-        public GameObject vaseRoot;      // El mesh de esa vasija en la mano (si tienes los 5)
-        public GameObject[] sandLevels;  // Sus 3 hijos de nivel de arena (0, 1 y 2)
+        public GameObject vaseRoot;
+        public GameObject[] sandLevels;
     }
 
     [Header("Configuración de Vasijas en Mano")]
@@ -17,6 +17,26 @@ public class HandVaseVisual : MonoBehaviour
     private void Awake()
     {
         Instance = this;
+    }
+
+    private void Update()
+    {
+        for (int i = 0; i < PlateVase.AllVases.Count; i++)
+        {
+            if (PlateVase.AllVases[i] != null)
+            {
+                PlateVase.AllVases[i].TickSandDrain(Time.deltaTime);
+            }
+        }
+    }
+
+    public Transform GetHandVaseTransform(int vaseIndex)
+    {
+        if (handVases != null && vaseIndex >= 0 && vaseIndex < handVases.Length && handVases[vaseIndex].vaseRoot != null)
+        {
+            return handVases[vaseIndex].vaseRoot.transform;
+        }
+        return null;
     }
 
     public void UpdateHandVase(int vaseIndex, int sandLevel)
@@ -41,6 +61,19 @@ public class HandVaseVisual : MonoBehaviour
                         handVases[v].sandLevels[s].SetActive(s == sandLevel - 1);
                     }
                 }
+            }
+        }
+    }
+
+    public void HideAllHandVases()
+    {
+        if (handVases == null) return;
+
+        for (int v = 0; v < handVases.Length; v++)
+        {
+            if (handVases[v].vaseRoot != null)
+            {
+                handVases[v].vaseRoot.SetActive(false);
             }
         }
     }

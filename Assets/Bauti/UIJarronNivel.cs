@@ -1,43 +1,82 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// Muestra en pantalla cuanta arena tiene la vasija que el jugador lleva en la mano.
-// Solo lee el estado (PickedObjData + PlateVase.HeldVase), no cambia nada del puzzle.
-public class UIJarronNivel : MonoBehaviour
+public class HandVaseUIVisual : MonoBehaviour
 {
-    [SerializeField] private Image imagen;
-    [Tooltip("0 = vacio, 1..4 = niveles")]
-    [SerializeField] private Sprite[] niveles;
-    [SerializeField] private float fade = 6f;
+    public static HandVaseUIVisual Instance { get; private set; }
 
-    private CanvasGroup grupo;
-    private int ultimoNivel = -1;
+    [Header("Objeto padre de la UI del jarrón en el Canvas")]
+    [SerializeField] private GameObject uiContainer;
+
+    [Header("Imágenes UI en orden (Element 0 = JarronUI_0, 1 = Nivel 1, 2 = Nivel 2, 3 = Nivel 3)")]
+    [SerializeField] private Image[] uiLevelImages;
 
     private void Awake()
     {
-        if (imagen == null) imagen = GetComponentInChildren<Image>(true);
-        grupo = imagen.GetComponent<CanvasGroup>();
-        if (grupo == null) grupo = imagen.gameObject.AddComponent<CanvasGroup>();
-        grupo.alpha = 0f;
+        Instance = this;
+        HideUI();
     }
 
-    private void Update()
+    public void UpdateVaseUI(int sandLevel, float normalizedDrainProgress)
     {
-        bool tiene = PickedObjData.Instance != null
-                     && PickedObjData.Instance.WasPicked(ObjectsToPick.Vase)
-                     && PlateVase.HeldVase != null;
-
-        if (tiene)
+        if (uiContainer != null && !uiContainer.activeSelf)
         {
-            int n = Mathf.Clamp(PlateVase.HeldVase.sandLevel, 0, niveles.Length - 1);
-            if (n != ultimoNivel && niveles.Length > 0)
+            uiContainer.SetActive(true);
+        }
+
+        if (uiLevelImages == null || uiLevelImages.Length == 0) return;
+
+        float currentLevelAlpha = Mathf.Clamp01(1f - normalizedDrainProgress);
+
+        for (int i = 0; i < uiLevelImages.Length; i++)
+        {
+            if (uiLevelImages[i] == null) continue;
+
+            if (i == 0)
             {
-                imagen.sprite = niveles[n];
-                ultimoNivel = n;
+                uiLevelImages[i].gameObject.SetActive(true);
+                SetImageAlpha(uiLevelImages[i], 1f);
+            }
+            else if (i < sandLevel)
+            {
+                uiLevelImages[i].gameObject.SetActive(true);
+                SetImageAlpha(uiLevelImages[i], 1f);
+            }
+            else if (i == sandLevel)
+            {
+                uiLevelImages[i].gameObject.SetActive(true);
+                SetImageAlpha(uiLevelImages[i], currentLevelAlpha);
+            }
+            else
+            {
+                uiLevelImages[i].gameObject.SetActive(false);
             }
         }
-        else ultimoNivel = -1;
+    }
 
-        grupo.alpha = Mathf.MoveTowards(grupo.alpha, tiene ? 1f : 0f, Time.deltaTime * fade);
+    public void HideUI()
+    {
+        if (uiLevelImages != null)
+        {
+            for (int i = 0; i < uiLevelImages.Length; i++)
+            {
+                if (uiLevelImages[i] != null)
+                {
+                    uiLevelImages[i].gameObject.SetActive(false);
+                }
+            }
+        }
+
+        if (uiContainer != null && uiContainer.activeSelf)
+        {
+            uiContainer.SetActive(false);
+        }
+    }
+
+    private void SetImageAlpha(Image img, float alpha)
+    {
+        Color c = img.color;
+        c.a = alpha;
+        img.color = c;
     }
 }

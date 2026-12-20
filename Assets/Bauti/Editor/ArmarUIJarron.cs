@@ -52,7 +52,7 @@ public static class ArmarUIJarron
         image.preserveAspect = true;
         image.raycastTarget = false;
 
-        var comp = go.AddComponent<UIJarronNivel>();
+        var comp = go.AddComponent<HandVaseUIVisual>();
         var so = new SerializedObject(comp);
         so.FindProperty("imagen").objectReferenceValue = image;
         var arr = so.FindProperty("niveles");

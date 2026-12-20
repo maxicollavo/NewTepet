@@ -94,6 +94,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3414439737221545591}
+  - component: {fileID: 4960430054742820122}
+  - component: {fileID: 4443146527719227457}
+  - component: {fileID: 1920499399783475629}
+  - component: {fileID: 6652735036530776451}
+  - component: {fileID: 7228879260702848357}
   m_Layer: 0
   m_Name: Vasija2_Pivot
   m_TagString: Untagged
@@ -117,6 +122,104 @@ Transform:
   - {fileID: 5814170882576558907}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4960430054742820122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4784729791291260189}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3815886bbe8f6ee42bc450119f4d9bb0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  vaseIndex: 1
+  sandLevel: 0
+  maxSandLevel: 1
+  drainDuration: 15
+  sandTimer: 0
+  showDebugLogs: 1
+  sandVisuals:
+  - {fileID: 4589246167334946109}
+  currentPlate: {fileID: 0}
+  spawnIndex: -1
+--- !u!114 &4443146527719227457
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4784729791291260189}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27772d726fba7e1469c9c4438d6e3a79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  obj: 9
+  isOnScale: 0
+  canBePicked: 1
+  plateSide: 0
+  _disablesIntroLight: 0
+  _introLight: {fileID: 0}
+--- !u!114 &1920499399783475629
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4784729791291260189}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  outlineMode: 0
+  outlineColor: {r: 1, g: 0.98, b: 0.404, a: 1}
+  outlineWidth: 5
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
+--- !u!114 &6652735036530776451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4784729791291260189}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f71fabffd3d4094ab8c742e30e2e05a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  vaseIndex: -1
+  lineas:
+  - {fileID: 2800000, guid: 65094640b2ef8cc49b8e900f1d071367, type: 3}
+  color: {r: 1, g: 0.79, b: 0.2, a: 1}
+  intensidad: 0.8
+  velocidadFade: 2
+  brilloVacio: 0.25
+--- !u!65 &7228879260702848357
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4784729791291260189}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.06, y: 1, z: 2}
+  m_Center: {x: 0, y: 0, z: 0.07}
 --- !u!1 &5237917807040987744
 GameObject:
   m_ObjectHideFlags: 0
@@ -128,11 +231,6 @@ GameObject:
   - component: {fileID: 5814170882576558907}
   - component: {fileID: 2992701926142344664}
   - component: {fileID: 7645849907070849392}
-  - component: {fileID: 5529583649714146042}
-  - component: {fileID: 8878667419552047165}
-  - component: {fileID: 3538176560012836566}
-  - component: {fileID: 1530370814951344311}
-  - component: {fileID: 8028649089386813665}
   m_Layer: 0
   m_Name: Vasija2_1Nivel
   m_TagString: Untagged
@@ -208,97 +306,3 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &5529583649714146042
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5237917807040987744}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3815886bbe8f6ee42bc450119f4d9bb0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  vaseIndex: 1
-  sandLevel: 0
-  maxSandLevel: 1
-  sandVisuals:
-  - {fileID: 4589246167334946109}
-  currentPlate: {fileID: 0}
-  spawnIndex: -1
---- !u!114 &8878667419552047165
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5237917807040987744}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 27772d726fba7e1469c9c4438d6e3a79, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  obj: 9
-  isOnScale: 0
-  canBePicked: 1
-  plateSide: 0
-  _disablesIntroLight: 0
-  _introLight: {fileID: 0}
---- !u!114 &3538176560012836566
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5237917807040987744}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  outlineMode: 0
-  outlineColor: {r: 1, g: 0.98, b: 0.404, a: 1}
-  outlineWidth: 5
-  precomputeOutline: 0
-  bakeKeys: []
-  bakeValues: []
---- !u!65 &1530370814951344311
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5237917807040987744}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 2.096808, y: 0.871064, z: 2.1017008}
-  m_Center: {x: 0.582759, y: 0.740396, z: 0.00632149}
---- !u!114 &8028649089386813665
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5237917807040987744}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6f71fabffd3d4094ab8c742e30e2e05a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  vaseIndex: -1
-  lineas:
-  - {fileID: 2800000, guid: 65094640b2ef8cc49b8e900f1d071367, type: 3}
-  color: {r: 1, g: 0.79, b: 0.2, a: 1}
-  intensidad: 0.8
-  velocidadFade: 2
