@@ -13,6 +13,7 @@ public class OnScaleActions : MonoBehaviour, Interactor
     public bool isScale;
     Outline outline;
     Color originalColor;
+    private bool isFlashingRed;
 
     public bool isLast;
     [SerializeField] Animator anim;
@@ -38,22 +39,33 @@ public class OnScaleActions : MonoBehaviour, Interactor
 
     public void DisableOutline()
     {
+        if (isFlashingRed) return;
+
         outline.enabled = false;
         UIManager.Instance.ChangeCursorOnInteract(false);
     }
 
     public IEnumerator CannotEnter()
     {
+        isFlashingRed = true;
         AudioManager.Instance.PlaySound("uiInterface", 0.5f); // feedback de que no se puede
-        EnableOutline();
         outline.OutlineColor = Color.red;
+        outline.enabled = true;
+        UIManager.Instance.ChangeCursorOnInteract(true);
+
         yield return new WaitForSeconds(0.5f);
+
         outline.OutlineColor = originalColor;
+        isFlashingRed = false;
         DisableOutline();
     }
 
     public void EnableOutline()
     {
+        if (!isFlashingRed)
+        {
+            outline.OutlineColor = originalColor;
+        }
         outline.enabled = true;
         UIManager.Instance.ChangeCursorOnInteract(true);
     }
@@ -71,7 +83,11 @@ public class OnScaleActions : MonoBehaviour, Interactor
             }
             else
             {
-                StartCoroutine(CannotEnter());
+                if (!isFlashingRed)
+                {
+                    StartCoroutine(CannotEnter());
+                }
+                return;
             }
         }
 
