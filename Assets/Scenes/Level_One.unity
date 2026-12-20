@@ -116824,6 +116824,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23eed1f6f3b320e42be2c6c01d40b510, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  delayBackToGameplayOnWin: 0
   moveSpeed: 5
   pieces:
   - {fileID: 388781756}
@@ -117230,6 +117231,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   curveTrackers:
   - {fileID: 826950810}
+  delayExitOnWin: 0
   trail: {fileID: 607195575}
   interactors:
   - {fileID: 826950807}
@@ -405064,7 +405066,7 @@ Light:
   m_BounceIntensity: 1
   m_ColorTemperature: 6570
   m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 1.8523599e+28, y: 1.7077718e+19, z: 6.9776278e+22, w: 2.4810396e+27}
+  m_BoundingSphereOverride: {x: 6.865599e-23, y: 2.2e-44, z: 2.4405384e-30, w: 2.2e-44}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ShadowRadius: 0
@@ -617848,7 +617850,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &826950805
 Transform:
   m_ObjectHideFlags: 0
@@ -617883,8 +617885,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 268.2295, y: 203.6663, z: 5.1629653}
-  m_Center: {x: 0, y: 0.000061035156, z: 0.00390625}
+  m_Size: {x: 268.2295, y: 147.6911, z: 5.162966}
+  m_Center: {x: -2.481293e-11, y: -27.987429, z: 0.0039062696}
 --- !u!114 &826950807
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -651067,6 +651069,7 @@ MonoBehaviour:
   curveTrackers:
   - {fileID: 1016470458}
   - {fileID: 1275596810}
+  delayExitOnWin: 0
   trail: {fileID: 607195575}
   interactors:
   - {fileID: 520704518}
@@ -680960,6 +680963,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   curveTrackers:
   - {fileID: 8601216970510534029}
+  delayExitOnWin: 0
   trail: {fileID: 607195575}
   interactors:
   - {fileID: 8698388140719134127}
@@ -722563,6 +722567,7 @@ MonoBehaviour:
   curveTrackers:
   - {fileID: 658889798}
   - {fileID: 1954390967}
+  delayExitOnWin: 0
   trail: {fileID: 607195575}
   interactors:
   - {fileID: 1761524188}
@@ -946663,12 +946668,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c245600a5befa214bb54903c8cb3b20b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  shouldLookAtOnWin: 1
   manager: {fileID: 169354101}
   anim: {fileID: 1265248748}
   OnBoardWin: {fileID: 129799058}
   owlColl: {fileID: 986034761}
   WinBoxSound: {fileID: 1961449538}
   WinSound: {fileID: 603504596}
+  cam: {fileID: 990229984}
+  lookAtTarget: {fileID: 1265248744}
+  rotationDuration: 1
+  openBoxDelay: 0.5
+  holdDuration: 1
 --- !u!1001 &1230969881
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -958499,13 +958510,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1243014340}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -1, z: 0, w: -0.0000086136615}
-  m_LocalPosition: {x: 179.14, y: -17.31, z: -16.5}
+  m_LocalRotation: {x: -0, y: -1, z: -0, w: -0.0000057518473}
+  m_LocalPosition: {x: 172.81, y: 1.91, z: 255.58}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 539.999, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1244148242
 GameObject:
   m_ObjectHideFlags: 0
@@ -991073,6 +991084,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   curveTrackers:
   - {fileID: 9093277116427233414}
+  delayExitOnWin: 0
   trail: {fileID: 607195575}
   interactors:
   - {fileID: 9043264696976161103}
@@ -1217752,6 +1217764,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   curveTrackers:
   - {fileID: 6276312595784251551}
+  delayExitOnWin: 0
   trail: {fileID: 607195575}
   interactors:
   - {fileID: 6276312595784251548}
@@ -1248347,6 +1248360,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 12ef266087e04ec448275bf4226b91e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  shouldLookAtOnWin: 1
   boxAnim: {fileID: 1349706791}
   manager: {fileID: 170850576}
   WinParticleCat: {fileID: 1814382733}
@@ -1248356,6 +1248370,17 @@ MonoBehaviour:
   - {fileID: 919132147955069069}
   WinBoxSound: {fileID: 1458582948}
   WinSound: {fileID: 1809414016}
+  targetLights:
+  - {fileID: 1858491927}
+  - {fileID: 1580849126}
+  dimmedIntensity: 5
+  lightFadeDuration: 1
+  restoreLightsOnEnd: 1
+  lookAtTarget: {fileID: 1349706786}
+  rotationDuration: 1
+  openBoxDelay: 0.5
+  holdDuration: 1
+  returnRotationDuration: 2
   HasWon: 0
 --- !u!1 &1569308178
 GameObject:
@@ -1250819,6 +1250844,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   curveTrackers:
   - {fileID: 5451463820602670593}
+  delayExitOnWin: 0
   trail: {fileID: 607195575}
   interactors:
   - {fileID: 5451463820602670590}
@@ -1264602,6 +1264628,7 @@ MonoBehaviour:
   curveTrackers:
   - {fileID: 2143047318}
   - {fileID: 1945872635}
+  delayExitOnWin: 0
   trail: {fileID: 607195575}
   interactors:
   - {fileID: 93763661}
@@ -1324878,6 +1324905,7 @@ MonoBehaviour:
   curveTrackers:
   - {fileID: 8394306371856475996}
   - {fileID: 8680375578592510364}
+  delayExitOnWin: 0
   trail: {fileID: 607195575}
   interactors:
   - {fileID: 7218595214893031826}
@@ -1329951,6 +1329979,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 23eed1f6f3b320e42be2c6c01d40b510, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  delayBackToGameplayOnWin: 0
   moveSpeed: 5
   pieces:
   - {fileID: 1256819369}
@@ -1404690,6 +1404719,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   curveTrackers:
   - {fileID: 7071694023740726885}
+  delayExitOnWin: 0
   trail: {fileID: 607195575}
   interactors:
   - {fileID: 9009476212814982774}
@@ -1644248,7 +1644278,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 0
+  m_Enabled: 1
   serializedVersion: 3
   m_Size: {x: 2.1449628, y: 2.781168, z: 1.5095636}
   m_Center: {x: -3.2467625, y: 2.4664934, z: -2.737224}

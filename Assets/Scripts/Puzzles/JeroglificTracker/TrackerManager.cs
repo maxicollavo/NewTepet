@@ -9,6 +9,7 @@ public class TrackerManager : MonoBehaviour
     [Header("Curvas de este jeroglífico")]
     [SerializeField] private List<HieroglyphCurveTracker> curveTrackers = new List<HieroglyphCurveTracker>();
     public Action<TrackerManager> HieroglyphCompletedAction;
+    [HideInInspector] public bool delayExitOnWin;
 
     [Header("Trail")]
     public FollowMouseClick trail;
@@ -29,6 +30,7 @@ public class TrackerManager : MonoBehaviour
     [Header("Camera")]
     [SerializeField] private GameObject CM_PuzzleCamera;
     [SerializeField] private GameObject uiHieroglyph;
+    public Transform PuzzleCameraTransform => CM_PuzzleCamera != null ? CM_PuzzleCamera.transform : null;
 
     [Header("Managers")]
     [SerializeField] private HieroglyficManager hieroglyficManager;
@@ -133,6 +135,37 @@ public class TrackerManager : MonoBehaviour
         }
     }
 
+    public void PreparePuzzleCameraForWinCinematic()
+    {
+        isTransitioning = true;
+        SetCurvesActive(false);
+
+        if (trail != null)
+            trail.gameObject.SetActive(false);
+        if (uiHieroglyph != null)
+            uiHieroglyph.SetActive(false);
+
+        OnPuzzle = false;
+    }
+
+    public void ExitToGameplayAfterCinematic()
+    {
+        StartCoroutine(ExitAfterCinematicCoroutine());
+    }
+
+    private IEnumerator ExitAfterCinematicCoroutine()
+    {
+        yield return new WaitForSeconds(GameManager.Instance.CameraTransitionTime);
+
+        HandsManager.Instance.SetPose(HandPose.Gameplay, ArmTarget.Left);
+        NewEventManager.TriggerFreeze(false);
+
+        yield return new WaitForSeconds(.5f);
+
+        NewEventManager.TriggerGameplay();
+        isTransitioning = false;
+    }
+
     private void Executor(bool enterPuzzle, PuzzleInteractor interactorArg, bool onWin)
     {
         if (isTransitioning) return;
@@ -221,7 +254,10 @@ public class TrackerManager : MonoBehaviour
 
             HieroglyphCompletedAction?.Invoke(this);
 
-            Executor(false, null, true);
+            if (!delayExitOnWin)
+            {
+                Executor(false, null, true);
+            }
 
             SetInteractorsEnabled(false);
 
