@@ -51,19 +51,5 @@ public class ActivateElevator : MonoBehaviour, Interactor
         AudioManager.Instance?.PlaySound("Ascensor bajando", 0.9f);
         activateElevator.SetTrigger("Activate");
         coll.enabled = false;
-
-        StartCoroutine(FadeToBlackElevatorCoroutine());
-    }
-
-    [SerializeField] GameObject canvasBlackScreen;
-    [SerializeField] float endCreditsWaitOnSeconds;
-
-    private IEnumerator FadeToBlackElevatorCoroutine()
-    {
-        yield return new WaitForSeconds(endCreditsWaitOnSeconds);
-        canvasBlackScreen.SetActive(true);
-        FadeBlackImage.Instance.StartFadeToBlack(2f);
-        yield return new WaitForSeconds(1f);
-        SceneManager.LoadScene("Endgame");
     }
 }
