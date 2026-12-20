@@ -1,0 +1,341 @@
+== ASSETS UI/ARENA ==
+== TEXTURAS en carpetas UI recientes ==
+  Assets/Art/2D/UI CLICK AND HOLD/CLICK AND HOLD.png 12-12
+  Assets/Art/2D/UI CLICK AND HOLD/HOLD R TO LOOK UP.png 12-12
+== CANVAS / UI en escena ==
+  CANVAS tutorialJeroglificos active=False
+     Image active=True hijos=0
+     Image active=False hijos=0
+     Image (1) active=False hijos=0
+  CANVAS BlinkCanvas active=False
+     BlackPanel active=True hijos=0
+  CANVAS tutorialRioPuzzle active=False
+     Image active=True hijos=0
+     Image active=True hijos=0
+     Image active=True hijos=0
+     Image (1) active=True hijos=0
+  CANVAS tutorialIntro active=False
+  CANVAS tutorialEsfera active=False
+     Image active=True hijos=0
+     Image (2) active=True hijos=0
+     Image (1) active=True hijos=0
+  CANVAS BlackScreenCanvas active=False
+     Image active=True hijos=0
+  CANVAS tutorialAnillos active=False
+     Image active=True hijos=0
+     Image active=True hijos=0
+     Image active=True hijos=0
+     Image (1) active=True hijos=0
+  CANVAS Sala 1/MainPuzzle (1)/Canvas (1) active=False
+     Text (TMP) active=True hijos=0
+     Text (TMP) (1) active=True hijos=0
+     Text (TMP) (2) active=True hijos=0
+     Text (TMP) (4) active=True hijos=0
+  CANVAS MenuPause active=False
+     OptionMenu active=False hijos=0
+     Instructions active=False hijos=3
+     OptionMenu active=True hijos=9
+  CANVAS GoBackImage/Canvas active=False
+     Image active=True hijos=0
+  CANVAS LevelOneEnvironment/FirstPart/Interactables/MainPuzzle/Canvas (1) active=False
+     Text (TMP) active=True hijos=0
+     Text (TMP) (1) active=True hijos=0
+     Text (TMP) (2) active=True hijos=0
+     Text (TMP) (4) active=True hijos=0
+  CANVAS CanvasSubtitles active=True
+     Panel active=False hijos=1
+  CANVAS tutorialPilares Nivel3 active=False
+     Image (2) active=True hijos=0
+     Image (3) active=True hijos=0
+     Image active=True hijos=0
+     Image active=True hijos=0
+     Image active=True hijos=0
+     Hold R active=True hijos=0
+  CANVAS TutorialEnvironment/Doors/GrabPyramid_Door/CanvasUI active=False
+     GoBack active=True hijos=0
+     RotateAndConfirm active=True hijos=0
+  CANVAS tutorialPilares active=False
+     Image (2) active=True hijos=0
+     Image (3) active=True hijos=0
+     Image active=True hijos=0
+     Image active=True hijos=0
+     Image active=True hijos=0
+  CANVAS tutorialBoardPuzzle active=False
+     Image active=True hijos=0
+     Image active=True hijos=0
+  CANVAS UI active=True
+     C_Idle active=True hijos=0
+     C_Interact active=True hijos=0
+  CANVAS tutorialCanvas active=False
+     Image active=True hijos=0
+== SALA: raiz de PressurePlate1 = PressurePlate1 ruta=PressurePlate1
+  Bottom active=True pos=(183.3, -19.5, -20.3) hijos=0
+  Top_1 active=True pos=(183.3, -19.5, -20.3) hijos=0
+  Spawns active=True pos=(184.0, -19.6, -20.8) hijos=4
+  PressurePlate1 pos=(183.34, -19.51, -20.27)
+  PressurePlate2 pos=(180.92, -19.51, -20.27)
+  PressurePlate3 pos=(178.36, -19.52, -20.27)
+  PressurePlate4 pos=(175.82, -19.55, -20.27)
+  PressurePlate5 pos=(173.24, -19.55, -20.27)
+  Cascada SandCascade pos=(169.35, -16.80, -9.15)
+== GRILLA (piso (180.1, -20.1, -24.2) size (39.6, 1.0, 41.4)) ==
+  161,8,-43,4 -> y=-19,62 Collider Piso Esfinge
+  161,8,-40,9 -> y=-19,62 Collider Piso Esfinge
+  161,8,-38,4 -> y=-19,62 Collider Piso Esfinge
+  161,8,-35,9 -> y=-19,62 Collider Piso Esfinge
+  161,8,-33,4 -> y=-19,62 Collider Piso Esfinge
+  161,8,-30,9 -> y=-19,62 Collider Piso Esfinge
+  161,8,-28,4 -> y=-19,62 Collider Piso Esfinge
+  161,8,-25,9 -> y=-19,62 Collider Piso Esfinge
+  161,8,-23,4 -> y=-19,62 Collider Piso Esfinge
+  161,8,-20,9 -> y=-19,62 Collider Piso Esfinge
+  161,8,-18,4 -> y=-19,62 Collider Piso Esfinge
+  161,8,-15,9 -> y=-19,62 Collider Piso Esfinge
+  161,8,-13,4 -> y=-19,62 Collider Piso Esfinge
+  161,8,-10,9 -> y=-19,62 Collider Piso Esfinge
+  161,8,-8,4 -> y=-19,62 Collider Piso Esfinge
+  161,8,-5,9 -> y=-19,62 Collider Piso Esfinge
+  164,3,-43,4 -> y=-19,62 Collider Piso Esfinge
+  164,3,-40,9 -> y=-19,62 Collider Piso Esfinge
+  164,3,-38,4 -> y=-19,62 Collider Piso Esfinge
+  164,3,-35,9 -> y=-19,62 Collider Piso Esfinge
+  164,3,-33,4 -> y=-19,62 Collider Piso Esfinge
+  164,3,-30,9 -> y=-19,62 Collider Piso Esfinge
+  164,3,-28,4 -> y=-19,62 Collider Piso Esfinge
+  164,3,-25,9 -> y=-19,62 Collider Piso Esfinge
+  164,3,-23,4 -> y=-19,62 Collider Piso Esfinge
+  164,3,-20,9 -> y=-19,62 Collider Piso Esfinge
+  164,3,-18,4 -> y=-19,62 Collider Piso Esfinge
+  164,3,-15,9 -> y=-19,62 Collider Piso Esfinge
+  164,3,-13,4 -> y=-19,62 Collider Piso Esfinge
+  164,3,-10,9 -> y=-19,62 Collider Piso Esfinge
+  164,3,-8,4 -> y=-19,62 Collider Piso Esfinge
+  164,3,-5,9 -> y=-19,62 Collider Piso Esfinge
+  166,8,-43,4 -> y=-19,62 Collider Piso Esfinge
+  166,8,-40,9 -> y=-19,62 Collider Piso Esfinge
+  166,8,-38,4 -> y=-19,62 Collider Piso Esfinge
+  166,8,-35,9 -> y=-19,62 Collider Piso Esfinge
+  166,8,-33,4 -> y=-19,62 Collider Piso Esfinge
+  166,8,-30,9 -> y=-19,62 Collider Piso Esfinge
+  166,8,-28,4 -> y=-19,62 Collider Piso Esfinge
+  166,8,-25,9 -> y=-19,62 Collider Piso Esfinge
+  166,8,-23,4 -> y=-19,62 Collider Piso Esfinge
+  166,8,-20,9 -> y=-19,62 Collider Piso Esfinge
+  166,8,-18,4 -> y=-19,62 Collider Piso Esfinge
+  166,8,-15,9 -> y=-19,62 Collider Piso Esfinge
+  166,8,-13,4 -> y=-19,62 Collider Piso Esfinge
+  166,8,-10,9 -> y=-19,62 Collider Piso Esfinge
+  166,8,-8,4 -> y=-19,62 Collider Piso Esfinge
+  166,8,-5,9 -> y=-19,62 Collider Piso Esfinge
+  169,3,-43,4 -> y=-19,62 Collider Piso Esfinge
+  169,3,-40,9 -> y=-19,62 Collider Piso Esfinge
+  169,3,-38,4 -> y=-19,62 Collider Piso Esfinge
+  169,3,-35,9 -> y=-19,62 Collider Piso Esfinge
+  169,3,-33,4 -> y=-19,62 Collider Piso Esfinge
+  169,3,-30,9 -> y=-19,62 Collider Piso Esfinge
+  169,3,-28,4 -> y=-19,62 Collider Piso Esfinge
+  169,3,-25,9 -> y=-19,62 Collider Piso Esfinge
+  169,3,-23,4 -> y=-19,62 Collider Piso Esfinge
+  169,3,-20,9 -> y=-19,62 Collider Piso Esfinge
+  169,3,-18,4 -> y=-19,62 Collider Piso Esfinge
+  169,3,-15,9 -> y=-19,62 Collider Piso Esfinge
+  169,3,-13,4 -> y=-19,62 Collider Piso Esfinge
+  169,3,-10,9 -> y=-19,62 Collider Piso Esfinge
+  169,3,-8,4 -> y=-19,62 Collider Piso Esfinge
+  169,3,-5,9 -> y=-19,62 Collider Piso Esfinge
+  171,8,-43,4 -> y=-19,62 Collider Piso Esfinge
+  171,8,-40,9 -> y=-19,62 Collider Piso Esfinge
+  171,8,-38,4 -> y=-19,62 Collider Piso Esfinge
+  171,8,-35,9 -> y=-19,62 Collider Piso Esfinge
+  171,8,-33,4 -> y=-19,62 Collider Piso Esfinge
+  171,8,-30,9 -> y=-19,62 Collider Piso Esfinge
+  171,8,-28,4 -> y=-19,62 Collider Piso Esfinge
+  171,8,-25,9 -> y=-19,62 Collider Piso Esfinge
+  171,8,-23,4 -> y=-19,62 Collider Piso Esfinge
+  171,8,-20,9 -> y=-19,62 Collider Piso Esfinge
+  171,8,-18,4 -> y=-19,62 Collider Piso Esfinge
+  171,8,-15,9 -> y=-19,62 Collider Piso Esfinge
+  171,8,-13,4 -> y=-19,62 Collider Piso Esfinge
+  171,8,-10,9 -> y=-19,62 Collider Piso Esfinge
+  171,8,-8,4 -> y=-19,62 Collider Piso Esfinge
+  171,8,-5,9 -> y=-19,62 Collider Piso Esfinge
+  174,3,-43,4 -> y=-19,62 Collider Piso Esfinge
+  174,3,-40,9 -> y=-19,62 Collider Piso Esfinge
+  174,3,-38,4 -> y=-19,62 Collider Piso Esfinge
+  174,3,-35,9 -> y=-19,62 Collider Piso Esfinge
+  174,3,-33,4 -> y=-19,62 Collider Piso Esfinge
+  174,3,-30,9 -> y=-19,62 Collider Piso Esfinge
+  174,3,-28,4 -> y=-19,62 Collider Piso Esfinge
+  174,3,-25,9 -> y=-19,62 Collider Piso Esfinge
+  174,3,-23,4 -> y=-19,62 Collider Piso Esfinge
+  174,3,-20,9 -> y=-19,36 PressurePlate5
+  174,3,-18,4 -> y=-19,62 Collider Piso Esfinge
+  174,3,-15,9 -> y=-19,62 Collider Piso Esfinge
+  174,3,-13,4 -> y=-19,62 Collider Piso Esfinge
+  174,3,-10,9 -> y=-19,62 Collider Piso Esfinge
+  174,3,-8,4 -> y=-19,62 Collider Piso Esfinge
+  174,3,-5,9 -> y=-19,62 Collider Piso Esfinge
+  176,8,-43,4 -> y=-19,62 Collider Piso Esfinge
+  176,8,-40,9 -> y=-19,62 Collider Piso Esfinge
+  176,8,-38,4 -> y=-19,62 Collider Piso Esfinge
+  176,8,-35,9 -> y=-14,87 pCylinder7
+  176,8,-33,4 -> y=-14,87 pCylinder7
+  176,8,-30,9 -> y=-14,87 pCylinder7
+  176,8,-28,4 -> y=-14,87 pCylinder7
+  176,8,-25,9 -> y=-14,87 pCylinder7
+  176,8,-23,4 -> y=-19,62 Collider Piso Esfinge
+  176,8,-20,9 -> y=-19,36 PressurePlate4
+  176,8,-18,4 -> y=-19,62 Collider Piso Esfinge
+  176,8,-15,9 -> y=-19,62 Collider Piso Esfinge
+  176,8,-13,4 -> y=-19,62 Collider Piso Esfinge
+  176,8,-10,9 -> y=-19,62 Collider Piso Esfinge
+  176,8,-8,4 -> y=-19,62 Collider Piso Esfinge
+  176,8,-5,9 -> y=-19,62 Collider Piso Esfinge
+  179,3,-43,4 -> y=-19,62 Collider Piso Esfinge
+  179,3,-40,9 -> y=-19,62 Collider Piso Esfinge
+  179,3,-38,4 -> y=-19,62 Collider Piso Esfinge
+  179,3,-35,9 -> y=-14,87 pCylinder7
+  179,3,-33,4 -> y=-14,87 pCylinder7
+  179,3,-30,9 -> y=-14,87 pCylinder7
+  179,3,-28,4 -> y=-14,87 pCylinder7
+  179,3,-25,9 -> y=-14,87 pCylinder7
+  179,3,-23,4 -> y=-19,62 Collider Piso Esfinge
+  179,3,-20,9 -> y=-19,33 PressurePlate3
+  179,3,-18,4 -> y=-19,62 Collider Piso Esfinge
+  179,3,-15,9 -> y=-19,62 Collider Piso Esfinge
+  179,3,-13,4 -> y=-19,62 Collider Piso Esfinge
+  179,3,-10,9 -> y=-19,62 Collider Piso Esfinge
+  179,3,-8,4 -> y=-19,62 Collider Piso Esfinge
+  179,3,-5,9 -> y=-19,62 Collider Piso Esfinge
+  181,8,-43,4 -> y=-19,62 Collider Piso Esfinge
+  181,8,-40,9 -> y=-19,62 Collider Piso Esfinge
+  181,8,-38,4 -> y=-19,62 Collider Piso Esfinge
+  181,8,-35,9 -> y=-19,62 Collider Piso Esfinge
+  181,8,-33,4 -> y=-19,62 Collider Piso Esfinge
+  181,8,-30,9 -> y=-19,62 Collider Piso Esfinge
+  181,8,-28,4 -> y=-19,62 Collider Piso Esfinge
+  181,8,-25,9 -> y=-19,62 Collider Piso Esfinge
+  181,8,-23,4 -> y=-14,40 Antorcha de piso Substance dorada
+  181,8,-20,9 -> y=-19,33 PressurePlate2
+  181,8,-18,4 -> y=-19,62 Collider Piso Esfinge
+  181,8,-15,9 -> y=-19,62 Collider Piso Esfinge
+  181,8,-13,4 -> y=-19,62 Collider Piso Esfinge
+  181,8,-10,9 -> y=-19,62 Collider Piso Esfinge
+  181,8,-8,4 -> y=-19,62 Collider Piso Esfinge
+  181,8,-5,9 -> y=-19,62 Collider Piso Esfinge
+  184,3,-43,4 -> y=-19,62 Collider Piso Esfinge
+  184,3,-40,9 -> y=-19,62 Collider Piso Esfinge
+  184,3,-38,4 -> y=-19,62 Collider Piso Esfinge
+  184,3,-35,9 -> y=-19,62 Collider Piso Esfinge
+  184,3,-33,4 -> y=-19,62 Collider Piso Esfinge
+  184,3,-30,9 -> y=-19,62 Collider Piso Esfinge
+  184,3,-28,4 -> y=-19,62 Collider Piso Esfinge
+  184,3,-25,9 -> y=-19,62 Collider Piso Esfinge
+  184,3,-23,4 -> y=-19,62 Collider Piso Esfinge
+  184,3,-20,9 -> y=-19,33 PressurePlate1
+  184,3,-18,4 -> y=-19,62 Collider Piso Esfinge
+  184,3,-15,9 -> y=-19,62 Collider Piso Esfinge
+  184,3,-13,4 -> y=-19,62 Collider Piso Esfinge
+  184,3,-10,9 -> y=-19,62 Collider Piso Esfinge
+  184,3,-8,4 -> y=-19,62 Collider Piso Esfinge
+  184,3,-5,9 -> y=-19,62 Collider Piso Esfinge
+  186,8,-43,4 -> y=-19,62 Collider Piso Esfinge
+  186,8,-40,9 -> y=-19,62 Collider Piso Esfinge
+  186,8,-38,4 -> y=-19,62 Collider Piso Esfinge
+  186,8,-35,9 -> y=-19,62 Collider Piso Esfinge
+  186,8,-33,4 -> y=-19,62 Collider Piso Esfinge
+  186,8,-30,9 -> y=-19,62 Collider Piso Esfinge
+  186,8,-28,4 -> y=-19,62 Collider Piso Esfinge
+  186,8,-25,9 -> y=-19,62 Collider Piso Esfinge
+  186,8,-23,4 -> y=-19,62 Collider Piso Esfinge
+  186,8,-20,9 -> y=-19,62 Collider Piso Esfinge
+  186,8,-18,4 -> y=-19,62 Collider Piso Esfinge
+  186,8,-15,9 -> y=-19,62 Collider Piso Esfinge
+  186,8,-13,4 -> y=-19,62 Collider Piso Esfinge
+  186,8,-10,9 -> y=-19,62 Collider Piso Esfinge
+  186,8,-8,4 -> y=-19,62 Collider Piso Esfinge
+  186,8,-5,9 -> y=-19,62 Collider Piso Esfinge
+  189,3,-43,4 -> y=-19,62 Collider Piso Esfinge
+  189,3,-40,9 -> y=-19,62 Collider Piso Esfinge
+  189,3,-38,4 -> y=-19,62 Collider Piso Esfinge
+  189,3,-35,9 -> y=-19,62 Collider Piso Esfinge
+  189,3,-33,4 -> y=-19,62 Collider Piso Esfinge
+  189,3,-30,9 -> y=-19,62 Collider Piso Esfinge
+  189,3,-28,4 -> y=-19,62 Collider Piso Esfinge
+  189,3,-25,9 -> y=-19,62 Collider Piso Esfinge
+  189,3,-23,4 -> y=-19,62 Collider Piso Esfinge
+  189,3,-20,9 -> y=-19,62 Collider Piso Esfinge
+  189,3,-18,4 -> y=-19,62 Collider Piso Esfinge
+  189,3,-15,9 -> y=-19,62 Collider Piso Esfinge
+  189,3,-13,4 -> y=-19,62 Collider Piso Esfinge
+  189,3,-10,9 -> y=-19,62 Collider Piso Esfinge
+  189,3,-8,4 -> y=-19,62 Collider Piso Esfinge
+  189,3,-5,9 -> y=-19,62 Collider Piso Esfinge
+  191,8,-43,4 -> y=-19,62 Collider Piso Esfinge
+  191,8,-40,9 -> y=-19,62 Collider Piso Esfinge
+  191,8,-38,4 -> y=-19,62 Collider Piso Esfinge
+  191,8,-35,9 -> y=-19,62 Collider Piso Esfinge
+  191,8,-33,4 -> y=-19,62 Collider Piso Esfinge
+  191,8,-30,9 -> y=-19,62 Collider Piso Esfinge
+  191,8,-28,4 -> y=-19,62 Collider Piso Esfinge
+  191,8,-25,9 -> y=-19,62 Collider Piso Esfinge
+  191,8,-23,4 -> y=-19,62 Collider Piso Esfinge
+  191,8,-20,9 -> y=-19,62 Collider Piso Esfinge
+  191,8,-18,4 -> y=-19,62 Collider Piso Esfinge
+  191,8,-15,9 -> y=-19,62 Collider Piso Esfinge
+  191,8,-13,4 -> y=-19,62 Collider Piso Esfinge
+  191,8,-10,9 -> y=-19,62 Collider Piso Esfinge
+  191,8,-8,4 -> y=-19,62 Collider Piso Esfinge
+  191,8,-5,9 -> y=-19,62 Collider Piso Esfinge
+  194,3,-43,4 -> y=-19,62 Collider Piso Esfinge
+  194,3,-40,9 -> y=-19,62 Collider Piso Esfinge
+  194,3,-38,4 -> y=-19,62 Collider Piso Esfinge
+  194,3,-35,9 -> y=-19,62 Collider Piso Esfinge
+  194,3,-33,4 -> y=-19,62 Collider Piso Esfinge
+  194,3,-30,9 -> y=-19,62 Collider Piso Esfinge
+  194,3,-28,4 -> y=-19,62 Collider Piso Esfinge
+  194,3,-25,9 -> y=-19,62 Collider Piso Esfinge
+  194,3,-23,4 -> y=-19,62 Collider Piso Esfinge
+  194,3,-20,9 -> y=-19,62 Collider Piso Esfinge
+  194,3,-18,4 -> y=-19,62 Collider Piso Esfinge
+  194,3,-15,9 -> y=-19,62 Collider Piso Esfinge
+  194,3,-13,4 -> y=-19,62 Collider Piso Esfinge
+  194,3,-10,9 -> y=-19,62 Collider Piso Esfinge
+  194,3,-8,4 -> y=-19,62 Collider Piso Esfinge
+  194,3,-5,9 -> y=-19,62 Collider Piso Esfinge
+  196,8,-43,4 -> y=-19,62 Collider Piso Esfinge
+  196,8,-40,9 -> y=-19,62 Collider Piso Esfinge
+  196,8,-38,4 -> y=-19,62 Collider Piso Esfinge
+  196,8,-35,9 -> y=-19,62 Collider Piso Esfinge
+  196,8,-33,4 -> y=-19,62 Collider Piso Esfinge
+  196,8,-30,9 -> y=-19,62 Collider Piso Esfinge
+  196,8,-28,4 -> y=-19,62 Collider Piso Esfinge
+  196,8,-25,9 -> y=-19,62 Collider Piso Esfinge
+  196,8,-23,4 -> y=-19,62 Collider Piso Esfinge
+  196,8,-20,9 -> y=-19,62 Collider Piso Esfinge
+  196,8,-18,4 -> y=-19,62 Collider Piso Esfinge
+  196,8,-15,9 -> y=-19,62 Collider Piso Esfinge
+  196,8,-13,4 -> y=-19,62 Collider Piso Esfinge
+  196,8,-10,9 -> y=-19,62 Collider Piso Esfinge
+  196,8,-8,4 -> y=-19,62 Collider Piso Esfinge
+  196,8,-5,9 -> y=-19,62 Collider Piso Esfinge
+  199,3,-43,4 -> y=-19,62 Collider Piso Esfinge
+  199,3,-40,9 -> y=-19,62 Collider Piso Esfinge
+  199,3,-38,4 -> y=-19,62 Collider Piso Esfinge
+  199,3,-35,9 -> y=-19,62 Collider Piso Esfinge
+  199,3,-33,4 -> y=-19,62 Collider Piso Esfinge
+  199,3,-30,9 -> y=-19,62 Collider Piso Esfinge
+  199,3,-28,4 -> y=-19,62 Collider Piso Esfinge
+  199,3,-25,9 -> y=-19,62 Collider Piso Esfinge
+  199,3,-23,4 -> y=-19,62 Collider Piso Esfinge
+  199,3,-20,9 -> y=-19,62 Collider Piso Esfinge
+  199,3,-18,4 -> y=-19,62 Collider Piso Esfinge
+  199,3,-15,9 -> y=-19,62 Collider Piso Esfinge
+  199,3,-13,4 -> y=-19,62 Collider Piso Esfinge
+  199,3,-10,9 -> y=-19,62 Collider Piso Esfinge
+  199,3,-8,4 -> y=-19,62 Collider Piso Esfinge
+  199,3,-5,9 -> y=-19,62 Collider Piso Esfinge
+MESH Vasija3_Pivot/Vasija3_2Niveles mesh=pCylinder5 bounds=Center: (0.0000, 1.2922, -0.1343), Extents: (1.1025, 0.9873, 1.2368) lpos=(0.024, -0.260, 0.072) lscale=(0.240, 0.240, 0.240) mat=Cuenco 2(Universal Render Pipeline/Lit)
+MESH Vasija3_Pivot/Arena3_1Nivel mesh=Arena_1 bounds=Center: (0.0000, 0.0000, 0.0000), Extents: (0.0091, 0.0029, 0.0091) lpos=(-0.020, 0.950, 0.044) lscale=(109.497, 109.497, 109.497) mat=standardSurface1(Universal Render Pipeline/Lit)
+MESH Vasija3_Pivot/Arena3_2Niveles mesh=Arena_2 bounds=Center: (0.0000, 0.0000, 0.0000), Extents: (0.0106, 0.0088, 0.0106) lpos=(0.012, 1.248, -0.002) lscale=(98.701, 98.701, 98.701) mat=standardSurface1(Universal Render Pipeline/Lit)
+MESH Vasija5_Pivot/Vasija5_3Niveles mesh=Cuenco_Arena_3 bounds=Center: (-0.1000, 2.0975, -0.0750), Extents: (1.0929, 1.5985, 1.0714) lpos=(0.025, -0.396, 0.033) lscale=(0.236, 0.236, 0.236) mat=Cuenco 3(Universal Render Pipeline/Lit)

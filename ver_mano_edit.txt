@@ -1,10 +1,10 @@
-playing=False t=1,436196
+playing=False t=620,6318
 right=Camera/PyramidCam/RightArm  left=Camera/PyramidCam/LeftArm
 PADRE Camera/PyramidCam lp=0,0000,0,0000,0,0000 lr=0,0000,0,0000,0,0000 ls=1,0000,1,0000,1,0000
 PADRE Camera lp=170,6330,2,9240,259,2350 lr=328,3889,89,9985,0,0008 ls=1,0000,1,0000,1,0000
 RightArm lp=0,5180,-0,2360,0,2480 lr=0,0000,0,0000,0,0000 ls=1,0000,1,0000,1,0000 act=True
   [BrazoVivo en=True]
-  Hand Pyramid lp=-0,2240,0,1000,0,6600 lr=0,0000,0,0000,0,0000 ls=0,0665,0,0665,0,0665 act=False
+  Hand Pyramid lp=0,0120,0,0690,0,5870 lr=0,0000,0,0000,0,0000 ls=0,0665,0,0665,0,0665 act=False
     [PyramidAnimations en=True]
     ReadVertex lp=-0,4501,2,6272,-0,4500 lr=0,0000,0,0000,0,0000 ls=0,9173,0,7671,0,9173 act=True
       LaserVertex lp=0,4906,0,2774,0,4906 lr=0,0000,0,0000,0,0000 ls=1,0902,1,3037,1,0902 act=True
@@ -38,7 +38,7 @@ RightArm lp=0,5180,-0,2360,0,2480 lr=0,0000,0,0000,0,0000 ls=1,0000,1,0000,1,000
               joint15 lp=-0,6674,0,2437,-0,1766 lr=0,0000,303,8754,0,0000 ls=1,0000,1,0000,1,0000 act=True
 ANIMATOR Camera/PyramidCam/RightArm enabled=True ctrl=null applyRoot=False
 ANIMATOR Camera/PyramidCam enabled=True ctrl=null applyRoot=False
-ANIMATOR Camera/PyramidCam/RightArm/brazoconSkin (3) enabled=False ctrl=BrazoDer applyRoot=True
+ANIMATOR Camera/PyramidCam/RightArm/brazoconSkin (3) enabled=False ctrl=BrazoDer applyRoot=False
   clip HandleIdle len=3,833333
     Main/Muñeca/Palma/Finger2 m_LocalPosition.x v0=-0,5398072 vEnd=-0,5398072
     Main/Muñeca/Palma/Finger2 m_LocalPosition.y v0=0,2096631 vEnd=0,2096631
@@ -133,9 +133,9 @@ ANIMATOR Camera/PyramidCam/RightArm/brazoconSkin (3) enabled=False ctrl=BrazoDer
     Main/Muñeca/Palma/joint13/joint14 localEulerAnglesRaw.z v0=0 vEnd=0
 ANIMATOR Camera/PyramidCam/RightArm/Hand Pyramid enabled=False ctrl=Hand Pyramid applyRoot=False
   clip IdleOnRead len=4
-     m_LocalPosition.x v0=-0,1 vEnd=-0,1
-     m_LocalPosition.y v0=-0,03900003 vEnd=-0,03900003
-     m_LocalPosition.z v0=0,5730071 vEnd=0,5730071
+     m_LocalPosition.x v0=0,01199999 vEnd=0,01199999
+     m_LocalPosition.y v0=0,069 vEnd=0,069
+     m_LocalPosition.z v0=0,587 vEnd=0,587
      localEulerAnglesRaw.x v0=0 vEnd=0
      localEulerAnglesRaw.y v0=0 vEnd=0
      localEulerAnglesRaw.z v0=0 vEnd=0

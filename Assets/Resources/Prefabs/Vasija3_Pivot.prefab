@@ -100,6 +100,7 @@ GameObject:
   - component: {fileID: 3680773871068783769}
   - component: {fileID: 3212142037987629698}
   - component: {fileID: 2358476666978478698}
+  - component: {fileID: 2366297820219361979}
   m_Layer: 0
   m_Name: Vasija3_2Niveles
   m_TagString: Untagged
@@ -253,6 +254,25 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.204936, y: 1.974649, z: 2.4735641}
   m_Center: {x: 0, y: 1.2921884, z: -0.134314}
+--- !u!114 &2366297820219361979
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2685694699151146618}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f71fabffd3d4094ab8c742e30e2e05a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  vaseIndex: -1
+  lineas:
+  - {fileID: 2800000, guid: dff29aa6877623d4b9af85717e4c88f7, type: 3}
+  - {fileID: 2800000, guid: 8f181849fb983ca48a06f1d31b446946, type: 3}
+  color: {r: 1, g: 0.79, b: 0.2, a: 1}
+  intensidad: 0.8
+  velocidadFade: 2
 --- !u!1 &6412043448472614940
 GameObject:
   m_ObjectHideFlags: 0

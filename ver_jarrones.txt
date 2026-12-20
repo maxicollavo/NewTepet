@@ -1,0 +1,92 @@
+HANDINVENTORY Camera/PyramidCam/LeftArm/Inventory
+  entry BoardPiece -> Camera/PyramidCam/LeftArm/Inventory/Lvl1_Owl
+  entry GlassSphere -> Camera/PyramidCam/LeftArm/Inventory/Lvl1_Sphere
+  entry Feather -> Camera/PyramidCam/LeftArm/Inventory/Feather
+  entry Stone -> Camera/PyramidCam/LeftArm/Inventory/Stone
+  entry Djed -> Camera/PyramidCam/LeftArm/Inventory/Djed
+  entry Knife -> Camera/PyramidCam/LeftArm/Inventory/Cuchillo
+  entry Canopo -> Camera/PyramidCam/LeftArm/Inventory/Canopo
+  entry Heart -> Camera/PyramidCam/LeftArm/Inventory/Heart
+  entry ColumnSphere -> Camera/PyramidCam/LeftArm/Inventory/Lvl3_Sphere
+  entry Vase -> Camera/PyramidCam/LeftArm/Inventory/Vase_0
+  entry Vase -> Camera/PyramidCam/LeftArm/Inventory/Vase_1
+  entry Vase -> Camera/PyramidCam/LeftArm/Inventory/Vase_2
+  entry Vase -> Camera/PyramidCam/LeftArm/Inventory/Vase_3
+  hijos de HandInventory:
+    Lvl1_Owl active=False lpos=(0.000, 0.000, 0.000) lrot=(0.0, 0.0, 0.0) lscale=(1.000, 1.000, 1.000) comps=
+      Hand_Owl active=True lpos=(-0.386, -0.226, 0.601) lrot=(325.1, 130.7, 344.9) lscale=(0.001, 0.001, 0.001) comps=MeshFilter,MeshRenderer,Animator
+    Lvl1_Sphere active=False lpos=(0.000, 0.000, 0.000) lrot=(0.0, 0.0, 0.0) lscale=(1.000, 1.000, 1.000) comps=
+      HandSphere active=True lpos=(-0.197, -1.112, 0.502) lrot=(6.8, 327.6, 339.3) lscale=(15.040, 15.040, 15.040) comps=MeshFilter,MeshRenderer,Animator,ChangeObjectLayer
+        pSphere2 active=True lpos=(0.000, 0.000, 0.000) lrot=(0.0, 0.0, 0.0) lscale=(1.000, 1.000, 1.000) comps=MeshFilter,MeshRenderer
+    Lvl3_Sphere active=False lpos=(0.000, 0.000, 0.000) lrot=(0.0, 0.0, 0.0) lscale=(1.000, 1.000, 1.000) comps=
+      HandColumnSphere active=True lpos=(0.037, -1.032, 0.832) lrot=(13.5, 291.1, 357.7) lscale=(15.040, 15.040, 15.040) comps=MeshFilter,MeshRenderer,Animator,ChangeObjectLayer
+        pSphere2 active=True lpos=(0.000, 0.000, 0.000) lrot=(0.0, 0.0, 0.0) lscale=(1.000, 1.000, 1.000) comps=MeshFilter,MeshRenderer
+    Stone active=False lpos=(-0.387, -0.117, 0.522) lrot=(63.5, 134.6, 10.7) lscale=(0.002, 0.002, 0.002) comps=MeshFilter,MeshRenderer
+    Feather active=False lpos=(-0.359, -0.130, 0.436) lrot=(296.3, 294.2, 11.0) lscale=(0.001, 0.001, 0.001) comps=MeshFilter,MeshRenderer
+    Djed active=False lpos=(-0.406, -0.120, 0.593) lrot=(9.4, 33.4, 37.8) lscale=(0.001, 0.001, 0.001) comps=MeshFilter,MeshRenderer
+    Cuchillo active=False lpos=(-0.451, -0.079, 0.642) lrot=(359.7, 44.6, 26.2) lscale=(0.003, 0.002, 0.001) comps=MeshFilter,MeshRenderer
+    Canopo active=False lpos=(-0.386, -0.172, 0.612) lrot=(20.1, 231.3, 329.4) lscale=(0.001, 0.001, 0.001) comps=MeshFilter,MeshRenderer
+    Heart active=False lpos=(-0.386, -0.172, 0.612) lrot=(22.4, 273.3, 344.1) lscale=(0.001, 0.001, 0.001) comps=MeshFilter,MeshRenderer
+    Vase_0 active=False lpos=(-0.386, -0.172, 0.612) lrot=(22.4, 273.3, 344.1) lscale=(0.001, 0.001, 0.001) comps=MeshFilter,MeshRenderer
+      Modelo active=True lpos=(-0.279, -269.251, 0.695) lrot=(0.0, 261.3, 0.0) lscale=(146.121, 146.121, 146.121) comps=MeshFilter,MeshRenderer
+        ArenaRelleno active=True lpos=(-0.001, 0.144, 0.000) lrot=(0.0, 0.0, 0.0) lscale=(0.860, 0.880, 0.860) comps=MeshFilter,MeshRenderer,VasijaArenaVisual
+    Vase_1 active=False lpos=(-0.386, -0.172, 0.612) lrot=(22.4, 273.3, 344.1) lscale=(0.001, 0.001, 0.001) comps=MeshFilter,MeshRenderer
+      Modelo active=True lpos=(-27.909, -232.393, -76.501) lrot=(0.0, 291.3, 0.0) lscale=(135.137, 135.137, 135.137) comps=MeshFilter,MeshRenderer
+        ArenaRelleno active=True lpos=(0.082, 0.124, 0.001) lrot=(0.0, 0.0, 0.0) lscale=(0.860, 0.880, 0.860) comps=MeshFilter,MeshRenderer,VasijaArenaVisual
+    Vase_2 active=False lpos=(-0.386, -0.172, 0.612) lrot=(22.4, 273.3, 344.1) lscale=(0.001, 0.001, 0.001) comps=MeshFilter,MeshRenderer
+      Modelo active=True lpos=(-14.305, -227.455, 5.823) lrot=(0.0, 291.3, 0.0) lscale=(118.941, 118.941, 118.941) comps=MeshFilter,MeshRenderer
+        ArenaRelleno active=True lpos=(0.000, 0.234, -0.019) lrot=(0.0, 0.0, 0.0) lscale=(0.860, 0.880, 0.860) comps=MeshFilter,MeshRenderer,VasijaArenaVisual
+    Vase_3 active=False lpos=(-0.386, -0.172, 0.612) lrot=(22.4, 273.3, 344.1) lscale=(0.001, 0.001, 0.001) comps=MeshFilter,MeshRenderer
+      Modelo active=True lpos=(10.525, -250.867, 10.751) lrot=(0.0, 351.3, 0.0) lscale=(119.607, 119.607, 119.607) comps=MeshFilter,MeshRenderer
+        ArenaRelleno active=True lpos=(-0.014, 0.380, -0.010) lrot=(0.0, 0.0, 0.0) lscale=(0.860, 0.880, 0.860) comps=MeshFilter,MeshRenderer,VasijaArenaVisual
+HANDVASEVISUAL Camera/PyramidCam/LeftArm/Inventory
+  [0] root=Camera/PyramidCam/LeftArm/Inventory/Vase_0 sand=
+  [1] root=Camera/PyramidCam/LeftArm/Inventory/Vase_1 sand=
+  [2] root=Camera/PyramidCam/LeftArm/Inventory/Vase_2 sand=
+  [3] root=Camera/PyramidCam/LeftArm/Inventory/Vase_3 sand=
+  [4] root=null sand=
+PLATEVASES (en escena):
+  Vasija3_Pivot/Vasija3_2Niveles idx=2 max=2 active=True pos=(178.17, -18.26, -16.65) scale=(0.24, 0.24, 0.24) prefab=Assets/Resources/Prefabs/Vasija3_Pivot.prefab size=(0.53, 0.47, 0.59)
+  Vasija5_Pivot/Vasija5_3Niveles idx=4 max=3 active=False pos=(178.24, -18.19, -17.84) scale=(0.24, 0.24, 0.24) prefab=Assets/Resources/Prefabs/Vasija5_Pivot.prefab size=(0.52, 0.75, 0.51)
+  Vasija2_Pivot/Vasija2_1Nivel idx=1 max=1 active=True pos=(179.33, -18.30, -16.63) scale=(0.28, 0.28, 0.28) prefab=Assets/Resources/Prefabs/Vasija2_Pivot.prefab size=(0.58, 0.24, 0.58)
+  Vasija1_Pivot/Vasija1_1Nivel idx=0 max=1 active=True pos=(179.52, -18.38, -17.76) scale=(0.32, 0.32, 0.32) prefab=Assets/Resources/Prefabs/Vasija1_Pivot.prefab size=(0.62, 0.26, 0.62)
+  Vasija4_Pivot/Vasija4_2Niveles idx=3 max=2 active=True pos=(176.86, -17.77, -17.02) scale=(24.91, 24.91, 24.91) prefab=Assets/Resources/Prefabs/Vasija4_Pivot.prefab size=(0.49, 0.54, 0.49)
+PREFABS VASIJA:
+  Vasija1_Pivot scale=(0.32, 0.32, 0.32) comps=Transform
+    Vasija1_1Nivel active=True lpos=(0.000, -1.042, 0.000) lrot=(0.0, 0.0, 0.0) lscale=(1.000, 1.000, 1.000) comps=MeshFilter,MeshRenderer,PlateVase,PickToInventory,Outline,BoxCollider
+      Arena_1Nivel active=False lpos=(0.005, 0.858, 0.006) lrot=(0.0, 0.0, 0.0) lscale=(100.604, 100.604, 100.604) comps=MeshFilter,MeshRenderer
+      GameObject active=True lpos=(0.000, 0.000, 0.000) lrot=(0.0, 0.0, 0.0) lscale=(1.000, 1.000, 1.000) comps=
+  Vasija2_Pivot scale=(0.28, 0.28, 0.28) comps=Transform
+    Vasija2_1Nivel active=True lpos=(-0.576, -0.770, 0.090) lrot=(0.0, 0.0, 0.0) lscale=(1.000, 1.000, 1.000) comps=MeshFilter,MeshRenderer,PlateVase,PickToInventory,Outline,BoxCollider
+      Arena2_1Nivel active=False lpos=(0.586, 0.612, 0.008) lrot=(0.0, 0.0, 0.0) lscale=(96.602, 96.602, 96.602) comps=MeshFilter,MeshRenderer
+  Vasija3_Pivot scale=(1.00, 1.00, 1.00) comps=Transform
+    Vasija3_2Niveles active=True lpos=(0.024, -0.260, 0.072) lrot=(0.0, 0.0, 0.0) lscale=(0.240, 0.240, 0.240) comps=MeshFilter,MeshRenderer,PlateVase,PickToInventory,Outline,BoxCollider
+      Arena3_1Nivel active=False lpos=(-0.020, 0.950, 0.044) lrot=(0.0, 0.0, 0.0) lscale=(109.497, 109.497, 109.497) comps=MeshFilter,MeshRenderer
+      Arena3_2Niveles active=False lpos=(0.012, 1.248, -0.002) lrot=(0.0, 0.0, 0.0) lscale=(98.701, 98.701, 98.701) comps=MeshFilter,MeshRenderer
+  Vasija4_Pivot scale=(1.00, 1.00, 1.00) comps=Transform
+    Vasija4_2Niveles active=True lpos=(0.000, 0.075, 0.000) lrot=(0.0, 0.0, 0.0) lscale=(24.910, 24.910, 24.910) comps=MeshFilter,MeshRenderer,PlateVase,PickToInventory,Outline,BoxCollider
+      Arena4_1Nivel active=False lpos=(0.000, -0.003, 0.000) lrot=(0.0, 0.0, 0.0) lscale=(1.015, 1.015, 1.015) comps=MeshFilter,MeshRenderer
+      Arena4_2Nivel active=False lpos=(0.000, -0.001, 0.000) lrot=(0.0, 0.0, 0.0) lscale=(0.999, 0.999, 0.999) comps=MeshFilter,MeshRenderer
+  Vasija5_Pivot scale=(1.00, 1.00, 1.00) comps=Transform
+    Vasija5_3Niveles active=True lpos=(0.025, -0.396, 0.033) lrot=(0.0, 0.0, 0.0) lscale=(0.236, 0.236, 0.236) comps=MeshFilter,MeshRenderer,PlateVase,PickToInventory,Outline
+PLACAS:
+  PressurePlate1 target=1
+  PressurePlate2 target=2
+  PressurePlate4 target=4
+  PressurePlate5 target=5
+  PressurePlate3 target=3
+SARCO/ATAUD:
+  Nivel 3/Sarcofago 1 (1) active=False
+== NUESTROS CAMBIOS ==
+Collider Piso Esfinge: OK
+LaserVisuales: 1
+AnillosDespiertan: 1
+AjusteGuardado: 2
+ParticleGem_Centro: OK
+BeetleLizard LizardOnWin activaLaser=False anillos=OK
+BeetleLizard BeetleOnWin activaLaser=True anillos=null
+RotateSphere Pivot_Lvl3_InteractSphere lineas=OK
+RotateSphere Sphere_Pivot lineas=OK
+Outlines por color: FFFA67x154
+Material ahnk dorado usado en: 0
+brazo (3) rootMotion=False
