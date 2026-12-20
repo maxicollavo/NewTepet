@@ -38,12 +38,16 @@ public class RiverPuzzleManager : MonoBehaviour
     [HideInInspector] public bool canInteract;
     public bool canEnterTable;
     private bool canGoBack;
+    private bool isTransitioning;
     public GameObject uiRiverPuzzle;
     private Dictionary<RiverPiece, RiverWaypoint> pieceTargetMap = new Dictionary<RiverPiece, RiverWaypoint>();
     [SerializeField] GameObject interactorGO;
     BoxCollider interactorCollider;
     PuzzleInteractor interactor;
     PuzzleDefiner definer;
+
+    private Color originalInteractorColor;
+    private bool isFlashingCannotEnter;
 
     private void Awake()
     {
@@ -66,7 +70,7 @@ public class RiverPuzzleManager : MonoBehaviour
     private void Start()
     {
         movePiece.OnButtonPressed += GetButtonPressed;
-        
+
         foreach (var p in pieces)
         {
             if (p != null && !p.isFixed)
@@ -89,6 +93,15 @@ public class RiverPuzzleManager : MonoBehaviour
                 c.enabled = false;
         }
 
+        if (interactor != null && interactor.outline != null)
+        {
+            originalInteractorColor = interactor.outline.OutlineColor;
+        }
+        else
+        {
+            originalInteractorColor = new Color(1f, 0.98f, 0.404f, 1f);
+        }
+
         interactor.PuzzleAction += OnPuzzleMethod;
     }
 
@@ -102,7 +115,7 @@ public class RiverPuzzleManager : MonoBehaviour
 
         if (interactor != null)
             interactor.PuzzleAction -= OnPuzzleMethod;
-            
+
         if (movePiece != null)
             movePiece.OnButtonPressed -= GetButtonPressed;
     }
@@ -117,7 +130,7 @@ public class RiverPuzzleManager : MonoBehaviour
             previousState = currentState;
         }
 
-        if (!canGoBack) return;
+        if (!canGoBack || isTransitioning) return;
 
         if (currentState && Input.GetKeyDown(KeyCode.Mouse1))
         {
@@ -172,7 +185,10 @@ public class RiverPuzzleManager : MonoBehaviour
     {
         if (!canEnterTable)
         {
-            StartCoroutine(CannotEnter(interactor));
+            if (!isFlashingCannotEnter)
+            {
+                StartCoroutine(CannotEnter(interactor));
+            }
             return;
         }
 
@@ -181,21 +197,35 @@ public class RiverPuzzleManager : MonoBehaviour
 
     public void EnterPuzzle()
     {
-        if (HasWon) return;
+        if (HasWon || OnPuzzle || isTransitioning) return;
 
         StartCoroutine(EnterPuzzleCoroutine());
     }
 
     public IEnumerator EnterPuzzleCoroutine()
     {
-        TurnPuzzleCamera(true);
+        isTransitioning = true;
+        isFlashingCannotEnter = false;
+        if (interactor != null && interactor.outline != null)
+            interactor.outline.OutlineColor = originalInteractorColor;
+
         interactor.DisableOutline();
         interactorCollider.enabled = false;
         canGoBack = false;
         canInteract = false;
+
+        NewEventManager.TriggerFreeze(true);
+        HandsManager.Instance.LockPose = false;
+        HandsManager.Instance.SetPose(HandPose.Puzzle);
+        HandsManager.Instance.LockPose = true;
+        yield return new WaitForSeconds(0.5f);
+
+        TurnPuzzleCamera(true);
         yield return new WaitForSeconds(1.5f);
+
         canGoBack = true;
         canInteract = true;
+        isTransitioning = false;
         NewEventManager.TriggerPuzzle();
         CanInteractWithPuzzle();
     }
@@ -210,6 +240,7 @@ public class RiverPuzzleManager : MonoBehaviour
 
     public void BackToGameplay()
     {
+        if (isTransitioning) return;
         SetOnGameplay();
     }
 
@@ -226,20 +257,28 @@ public class RiverPuzzleManager : MonoBehaviour
 
         movePiece.enabled = false;
         OnPuzzle = false;
-        TurnPuzzleCamera(OnPuzzle);
-        NewEventManager.TriggerPuzzle();
+        TurnPuzzleCamera(false);
         StartCoroutine(ExitPuzzleCoroutine());
     }
 
     public IEnumerator ExitPuzzleCoroutine()
     {
+        isTransitioning = true;
         canGoBack = false;
-        yield return new WaitForSeconds(1.5f);
-        canGoBack = true;
-        interactorCollider.enabled = true;
+        canInteract = false;
 
-        if (HasWon)
-            interactorCollider.enabled = false;
+        yield return new WaitForSeconds(1.5f);
+
+        HandsManager.Instance.LockPose = false;
+        HandsManager.Instance.SetPose(HandPose.Gameplay);
+        yield return new WaitForSeconds(0.5f);
+
+        NewEventManager.TriggerFreeze(false);
+        NewEventManager.TriggerGameplay();
+
+        canGoBack = true;
+        isTransitioning = false;
+        interactorCollider.enabled = !HasWon;
     }
 
     private void TurnPuzzleCamera(bool state)
@@ -322,7 +361,7 @@ public class RiverPuzzleManager : MonoBehaviour
             piece.OnPositionWinner = true;
             if (piece.bloom != null) piece.bloom.ActiveBloom();
         }
-        else 
+        else
         {
             piece.OnPositionWinner = false;
             if (piece.bloom != null) piece.bloom.DesactiveBloom();
@@ -358,11 +397,15 @@ public class RiverPuzzleManager : MonoBehaviour
 
     private IEnumerator CannotEnter(PuzzleInteractor interactor)
     {
+        isFlashingCannotEnter = true;
+        AudioManager.Instance.PlaySound("uiInterface", 0.5f);
         interactor.EnableOutline();
-        var originalColor = interactor.outline.OutlineColor;
         interactor.outline.OutlineColor = Color.red;
+
         yield return new WaitForSeconds(0.5f);
-        interactor.outline.OutlineColor = originalColor;
+
+        interactor.outline.OutlineColor = originalInteractorColor;
         interactor.DisableOutline();
+        isFlashingCannotEnter = false;
     }
 }

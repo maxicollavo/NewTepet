@@ -55,6 +55,9 @@ public class BoardPuzzleManager : MonoBehaviour
     [SerializeField] Transform pieceInHand;
     [SerializeField] Transform piecePivot;
 
+    private Color originalInteractorColor;
+    private bool isFlashingCannotEnter;
+
     private void Start()
     {
         movePiece.OnButtonPressed += GetButtonPressed;
@@ -76,6 +79,15 @@ public class BoardPuzzleManager : MonoBehaviour
         foreach (var c in colliders)
         {
             c.enabled = false;
+        }
+
+        if (interactor != null && interactor.outline != null)
+        {
+            originalInteractorColor = interactor.outline.OutlineColor;
+        }
+        else
+        {
+            originalInteractorColor = new Color(1f, 0.98f, 0.404f, 1f);
         }
 
         interactor.PuzzleAction += OnPuzzleMethod;
@@ -128,13 +140,20 @@ public class BoardPuzzleManager : MonoBehaviour
             return;
         }
 
-        StartCoroutine(CannotEnter(interactor));
+        if (!isFlashingCannotEnter)
+        {
+            StartCoroutine(CannotEnter(interactor));
+        }
     }
 
     public IEnumerator EnterPuzzleCoroutine()
     {
         if (!pieceOnBoard && pieceInHand != null)
         {
+            isFlashingCannotEnter = false;
+            if (interactor != null && interactor.outline != null)
+                interactor.outline.OutlineColor = originalInteractorColor;
+
             interactorCollider.enabled = false;
             ParabolaController.Instance.FollowParabolaTo(pieceInHand, piecePivot);
             yield return new WaitForSeconds(0.7f);
@@ -351,11 +370,15 @@ public class BoardPuzzleManager : MonoBehaviour
 
     private IEnumerator CannotEnter(PuzzleInteractor button)
     {
+        isFlashingCannotEnter = true;
         button.EnableOutline();
         button.outline.OutlineColor = Color.red;
+
         yield return new WaitForSeconds(0.5f);
-        button.outline.OutlineColor = new Color(1f, 0.98f, 0.404f, 1f);
+
+        button.outline.OutlineColor = originalInteractorColor;
         button.DisableOutline();
+        isFlashingCannotEnter = false;
         isMoving = false;
     }
 

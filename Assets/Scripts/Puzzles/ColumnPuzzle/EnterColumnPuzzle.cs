@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -14,6 +15,9 @@ public class EnterColumnPuzzle : MonoBehaviour, Interactor
     [HideInInspector] public bool canInteract;
     [SerializeField] private bool hasLookUp;
 
+    private bool isTransitioning;
+    private bool inPuzzle;
+
     private void Start()
     {
         outline = GetComponent<Outline>();
@@ -24,7 +28,7 @@ public class EnterColumnPuzzle : MonoBehaviour, Interactor
 
     public void Interact()
     {
-        if (!canInteract) return;
+        if (!canInteract || isTransitioning || inPuzzle) return;
         EnterPuzzle(true);
     }
 
@@ -42,7 +46,7 @@ public class EnterColumnPuzzle : MonoBehaviour, Interactor
 
     public void Aiming()
     {
-        if (!canInteract) return;
+        if (!canInteract || isTransitioning || inPuzzle) return;
 
         EnableOutline();
         UIManager.Instance.ChangeCursorOnInteract(true);
@@ -50,28 +54,73 @@ public class EnterColumnPuzzle : MonoBehaviour, Interactor
 
     public void EnterPuzzle(bool state)
     {
-        EnterPuzzleCamera(state);
-        EnableColumnColliders(state);
+        if (isTransitioning) return;
 
         if (state)
         {
-            NewEventManager.TriggerPuzzle();
-            columnInteractManager.canRotate = true;
-            ColumnUI.SetActive(true);
-            if (cameraLookToggle != null && hasLookUp) cameraLookToggle.CanLook = true;
+            if (inPuzzle) return;
+            StartCoroutine(EnterPuzzleCoroutine());
         }
         else
         {
-            NewEventManager.TriggerGameplay();
-            columnInteractManager.canRotate = false;
-            if (cameraLookToggle != null && hasLookUp)
-            {
-                cameraLookToggle.CanLook = false;
-                cameraLookToggle.ResetLookAt();
-            }
-            columnInteractManager.ClearSelection();
-            ColumnUI.SetActive(false);
+            if (!inPuzzle) return;
+            StartCoroutine(ExitPuzzleCoroutine());
         }
+    }
+
+    private IEnumerator EnterPuzzleCoroutine()
+    {
+        isTransitioning = true;
+        inPuzzle = true;
+        canInteract = false;
+        DisableOutline();
+
+        NewEventManager.TriggerFreeze(true);
+        HandsManager.Instance.LockPose = false;
+        HandsManager.Instance.SetPose(HandPose.Puzzle);
+        HandsManager.Instance.LockPose = true;
+        yield return new WaitForSeconds(0.5f);
+
+        EnterPuzzleCamera(true);
+        yield return new WaitForSeconds(1.5f);
+
+        EnableColumnColliders(true);
+        NewEventManager.TriggerPuzzle();
+        columnInteractManager.canRotate = true;
+        ColumnUI.SetActive(true);
+        if (cameraLookToggle != null && hasLookUp) cameraLookToggle.CanLook = true;
+
+        isTransitioning = false;
+    }
+
+    private IEnumerator ExitPuzzleCoroutine()
+    {
+        isTransitioning = true;
+        inPuzzle = false;
+
+        columnInteractManager.canRotate = false;
+        if (cameraLookToggle != null && hasLookUp)
+        {
+            cameraLookToggle.CanLook = false;
+            cameraLookToggle.ResetLookAt();
+        }
+        columnInteractManager.ClearSelection();
+        ColumnUI.SetActive(false);
+
+        EnableColumnColliders(false);
+        EnterPuzzleCamera(false);
+
+        yield return new WaitForSeconds(1.5f);
+
+        HandsManager.Instance.LockPose = false;
+        HandsManager.Instance.SetPose(HandPose.Gameplay);
+        yield return new WaitForSeconds(0.5f);
+
+        NewEventManager.TriggerFreeze(false);
+        NewEventManager.TriggerGameplay();
+
+        canInteract = !columnInteractManager.hasWon;
+        isTransitioning = false;
     }
 
     private void EnterPuzzleCamera(bool state)
