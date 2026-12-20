@@ -123,6 +123,7 @@ public class ColumnInteractManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Q) && !isRotating) SelectNextColumn(-1);
         if (Input.GetKeyDown(KeyCode.E) && !isRotating) SelectNextColumn(+1);
     }
+
     private IEnumerator RotatePiece(Transform columnTrans, Transform tableTrans, float angle)
     {
         isRotating = true;
@@ -248,6 +249,7 @@ public class ColumnInteractManager : MonoBehaviour
         canRotate = false;
         hasWon = true;
     }
+
     private void OnDrawGizmos()
     {
         foreach (var pair in interiorPieceSelected)

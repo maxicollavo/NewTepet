@@ -135,15 +135,20 @@ public class BoardPuzzleManager : MonoBehaviour
     {
         if (!pieceOnBoard && pieceInHand != null)
         {
+            interactorCollider.enabled = false;
             ParabolaController.Instance.FollowParabolaTo(pieceInHand, piecePivot);
             yield return new WaitForSeconds(0.7f);
             pieceInHand.gameObject.SetActive(false);
             pieces[1].gameObject.SetActive(true);
             pieceOnBoard = true;
+            yield return new WaitForSeconds(0.5f);
+            interactorCollider.enabled = true;
         }
         else
         {
             RotateArmsToPuzzle();
+            NewEventManager.TriggerFreeze(true);
+            yield return new WaitForSeconds(0.5f);
             TurnPuzzleCamera(true);
             interactor.DisableOutline();
             interactorCollider.enabled = false;

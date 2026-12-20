@@ -174,6 +174,8 @@ public class RotatableDial : MonoBehaviour
         }
     }
 
+    [SerializeField] AudioSource rotationSound;
+
     private void Update()
     {
         if (!canRotateDial || currentlySelectedDial != this)
@@ -184,10 +186,12 @@ public class RotatableDial : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.A))
         {
             RotateByStep(stepAngle * direction);
+            if (rotationSound != null) rotationSound.Play();
         }
         else if (Input.GetKeyDown(KeyCode.D))
         {
             RotateByStep(-stepAngle * direction);
+            if (rotationSound != null) rotationSound.Play();
         }
     }
 

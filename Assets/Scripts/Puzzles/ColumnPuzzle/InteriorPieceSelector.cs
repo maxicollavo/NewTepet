@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[RequireComponent(typeof(Outline), typeof(BoxCollider))]
+[RequireComponent(typeof(Outline))]
 public class InteriorPieceSelector : MonoBehaviour
 {
     [Header("Referencias")]
@@ -14,18 +14,15 @@ public class InteriorPieceSelector : MonoBehaviour
     public string selectedHexColor = "#8CFF68";
 
     private Outline outline;
-    private BoxCollider coll;
     private Color hoverColor;
     private Color selectedColor;
 
     [HideInInspector] public bool isAligned;
     [HideInInspector] public bool hasWon;
     public bool IsSelected { get; private set; }
-    private bool isHovered;
 
     private void Awake()
     {
-        coll = GetComponent<BoxCollider>();
         SetupOutline();
 
         if (!ColorUtility.TryParseHtmlString(hoverHexColor, out hoverColor))
@@ -42,7 +39,6 @@ public class InteriorPieceSelector : MonoBehaviour
 
     private void OnDisable()
     {
-        isHovered = false;
         IsSelected = false;
         DisableOutline();
     }
@@ -69,38 +65,6 @@ public class InteriorPieceSelector : MonoBehaviour
             outline.enabled = false;
     }
 
-    private void OnMouseEnter()
-    {
-        if (hasWon) return;
-
-        isHovered = true;
-
-        if (!IsSelected)
-        {
-            EnableHoverOutline();
-        }
-    }
-
-    private void OnMouseExit()
-    {
-        isHovered = false;
-
-        if (!IsSelected)
-        {
-            DisableOutline();
-        }
-        else
-        {
-            EnableSelectedOutline();
-        }
-    }
-
-    private void OnMouseDown()
-    {
-        if (hasWon || IsSelected) return;
-        SelectPiece();
-    }
-
     public void SelectPiece()
     {
         IsSelected = true;
@@ -121,14 +85,7 @@ public class InteriorPieceSelector : MonoBehaviour
             interactManager.interiorPieceSelected[this] = false;
         }
 
-        if (isHovered && !hasWon)
-        {
-            EnableHoverOutline();
-        }
-        else
-        {
-            DisableOutline();
-        }
+        DisableOutline();
     }
 
     // Mantenemos EnableOutline() original apuntando al color de seleccionado por compatibilidad
@@ -167,6 +124,5 @@ public class InteriorPieceSelector : MonoBehaviour
         hasWon = true;
         IsSelected = false;
         DisableOutline();
-        if (coll != null) coll.enabled = false;
     }
 }
