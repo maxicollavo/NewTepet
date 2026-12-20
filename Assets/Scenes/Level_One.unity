@@ -15649,6 +15649,8 @@ MonoBehaviour:
   bloomTarget: 37
   bloomNull: 0
   bloomSpeed: 20
+  intensidadLit: 1.73
+  colorLit: {r: 0.98039216, g: 0.6779388, b: 0.019607825, a: 1}
 --- !u!1 &52064472
 GameObject:
   m_ObjectHideFlags: 0
@@ -30034,6 +30036,8 @@ MonoBehaviour:
   bloomTarget: 37
   bloomNull: 0
   bloomSpeed: 20
+  intensidadLit: 1
+  colorLit: {r: 0, g: 0, b: 0, a: 1}
 --- !u!4 &78812915 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f0702b26f8dc6e3419b6942b6b2bd19c, type: 3}
@@ -184956,8 +184960,8 @@ ParticleSystem:
       maxColor: {r: 1, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 0.9960785, g: 0, b: 0, a: 0}
-        key1: {r: 0.9960785, g: 0, b: 0, a: 1}
+        key0: {r: 0.23529412, g: 0, b: 0, a: 0}
+        key1: {r: 0.56078434, g: 0, b: 0, a: 1}
         key2: {r: 1, g: 0.103, b: 0, a: 0}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
@@ -259220,6 +259224,8 @@ MonoBehaviour:
   bloomTarget: 37
   bloomNull: 0
   bloomSpeed: 20
+  intensidadLit: 1.73
+  colorLit: {r: 0.98039216, g: 0.6779388, b: 0.019607825, a: 1}
 --- !u!1001 &330253411
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -262350,6 +262356,8 @@ MonoBehaviour:
   bloomTarget: 37
   bloomNull: 0
   bloomSpeed: 20
+  intensidadLit: 1
+  colorLit: {r: 0, g: 0, b: 0, a: 1}
 --- !u!1 &357276184
 GameObject:
   m_ObjectHideFlags: 0
@@ -392723,6 +392731,8 @@ MonoBehaviour:
   bloomTarget: 37
   bloomNull: 0
   bloomSpeed: 20
+  intensidadLit: 1
+  colorLit: {r: 0, g: 0, b: 0, a: 1}
 --- !u!1 &510420382 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 4458811b340285241980f02c498d47ae, type: 3}
@@ -406303,6 +406313,8 @@ MonoBehaviour:
   bloomTarget: 37
   bloomNull: 0
   bloomSpeed: 20
+  intensidadLit: 1
+  colorLit: {r: 0, g: 0, b: 0, a: 1}
 --- !u!1001 &529723668
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -490281,7 +490293,7 @@ Light:
   m_Enabled: 1
   serializedVersion: 11
   m_Type: 2
-  m_Color: {r: 0.005495031, g: 0.6603774, b: 0, a: 1}
+  m_Color: {r: 0.005495031, g: 0.29803923, b: 0, a: 1}
   m_Intensity: 6
   m_Range: 10
   m_SpotAngle: 30
@@ -589138,6 +589150,8 @@ MonoBehaviour:
   bloomTarget: 37
   bloomNull: 0
   bloomSpeed: 20
+  intensidadLit: 1
+  colorLit: {r: 0, g: 0, b: 0, a: 1}
 --- !u!1001 &801134583
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -635402,6 +635416,8 @@ MonoBehaviour:
   bloomTarget: 37
   bloomNull: 0
   bloomSpeed: 20
+  intensidadLit: 1.73
+  colorLit: {r: 0.98039216, g: 0.6779388, b: 0.019607825, a: 1}
 --- !u!1 &849105485
 GameObject:
   m_ObjectHideFlags: 0
@@ -736253,6 +736269,8 @@ MonoBehaviour:
   bloomTarget: 37
   bloomNull: 0
   bloomSpeed: 20
+  intensidadLit: 1.73
+  colorLit: {r: 0.98039216, g: 0.6779388, b: 0.019607825, a: 1}
 --- !u!1001 &976520433
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -738069,6 +738087,8 @@ MonoBehaviour:
   bloomTarget: 37
   bloomNull: 0
   bloomSpeed: 20
+  intensidadLit: 1.73
+  colorLit: {r: 0.98039216, g: 0.6779388, b: 0.019607825, a: 1}
 --- !u!1001 &983927262
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -958511,7 +958531,7 @@ Transform:
   m_GameObject: {fileID: 1243014340}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -1, z: -0, w: -0.0000057518473}
-  m_LocalPosition: {x: 172.81, y: 1.91, z: 255.58}
+  m_LocalPosition: {x: 189.74, y: -0.46, z: 58.02}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1055984,8 +1056004,8 @@ ParticleSystem:
       maxColor: {r: 1, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 1, g: 0.12549019, b: 0.93814284, a: 0}
-        key1: {r: 0.80365306, g: 0.082352936, b: 1, a: 1}
+        key0: {r: 0.3490566, g: 0, b: 0.32401222, a: 0}
+        key1: {r: 0.24705882, g: 0, b: 0.3773585, a: 1}
         key2: {r: 1, g: 0.103, b: 0, a: 0}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
@@ -1078621,8 +1078641,8 @@ ParticleSystem:
       maxColor: {r: 1, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 0, g: 0.9960785, b: 0, a: 0}
-        key1: {r: 0, g: 0.9960785, b: 0, a: 1}
+        key0: {r: 0, g: 0.30588236, b: 0, a: 0}
+        key1: {r: 0, g: 0.29803923, b: 0, a: 1}
         key2: {r: 1, g: 0.103, b: 0, a: 0}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
@@ -1316677,6 +1316697,8 @@ MonoBehaviour:
   bloomTarget: 37
   bloomNull: 0
   bloomSpeed: 20
+  intensidadLit: 1
+  colorLit: {r: 0, g: 0, b: 0, a: 1}
 --- !u!1001 &1701870383
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1503560,7 +1503582,7 @@ Light:
   m_Enabled: 1
   serializedVersion: 11
   m_Type: 2
-  m_Color: {r: 1, g: 0, b: 0.9479666, a: 1}
+  m_Color: {r: 0.3882353, g: 0, b: 0.53333336, a: 1}
   m_Intensity: 6
   m_Range: 10
   m_SpotAngle: 30
@@ -1525743,7 +1525765,7 @@ Light:
   m_Enabled: 1
   serializedVersion: 11
   m_Type: 2
-  m_Color: {r: 1, g: 0.01900076, b: 0, a: 1}
+  m_Color: {r: 0.33333334, g: 0.01900076, b: 0, a: 1}
   m_Intensity: 6
   m_Range: 10
   m_SpotAngle: 30
@@ -1574755,6 +1574777,8 @@ MonoBehaviour:
   bloomTarget: 37
   bloomNull: 0
   bloomSpeed: 20
+  intensidadLit: 1.73
+  colorLit: {r: 0.98039216, g: 0.6779388, b: 0.019607825, a: 1}
 --- !u!4 &2043928385 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 64580be5468cb894382d151e20fef450, type: 3}
@@ -1678293,6 +1678317,8 @@ MonoBehaviour:
   bloomTarget: 37
   bloomNull: 0
   bloomSpeed: 20
+  intensidadLit: 1
+  colorLit: {r: 0, g: 0, b: 0, a: 1}
 --- !u!1 &5154466549703449764
 GameObject:
   m_ObjectHideFlags: 0
@@ -1685329,6 +1685355,8 @@ MonoBehaviour:
   bloomTarget: 37
   bloomNull: 0
   bloomSpeed: 20
+  intensidadLit: 1
+  colorLit: {r: 0, g: 0, b: 0, a: 1}
 --- !u!33 &6586151121789180711
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -1685411,6 +1685439,8 @@ MonoBehaviour:
   bloomTarget: 37
   bloomNull: 0
   bloomSpeed: 20
+  intensidadLit: 1
+  colorLit: {r: 0, g: 0, b: 0, a: 1}
 --- !u!23 &6587232604737488977
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1685708,6 +1685738,8 @@ MonoBehaviour:
   bloomTarget: 37
   bloomNull: 0
   bloomSpeed: 20
+  intensidadLit: 1
+  colorLit: {r: 0, g: 0, b: 0, a: 1}
 --- !u!4 &6726066640906061714
 Transform:
   m_ObjectHideFlags: 0
@@ -1685739,6 +1685771,8 @@ MonoBehaviour:
   bloomTarget: 37
   bloomNull: 0
   bloomSpeed: 20
+  intensidadLit: 1
+  colorLit: {r: 0, g: 0, b: 0, a: 1}
 --- !u!1 &6736173878919554241
 GameObject:
   m_ObjectHideFlags: 0
@@ -1686904,6 +1686938,8 @@ MonoBehaviour:
   bloomTarget: 37
   bloomNull: 0
   bloomSpeed: 20
+  intensidadLit: 1
+  colorLit: {r: 0, g: 0, b: 0, a: 1}
 --- !u!33 &7638958257158663946
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -1686986,6 +1687022,8 @@ MonoBehaviour:
   bloomTarget: 37
   bloomNull: 0
   bloomSpeed: 20
+  intensidadLit: 1
+  colorLit: {r: 0, g: 0, b: 0, a: 1}
 --- !u!33 &7688804131388423683
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -1688196,6 +1688234,8 @@ MonoBehaviour:
   bloomTarget: 37
   bloomNull: 0
   bloomSpeed: 20
+  intensidadLit: 1
+  colorLit: {r: 0, g: 0, b: 0, a: 1}
 --- !u!4 &8436963782053770509
 Transform:
   m_ObjectHideFlags: 0
@@ -1688285,6 +1688325,8 @@ MonoBehaviour:
   bloomTarget: 37
   bloomNull: 0
   bloomSpeed: 20
+  intensidadLit: 1
+  colorLit: {r: 0, g: 0, b: 0, a: 1}
 --- !u!33 &8455029664561748634
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -1688503,6 +1688545,8 @@ MonoBehaviour:
   bloomTarget: 37
   bloomNull: 0
   bloomSpeed: 20
+  intensidadLit: 1
+  colorLit: {r: 0, g: 0, b: 0, a: 1}
 --- !u!33 &8545017524027135861
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -1688956,6 +1689000,8 @@ MonoBehaviour:
   bloomTarget: 37
   bloomNull: 0
   bloomSpeed: 20
+  intensidadLit: 1
+  colorLit: {r: 0, g: 0, b: 0, a: 1}
 --- !u!23 &8681817292820378603
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1689038,6 +1689084,8 @@ MonoBehaviour:
   bloomTarget: 37
   bloomNull: 0
   bloomSpeed: 20
+  intensidadLit: 1
+  colorLit: {r: 0, g: 0, b: 0, a: 1}
 --- !u!1 &8698388140719134124
 GameObject:
   m_ObjectHideFlags: 0
@@ -1689275,6 +1689323,8 @@ MonoBehaviour:
   bloomTarget: 37
   bloomNull: 0
   bloomSpeed: 20
+  intensidadLit: 1
+  colorLit: {r: 0, g: 0, b: 0, a: 1}
 --- !u!33 &8860018032611987871
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -1689320,6 +1689370,8 @@ MonoBehaviour:
   bloomTarget: 37
   bloomNull: 0
   bloomSpeed: 20
+  intensidadLit: 1
+  colorLit: {r: 0, g: 0, b: 0, a: 1}
 --- !u!33 &8880113178884910201
 MeshFilter:
   m_ObjectHideFlags: 0
