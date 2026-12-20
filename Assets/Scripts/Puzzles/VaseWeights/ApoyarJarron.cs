@@ -19,15 +19,8 @@ public class ApoyarJarron : MonoBehaviour, Interactor
         if (outline) outline.enabled = false;
     }
 
-    private bool TieneJarronEnMano(out ObjectsToPick obj)
-    {
-        obj = PickedObjData.Instance ? PickedObjData.Instance.CurrentPickedObj : ObjectsToPick.None;
-        return obj == ObjectsToPick.Vase0 || obj == ObjectsToPick.Vase1 || obj == ObjectsToPick.Vase2 || obj == ObjectsToPick.Vase3;
-    }
-
     public void Aiming()
     {
-        if (!TieneJarronEnMano(out _)) return;
         if (outline) outline.enabled = true;
         UIManager.Instance.ChangeCursorOnInteract(true);
     }
@@ -40,13 +33,9 @@ public class ApoyarJarron : MonoBehaviour, Interactor
 
     public void Interact()
     {
-        if (!TieneJarronEnMano(out var obj)) return;
         if (JarronApoyado != null) { StartCoroutine(Ocupada()); return; }
 
-        int indice = obj - ObjectsToPick.Vase0;
         Vase vase = null;
-        foreach (var v in VaseWeightManager.Instance.vases) if (v != null && v.vaseIndex == indice) vase = v;
-        if (vase == null) { Debug.LogWarning("No encuentro el jarron del piso con indice " + indice); return; }
 
         // apoyarlo arriba de la placa, parado
         Bounds b = coll ? coll.bounds : new Bounds(transform.position, Vector3.zero);
@@ -58,7 +47,6 @@ public class ApoyarJarron : MonoBehaviour, Interactor
         jarronApoyado = t.gameObject;
 
         // sacar el de la mano
-        PickedObjData.Instance.MarkAsThrowed(obj, true);
         DisableOutline();
         AudioManager.Instance?.PlaySound("PlacaPiso", 0.8f);
     }
