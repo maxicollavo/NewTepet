@@ -20,11 +20,13 @@ public class ObeliskButtonOnInteract : MonoBehaviour, Interactor
     public void Aiming()
     {
         EnableOutline();
+        UIManager.Instance.ChangeCursorOnInteract(true);
     }
 
     public void DisableOutline()
     {
         outline.enabled = false;
+        UIManager.Instance.ChangeCursorOnInteract(false);
     }
 
     void EnableOutline()
