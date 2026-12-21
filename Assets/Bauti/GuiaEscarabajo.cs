@@ -25,7 +25,7 @@ public class GuiaEscarabajo : MonoBehaviour
     public float repetirCada = 40f;
 
     [Header("Escarabajo")]
-    public float tamano = 0.22f;           // metros (grande, para verlo de lejos)
+    public float tamanoEscarabajo = 0.45f; // metros (grande, para que se note)
     public float velocidadVuelo = 3.5f;
     public float velocidadCaminar = 0.35f;
     public float distanciaAlJugador = 1.6f; // donde revolotea frente al jugador
@@ -196,15 +196,28 @@ public class GuiaEscarabajo : MonoBehaviour
             Patas(Time.time * 24f, 1f);
             yield return null;
         }
-        // se mete de costado por la rendija, hacia adentro de la pared
-        esc.rotation = Quaternion.LookRotation(-n, Vector3.up);
+        // dobla la esquina de la rendija: pasa de la cara de la pared a la cara interna, mirando hacia adentro
+        Vector3 caminando = Vector3.ProjectOnPlane(b - aterrizaje, n).normalized;
+        if (caminando.sqrMagnitude < 0.01f) caminando = -ladoPared * ladoAterrizaje;
+        Quaternion rotAntes = esc.rotation;
+        Quaternion entrando = Quaternion.LookRotation(-n, -caminando);
         t = 0f;
-        Vector3 adentro = b - n * profundidadRendija;
-        while (t < 0.9f)
+        while (t < 0.35f)
         {
-            t += Time.deltaTime; float k = Mathf.SmoothStep(0, 1, t / 0.9f);
-            esc.position = Vector3.Lerp(b, adentro, k);
-            esc.localScale = Vector3.one * s * Mathf.Lerp(1f, 0.6f, k);
+            t += Time.deltaTime; float k = Mathf.SmoothStep(0, 1, t / 0.35f);
+            esc.rotation = Quaternion.Slerp(rotAntes, entrando, k);
+            esc.position = b - n * 0.03f * k;
+            Patas(Time.time * 24f, 1f);
+            yield return null;
+        }
+        // entra de cabeza por la rendija, caminando
+        Vector3 desde = esc.position;
+        Vector3 adentro = b - n * profundidadRendija;
+        float d2 = Vector3.Distance(desde, adentro), r2 = 0f;
+        while (r2 < d2)
+        {
+            r2 += velocidadCaminar * 1.3f * Time.deltaTime;
+            esc.position = Vector3.Lerp(desde, adentro, r2 / d2);
             Patas(Time.time * 24f, 1f);
             yield return null;
         }
@@ -319,7 +332,7 @@ public class GuiaEscarabajo : MonoBehaviour
         {
             Bounds bb = rs[0].bounds; foreach (var r in rs) bb.Encapsulate(r.bounds);
             float tam = Mathf.Max(bb.size.x, bb.size.y, bb.size.z);
-            esc.localScale = Vector3.one * (tam > 0.00001f ? tamano / tam : 1f);
+            esc.localScale = Vector3.one * (tam > 0.00001f ? tamanoEscarabajo / tam : 1f);
         }
         if (luz != null) { luz.transform.SetParent(esc, false); luz.transform.localPosition = Vector3.zero; }
     }

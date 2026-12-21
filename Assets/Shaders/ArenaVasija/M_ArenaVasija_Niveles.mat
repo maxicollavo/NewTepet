@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_ArenaVasija_Niveles
+  m_Shader: {fileID: 4800000, guid: 7a3e5c19b2d84f06a1c4e9b8d2f60a51, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _SandTex:
+        m_Texture: {fileID: 2800000, guid: d08c4de70e57d914780fa83b3641823f, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Brillo: 0.66
+    - _CentroOscuro: 0.671
+    - _EdgeDarken: 0.636
+    - _EdgeWidth: 0.2
+    - _Fill: 1
+    - _Fresnel: 0.33
+    - _FresnelPotencia: 6
+    - _Glint: 0
+    - _LuzMinima: 0.383
+    - _MaxY: 1000
+    - _MinY: -1000
+    - _NoiseScale: 6
+    - _NoiseStrength: 0.0131
+    - _RadioXZ: 1
+    - _TexStrength: 0.675
+    - _Tiling: 4
+    m_Colors:
+    - _CentroXZ: {r: 0, g: 0, b: 0, a: 0}
+    - _SandColor: {r: 0.6698113, g: 0.43140444, b: 0.12322002, a: 1}
+    - _SandTopColor: {r: 0.5849056, g: 0.41384834, b: 0.15726236, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
