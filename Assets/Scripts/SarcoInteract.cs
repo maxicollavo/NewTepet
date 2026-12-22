@@ -19,7 +19,7 @@ public class SarcoInteract : MonoBehaviour, Interactor
     {
         outline = GetComponent<Outline>();
         coll = GetComponent<BoxCollider>();
-        openAnim = GetComponent<Animator>();
+        elevateAnim = GetComponent<Animator>();
     }
 
     private void Start()
