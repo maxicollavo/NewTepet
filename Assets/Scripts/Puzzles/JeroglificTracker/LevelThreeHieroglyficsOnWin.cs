@@ -27,6 +27,8 @@ public class LevelThreeHieroglyficsOnWin : MonoBehaviour
     Transform originalLookAt;
     [SerializeField] OwlManager owlManager;
 
+    [SerializeField] BloomController pieceBloomController;
+
     private bool hasEndedCinematic;
 
     private void Start()
@@ -87,11 +89,12 @@ public class LevelThreeHieroglyficsOnWin : MonoBehaviour
             if (mats.Length > 0)
             {
                 mats[0].EnableKeyword("_EMISSION");
-                // Multiplicamos el color por 0.5f para encenderlo al 50%
                 mats[0].SetColor("_EmissionColor", emissionColor * previewIntensity);
                 item.materials = mats;
             }
         }
+
+        pieceBloomController.ActiveBloom();
 
         yield return new WaitForSeconds(2f);
 
