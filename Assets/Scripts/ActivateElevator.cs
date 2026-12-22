@@ -35,9 +35,24 @@ public class ActivateElevator : MonoBehaviour, Interactor
         outline.enabled = true;
     }
 
+    private void StartBoundaries()
+    {
+        BoundariesOn();
+    }
+
+    private void BoundariesOn()
+    {
+        foreach (GameObject go in boundaries)
+        {
+            go.SetActive(true);
+        }
+
+        StartCoroutine(BoundariesOff());
+    }
+
     private IEnumerator BoundariesOff()
     {
-        yield return new WaitForSeconds(5f);
+        yield return new WaitForSeconds(10f);
         foreach (GameObject go in boundaries)
         {
             go.SetActive(false);
@@ -46,7 +61,7 @@ public class ActivateElevator : MonoBehaviour, Interactor
 
     public void Interact()
     {
-        StartCoroutine(BoundariesOff());
+        StartBoundaries();
         NewEventManager.TriggerElevatorButtonPressed();
         AudioManager.Instance?.PlaySound("Ascensor bajando", 0.9f);
         activateElevator.SetTrigger("Activate");
