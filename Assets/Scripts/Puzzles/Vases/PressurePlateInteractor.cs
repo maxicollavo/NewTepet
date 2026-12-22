@@ -50,7 +50,7 @@ public class PressurePlateInteractor : MonoBehaviour, Interactor
 
     private IEnumerator CannotEnter()
     {
-        AudioManager.Instance.PlaySound("uiInterface", 0.5f);
+        AudioManager.Instance.PlaySound("NoSePuede", 0.5f);
         outline.enabled = true;
         outline.OutlineColor = Color.red;
         yield return new WaitForSeconds(0.5f);

@@ -106,7 +106,7 @@ public class SandWaterfallInteract : MonoBehaviour, Interactor
     private IEnumerator FeedbackError()
     {
         isFlashingError = true;
-        AudioManager.Instance.PlaySound("uiInterface", 0.5f);
+        AudioManager.Instance.PlaySound("NoSePuede", 0.5f);
 
         if (outline != null)
         {

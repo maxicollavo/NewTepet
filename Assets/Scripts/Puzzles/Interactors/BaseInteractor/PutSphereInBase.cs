@@ -81,7 +81,7 @@ public class PutSphereInBase : MonoBehaviour, Interactor
     private IEnumerator CannotPick()
     {
         isFlashingRed = true;
-        AudioManager.Instance.PlaySound("uiInterface", 0.5f);
+        AudioManager.Instance.PlaySound("NoSePuede", 0.5f);
         outline.OutlineColor = Color.red;
         outline.enabled = true;
 

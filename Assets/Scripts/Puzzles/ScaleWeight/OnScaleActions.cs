@@ -48,7 +48,7 @@ public class OnScaleActions : MonoBehaviour, Interactor
     public IEnumerator CannotEnter()
     {
         isFlashingRed = true;
-        AudioManager.Instance.PlaySound("uiInterface", 0.5f); // feedback de que no se puede
+        AudioManager.Instance.PlaySound("NoSePuede", 0.5f); // feedback de que no se puede
         outline.OutlineColor = Color.red;
         outline.enabled = true;
         UIManager.Instance.ChangeCursorOnInteract(true);

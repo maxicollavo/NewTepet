@@ -398,7 +398,7 @@ public class RiverPuzzleManager : MonoBehaviour
     private IEnumerator CannotEnter(PuzzleInteractor interactor)
     {
         isFlashingCannotEnter = true;
-        AudioManager.Instance.PlaySound("uiInterface", 0.5f);
+        AudioManager.Instance.PlaySound("NoSePuede", 0.5f);
         interactor.EnableOutline();
         interactor.outline.OutlineColor = Color.red;
 
