@@ -64,8 +64,8 @@ public class SarcoInteract : MonoBehaviour, Interactor
         yield return new WaitForSeconds(1.25f);
 
         canvasBlackScreen.SetActive(true);
-        FadeBlackImage.Instance.StartFadeToBlack(2f);
-        yield return new WaitForSeconds(1f);
+        FadeBlackImage.Instance.StartFadeToBlack(4f);
+        yield return new WaitForSeconds(5f);
         SceneManager.LoadScene("Endgame");
     }
 
