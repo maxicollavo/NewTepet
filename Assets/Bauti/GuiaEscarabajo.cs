@@ -200,7 +200,7 @@ public class GuiaEscarabajo : MonoBehaviour
         Vector3 caminando = Vector3.ProjectOnPlane(b - aterrizaje, n).normalized;
         if (caminando.sqrMagnitude < 0.01f) caminando = -ladoPared * ladoAterrizaje;
         Quaternion rotAntes = esc.rotation;
-        Quaternion entrando = Quaternion.LookRotation(-n, -caminando);
+        Quaternion entrando = Quaternion.LookRotation(-n, caminando);
         t = 0f;
         while (t < 0.35f)
         {
