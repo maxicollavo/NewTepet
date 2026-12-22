@@ -12,6 +12,7 @@ public class HandInventory : MonoBehaviour
     private void Awake()
     {
         Instance = this;
+        hasObjInHand = false;
 
         foreach (var entry in handObjectList)
         {
@@ -21,6 +22,7 @@ public class HandInventory : MonoBehaviour
             }
         }
     }
+
 
     public void DisableObjectInHand(ObjectsToPick obj)
     {

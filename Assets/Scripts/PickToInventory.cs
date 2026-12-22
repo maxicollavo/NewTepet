@@ -50,7 +50,8 @@ public class PickToInventory : MonoBehaviour, Interactor
 
     private void Update()
     {
-        if (!ObjectCreator.Instance.canPick)
+        // Solo restringimos el pickeo por ObjectCreator si es un ítem spawneado de la balanza (tiene ObjectType)
+        if (type != null && ObjectCreator.Instance != null && !ObjectCreator.Instance.canPick)
         {
             canBePicked = false;
         }
@@ -66,18 +67,21 @@ public class PickToInventory : MonoBehaviour, Interactor
             return;
         }
 
-        ObjectCreator.Instance.RemoveSpawnedObject(gameObject);
-        //Marcamos que pickeamos un objeto y cual es
+        if (type != null && ObjectCreator.Instance != null)
+        {
+            ObjectCreator.Instance.RemoveSpawnedObject(gameObject);
+        }
+
+        // Marcamos que pickeamos un objeto y cual es
         PickedObjData.Instance.MarkAsPicked(obj);
-        //Deshabilitamos el Outline
+        // Deshabilitamos el Outline
         DisableOutline();
-        //Encendemos el objeto de la mano
+        // Encendemos el objeto de la mano
         HandInventory.Instance.ShowObjectInHand(obj);
-        //Deshabilitamos el objeto pickeado
+        // Deshabilitamos el objeto pickeado
         gameObject.SetActive(false);
-        //Sonido de pickeo
+        // Sonido de pickeo
         AudioManager.Instance.PlaySound("Grab");
-        //Si necesita hacer una acci�n al pickear
 
         if (_disablesIntroLight)
         {
