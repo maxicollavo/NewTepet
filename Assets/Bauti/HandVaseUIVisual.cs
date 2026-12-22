@@ -11,6 +11,12 @@ public class HandVaseUIVisual : MonoBehaviour
     [Header("Imágenes UI en orden (Element 0 = JarronUI_0, 1 = Nivel 1, 2 = Nivel 2, 3 = Nivel 3)")]
     [SerializeField] private Image[] uiLevelImages;
 
+    [Header("UI nueva de Valen (Base, Nivel 1, Nivel 2, Nivel 3) segun cuantos niveles tiene la vasija")]
+    [SerializeField] private Sprite[] spritesVasija1Nivel;    // FULL  (vasijas 1 y 2)
+    [SerializeField] private Sprite[] spritesVasija2Niveles;  // HALF  (vasijas 3 y 4)
+    [SerializeField] private Sprite[] spritesVasija3Niveles;  // THREE (vasija 5)
+    private int layoutActual = -1;
+
     private void Awake()
     {
         Instance = this;
@@ -19,6 +25,8 @@ public class HandVaseUIVisual : MonoBehaviour
 
     public void UpdateVaseUI(int sandLevel, float normalizedDrainProgress)
     {
+        if (PlateVase.HeldVase != null) AplicarLayout(PlateVase.HeldVase.maxSandLevel);
+
         if (uiContainer != null && !uiContainer.activeSelf)
         {
             uiContainer.SetActive(true);
@@ -71,6 +79,17 @@ public class HandVaseUIVisual : MonoBehaviour
         {
             uiContainer.SetActive(false);
         }
+    }
+
+    // cambia los dibujos de la UI segun la vasija que se tiene en la mano (1, 2 o 3 niveles)
+    private void AplicarLayout(int maxNiveles)
+    {
+        if (maxNiveles == layoutActual || uiLevelImages == null) return;
+        Sprite[] set = maxNiveles <= 1 ? spritesVasija1Nivel : maxNiveles == 2 ? spritesVasija2Niveles : spritesVasija3Niveles;
+        if (set == null || set.Length == 0) return;
+        layoutActual = maxNiveles;
+        for (int i = 0; i < uiLevelImages.Length && i < set.Length; i++)
+            if (uiLevelImages[i] != null && set[i] != null) uiLevelImages[i].sprite = set[i];
     }
 
     private void SetImageAlpha(Image img, float alpha)
