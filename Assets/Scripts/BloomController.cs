@@ -15,7 +15,6 @@ public class BloomController : MonoBehaviour
 
     private bool active = false;
 
-    // Piezas con material Lit (sin _Intense, ej. tablero del nivel 3): se apaga/prende la emision
     private bool usaEmisionLit;
     [Tooltip("Solo piezas con material Lit (tablero nivel 3): multiplica el brillo de la emision del material")]
     public float intensidadLit = 1f;
@@ -43,7 +42,7 @@ public class BloomController : MonoBehaviour
                 }
         }
 
-        // Sincroniza el estado inicial con el bloomValue configurado en el Inspector
+        // Sincroniza el estado inicial con el bloomValue configurado en el Inspector (0 = apagado)
         active = bloomValue > bloomNull;
         UpdateBloom();
     }
@@ -64,13 +63,11 @@ public class BloomController : MonoBehaviour
     public void ActiveBloom()
     {
         active = true;
-        Debug.Log("Bloom activado");
     }
 
     public void DesactiveBloom()
     {
         active = false;
-        Debug.Log("Bloom desactivado");
     }
 
     private void UpdateBloom()
@@ -81,7 +78,6 @@ public class BloomController : MonoBehaviour
             for (int i = 0; i < emisionOriginal.Length; i++)
             {
                 rend.GetPropertyBlock(block, i);
-                // se lee el color del material cada vez, asi se puede ajustar en Play desde el Inspector
                 var m = rend.sharedMaterials[i];
                 Color baseEmi = (m != null && m.HasProperty("_EmissionColor")) ? m.GetColor("_EmissionColor") : emisionOriginal[i];
                 if (colorLit.maxColorComponent > 0f && baseEmi.maxColorComponent > 0f) baseEmi = colorLit;
