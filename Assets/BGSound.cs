@@ -8,25 +8,31 @@ public class BGSound : MonoBehaviour
     public static BGSound instance;
     [SerializeField] AudioSource bgAudio;
     [SerializeField] AudioSource bgAudio2;
+
     private void Awake()
     {
-
         if (instance == null)
         {
             instance = this;
             DontDestroyOnLoad(gameObject);
+
+            if (bgAudio2 != null && !bgAudio2.isPlaying)
+            {
+                bgAudio2.Play();
+            }
         }
         else
         {
             Destroy(gameObject);
+            return;
         }
-        bgAudio2.Play();
     }
+
     public void PlayBG()
     {
-        if (!bgAudio.isPlaying)
+        if (bgAudio != null && !bgAudio.isPlaying)
         {
             bgAudio.Play();
         }
-    }   
+    }
 }

@@ -13,7 +13,7 @@ public class SarcoInteract : MonoBehaviour, Interactor
 
     [SerializeField] VasePuzzleManager vasePuzzleManager;
 
-    public bool canInteract = true;
+    public bool canInteract = false;
 
     private void Awake()
     {

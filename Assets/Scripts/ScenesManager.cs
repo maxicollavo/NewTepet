@@ -1,24 +1,25 @@
+using System.Collections;
 using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
-public class ScenesManager : MonoBehaviour //IPointerEnterHandler, IPointerExitHandler
-
+public class ScenesManager : MonoBehaviour
 {
     [SerializeField] GameObject creditMenuUI;
     [SerializeField] GameObject AreYouSureUI;
     [SerializeField] GameObject PauseMenuUI;
     [SerializeField] GameObject OptionMainMenu;
+    [SerializeField] GameObject canvasBlackScreen;
     [SerializeField] AudioSource ClickAudio;
     public AudioSource brickAudio;
     public BGSound bgSound;
 
     public bool isMenu;
+    private bool isStartingScene;
 
     private void Start()
     {
+        Time.timeScale = 1f;
+
         if (isMenu)
         {
             Cursor.lockState = CursorLockMode.None;
@@ -33,10 +34,40 @@ public class ScenesManager : MonoBehaviour //IPointerEnterHandler, IPointerExitH
 
     public void StartScene()
     {
-        SceneManager.LoadScene("Level_One");
-        bgSound.PlayBG();
+        if (isStartingScene) return;
+        StartCoroutine(StartSceneCoroutine());
     }
 
+    private IEnumerator StartSceneCoroutine()
+    {
+        isStartingScene = true;
+        Time.timeScale = 1f;
+
+        if (canvasBlackScreen != null)
+        {
+            canvasBlackScreen.SetActive(true);
+        }
+
+        yield return null;
+
+        if (FadeBlackImage.Instance != null)
+        {
+            FadeBlackImage.Instance.StartFadeToBlack(2f);
+        }
+
+        yield return new WaitForSecondsRealtime(2.25f);
+
+        if (BGSound.instance != null)
+        {
+            BGSound.instance.PlayBG();
+        }
+        else if (bgSound != null)
+        {
+            bgSound.PlayBG();
+        }
+
+        SceneManager.LoadScene("Level_One");
+    }
 
     public void BackToMenu()
     {
@@ -51,6 +82,7 @@ public class ScenesManager : MonoBehaviour //IPointerEnterHandler, IPointerExitH
 
     public void GoToMenu()
     {
+        Time.timeScale = 1f;
         SceneManager.LoadScene("MenuScene");
     }
 
@@ -58,12 +90,15 @@ public class ScenesManager : MonoBehaviour //IPointerEnterHandler, IPointerExitH
     {
         AreYouSureUI.SetActive(true);
     }
+
     public void DisableAreYouSure()
     {
         AreYouSureUI.SetActive(false);
     }
+
     public void UnPause()
     {
+        Time.timeScale = 1f;
         PauseMenuUI.SetActive(false);
     }
 
@@ -75,22 +110,10 @@ public class ScenesManager : MonoBehaviour //IPointerEnterHandler, IPointerExitH
     public void Sound()
     {
         ClickAudio.Play();
-
     }
-    //public void OnPointerEnter(PointerEventData eventData)
-    //{
-    //    brickAudio.Play();
-    //    Debug.Log("Mouse ha entrado al botón!");
-    //}
-    //
-    //public void OnPointerExit(PointerEventData eventData)
-    //{
-    //    Debug.Log("Mouse ha salido del botón.");
-    //}
 
     public void OnPointerMouseEnter()
     {
         brickAudio.Play();
-
     }
 }

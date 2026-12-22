@@ -19,7 +19,8 @@ public class Cheats : MonoBehaviour
         Nivel_1,
         Nivel_2,
         Nivel_3,
-        Nivel_4
+        Nivel_4,
+        Nivel_5
     }
 
     [System.Serializable]
@@ -65,6 +66,11 @@ public class Cheats : MonoBehaviour
     [SerializeField] List<Transform> levelSpawnPoints;
     [HideInInspector] public NivelSpawn nivelSeleccionadoEnDebug;
     [SerializeField] GameObject canvasBlackScreen;
+
+    [Header("QuintoNivel")]
+    [SerializeField] SarcoInteract sarcoInteractor;
+    [SerializeField] private Animator[] animsCompuertas;
+    [SerializeField] private Animator sarcoAnim;
 
     private void TeleportPlayerToLevel()
     {
@@ -188,6 +194,21 @@ public class Cheats : MonoBehaviour
                 item.materials = mats;
             }
         }
+    }
+
+    public void TerminarNivel5()
+    {
+        StartCoroutine(TerminarNivel5Coroutine());
+    }
+
+    public IEnumerator TerminarNivel5Coroutine()
+    {
+        foreach (var anim in animsCompuertas)
+            anim.SetTrigger("Open");
+        yield return new WaitForSeconds(1.5f);
+        sarcoAnim.SetTrigger("GoUp");
+        yield return new WaitForSeconds(3.25f);
+        sarcoInteractor.canInteract = true;
     }
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD

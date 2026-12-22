@@ -19,6 +19,7 @@ public class PlateVase : MonoBehaviour
 
     [Header("Hijos dentro de este prefab (3D)")]
     [SerializeField] private GameObject[] sandVisuals;
+    [SerializeField] private GameObject lightGo;
 
     [Header("UI dentro de este prefab")]
     [Tooltip("Arrastra aquí el objeto Canvas hijo de este prefab")]
@@ -47,8 +48,6 @@ public class PlateVase : MonoBehaviour
     {
         if (uiDetached || uiContainer == null) return;
 
-        // Lo sacamos de Vasija2_Pivot a la raíz de la escena apenas nace el objeto,
-        // así nunca se apaga cuando el jarrón del mundo se desactiva al agarrarlo.
         if (uiContainer.transform.parent != null)
         {
             uiContainer.transform.SetParent(null, false);
@@ -83,6 +82,12 @@ public class PlateVase : MonoBehaviour
 
         if (PickedObjData.Instance != null && PickedObjData.Instance.WasPicked(ObjectsToPick.Vase))
         {
+            // Apaga permanentemente la luz de guía del jarrón al pickearlo por primera vez
+            if (lightGo != null)
+            {
+                lightGo.SetActive(false);
+            }
+
             if (HeldVase != null && HeldVase != this)
             {
                 HeldVase.HideOwnUI();

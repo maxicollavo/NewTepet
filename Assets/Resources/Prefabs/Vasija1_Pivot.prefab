@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2963070708000545144}
   - component: {fileID: 3858718504019781760}
   - component: {fileID: 2746052864226400805}
-  m_Layer: 0
+  m_Layer: 22
   m_Name: Vasija1_1Nivel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -97,7 +97,7 @@ GameObject:
   - component: {fileID: 5970276061743263524}
   - component: {fileID: 5064671064557372435}
   - component: {fileID: 6632333559916399633}
-  m_Layer: 5
+  m_Layer: 22
   m_Name: Jarron1_Lleno
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -173,7 +173,7 @@ GameObject:
   - component: {fileID: 8439688134070607473}
   - component: {fileID: 4807342697928938115}
   - component: {fileID: 1465614089095763154}
-  m_Layer: 5
+  m_Layer: 22
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -277,8 +277,7 @@ GameObject:
   - component: {fileID: 6735678887900031105}
   - component: {fileID: 1299935061669287306}
   - component: {fileID: 6089796312008224772}
-  - component: {fileID: 3705628364410356155}
-  m_Layer: 0
+  m_Layer: 22
   m_Name: Vasija1_Pivot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -300,6 +299,7 @@ Transform:
   m_Children:
   - {fileID: 2963070708000545144}
   - {fileID: 7672679461269746640}
+  - {fileID: 8999991421206553907}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2466439102839895133
@@ -322,6 +322,7 @@ MonoBehaviour:
   showDebugLogs: 1
   sandVisuals:
   - {fileID: 8472031508675767660}
+  lightGo: {fileID: 8080259553567058550}
   uiContainer: {fileID: 4605438131304137826}
   uiLevelImages:
   - {fileID: 5738972430547851797}
@@ -385,25 +386,123 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.62, y: 1, z: 1.69}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &3705628364410356155
+--- !u!1 &8080259553567058550
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8999991421206553907}
+  - component: {fileID: 2025032104008860567}
+  - component: {fileID: 9059126090720359511}
+  m_Layer: 22
+  m_Name: Point Light
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8999991421206553907
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8080259553567058550}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6480799141324627139}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!108 &2025032104008860567
+Light:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8080259553567058550}
+  m_Enabled: 1
+  serializedVersion: 11
+  m_Type: 2
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Intensity: 0.35
+  m_Range: 0.53
+  m_SpotAngle: 30
+  m_InnerSpotAngle: 21.80208
+  m_CookieSize: 10
+  m_Shadows:
+    m_Type: 0
+    m_Resolution: -1
+    m_CustomResolution: -1
+    m_Strength: 1
+    m_Bias: 0.05
+    m_NormalBias: 0.4
+    m_NearPlane: 0.2
+    m_CullingMatrixOverride:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+    m_UseCullingMatrixOverride: 0
+  m_Cookie: {fileID: 0}
+  m_DrawHalo: 0
+  m_Flare: {fileID: 0}
+  m_RenderMode: 1
+  m_CullingMask:
+    serializedVersion: 2
+    m_Bits: 4194303
+  m_RenderingLayerMask: 1
+  m_Lightmapping: 4
+  m_LightShadowCasterMode: 0
+  m_AreaSize: {x: 1, y: 1}
+  m_BounceIntensity: 1
+  m_ColorTemperature: 6570
+  m_UseColorTemperature: 0
+  m_BoundingSphereOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_UseBoundingSphereOverride: 0
+  m_UseViewFrustumForShadowCasterCull: 1
+  m_ShadowRadius: 0
+  m_ShadowAngle: 0
+--- !u!114 &9059126090720359511
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7550163118266682209}
+  m_GameObject: {fileID: 8080259553567058550}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6f71fabffd3d4094ab8c742e30e2e05a, type: 3}
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  vaseIndex: -1
-  lineas:
-  - {fileID: 2800000, guid: 9cd39163e17bdb9449991f4ad58ca5ce, type: 3}
-  color: {r: 1, g: 0.79, b: 0.2, a: 1}
-  intensidad: 0.8
-  velocidadFade: 2
-  brilloVacio: 0.25
+  m_Version: 3
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_LightLayerMask: 1
+  m_RenderingLayers: 1
+  m_CustomShadowLayers: 0
+  m_ShadowLayerMask: 1
+  m_ShadowRenderingLayers: 1
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
 --- !u!1 &8472031508675767660
 GameObject:
   m_ObjectHideFlags: 0
@@ -415,7 +514,7 @@ GameObject:
   - component: {fileID: 3527040312570468787}
   - component: {fileID: 5463512357156290001}
   - component: {fileID: 2167598814926109331}
-  m_Layer: 0
+  m_Layer: 22
   m_Name: Arena_1Nivel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -500,7 +599,7 @@ GameObject:
   - component: {fileID: 5553134839200857866}
   - component: {fileID: 220391627689654861}
   - component: {fileID: 5738972430547851797}
-  m_Layer: 5
+  m_Layer: 22
   m_Name: Jarron1_Vacio
   m_TagString: Untagged
   m_Icon: {fileID: 0}

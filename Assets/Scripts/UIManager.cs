@@ -18,11 +18,22 @@ public class UIManager : MonoBehaviour
 
         Instance = this;
 
-        interactCH.SetActive(false);
+        if (interactCH != null)
+            interactCH.SetActive(false);
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this)
+        {
+            Instance = null;
+        }
     }
 
     public void ChangeCursorOnInteract(bool OnInteract)
     {
+        if (idleCH == null || interactCH == null) return;
+
         if (OnInteract)
         {
             interactCH.SetActive(true);

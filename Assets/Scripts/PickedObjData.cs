@@ -15,7 +15,6 @@ public class PickedObjData : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject);
 
             foreach (ObjectsToPick obj in System.Enum.GetValues(typeof(ObjectsToPick)))
             {

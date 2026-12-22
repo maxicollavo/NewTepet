@@ -72,7 +72,8 @@ public class DebugCheatsWindow : MonoBehaviour
         Cheats.NivelSpawn.Nivel_1,
         Cheats.NivelSpawn.Nivel_2,
         Cheats.NivelSpawn.Nivel_3,
-        Cheats.NivelSpawn.Nivel_4
+        Cheats.NivelSpawn.Nivel_4,
+        Cheats.NivelSpawn.Nivel_5
     };
 
     private bool isOpen = false;
