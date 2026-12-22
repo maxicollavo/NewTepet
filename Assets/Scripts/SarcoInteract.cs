@@ -7,7 +7,7 @@ public class SarcoInteract : MonoBehaviour, Interactor
     Outline outline;
     BoxCollider coll;
 
-    [SerializeField] Animator elevateAnim;
+    Animator elevateAnim;
     [SerializeField] Animator openAnim;
     [SerializeField] GameObject canvasBlackScreen;
 
@@ -19,6 +19,7 @@ public class SarcoInteract : MonoBehaviour, Interactor
     {
         outline = GetComponent<Outline>();
         coll = GetComponent<BoxCollider>();
+        openAnim = GetComponent<Animator>();
     }
 
     private void Start()

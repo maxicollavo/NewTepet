@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PlateVase : MonoBehaviour
 {
@@ -16,13 +17,20 @@ public class PlateVase : MonoBehaviour
     public float sandTimer = 0f;
     [SerializeField] private bool showDebugLogs = true;
 
-    [Header("Hijos dentro de este prefab")]
+    [Header("Hijos dentro de este prefab (3D)")]
     [SerializeField] private GameObject[] sandVisuals;
+
+    [Header("UI dentro de este prefab")]
+    [Tooltip("Arrastra aquí el objeto Canvas hijo de este prefab")]
+    [SerializeField] private GameObject uiContainer;
+    [Tooltip("Imágenes UI en orden: [0 = Vacío, 1 = Nivel 1, 2 = Nivel 2, 3 = Nivel 3]")]
+    [SerializeField] private Image[] uiLevelImages;
 
     [HideInInspector] public PressurePlateSpawnManager currentPlate;
     [HideInInspector] public int spawnIndex = -1;
 
     private int lastLoggedSecond = -1;
+    private bool uiDetached;
 
     private void Awake()
     {
@@ -30,11 +38,33 @@ public class PlateVase : MonoBehaviour
         {
             AllVases.Add(this);
         }
+
+        DetachUIToRoot();
+        HideOwnUI();
+    }
+
+    private void DetachUIToRoot()
+    {
+        if (uiDetached || uiContainer == null) return;
+
+        // Lo sacamos de Vasija2_Pivot a la raíz de la escena apenas nace el objeto,
+        // así nunca se apaga cuando el jarrón del mundo se desactiva al agarrarlo.
+        if (uiContainer.transform.parent != null)
+        {
+            uiContainer.transform.SetParent(null, false);
+        }
+
+        uiDetached = true;
     }
 
     private void OnDestroy()
     {
         AllVases.Remove(this);
+
+        if (uiContainer != null)
+        {
+            Destroy(uiContainer);
+        }
     }
 
     private void Start()
@@ -53,6 +83,11 @@ public class PlateVase : MonoBehaviour
 
         if (PickedObjData.Instance != null && PickedObjData.Instance.WasPicked(ObjectsToPick.Vase))
         {
+            if (HeldVase != null && HeldVase != this)
+            {
+                HeldVase.HideOwnUI();
+            }
+
             HeldVase = this;
             SyncHandVisual();
             SyncHandUI();
@@ -158,11 +193,71 @@ public class PlateVase : MonoBehaviour
 
     private void SyncHandUI()
     {
-        if (HandVaseUIVisual.Instance != null)
+        float progress = drainDuration > 0f ? (sandTimer / drainDuration) : 0f;
+        UpdateOwnUI(sandLevel, progress);
+    }
+
+    public void UpdateOwnUI(int currentSand, float normalizedDrainProgress)
+    {
+        if (uiContainer != null && !uiContainer.activeSelf)
         {
-            float progress = drainDuration > 0f ? (sandTimer / drainDuration) : 0f;
-            HandVaseUIVisual.Instance.UpdateVaseUI(sandLevel, progress);
+            uiContainer.SetActive(true);
         }
+
+        if (uiLevelImages == null || uiLevelImages.Length == 0) return;
+
+        float currentLevelAlpha = Mathf.Clamp01(1f - normalizedDrainProgress);
+
+        for (int i = 0; i < uiLevelImages.Length; i++)
+        {
+            if (uiLevelImages[i] == null) continue;
+
+            if (i == 0)
+            {
+                uiLevelImages[i].gameObject.SetActive(true);
+                SetImageAlpha(uiLevelImages[i], 1f);
+            }
+            else if (i < currentSand)
+            {
+                uiLevelImages[i].gameObject.SetActive(true);
+                SetImageAlpha(uiLevelImages[i], 1f);
+            }
+            else if (i == currentSand)
+            {
+                uiLevelImages[i].gameObject.SetActive(true);
+                SetImageAlpha(uiLevelImages[i], currentLevelAlpha);
+            }
+            else
+            {
+                uiLevelImages[i].gameObject.SetActive(false);
+            }
+        }
+    }
+
+    public void HideOwnUI()
+    {
+        if (uiLevelImages != null)
+        {
+            for (int i = 0; i < uiLevelImages.Length; i++)
+            {
+                if (uiLevelImages[i] != null)
+                {
+                    uiLevelImages[i].gameObject.SetActive(false);
+                }
+            }
+        }
+
+        if (uiContainer != null && uiContainer.activeSelf)
+        {
+            uiContainer.SetActive(false);
+        }
+    }
+
+    private void SetImageAlpha(Image img, float alpha)
+    {
+        Color c = img.color;
+        c.a = alpha;
+        img.color = c;
     }
 
     public void ClearHeldReference()
@@ -170,15 +265,11 @@ public class PlateVase : MonoBehaviour
         if (HeldVase == this)
         {
             HeldVase = null;
+            HideOwnUI();
 
             if (HandVaseVisual.Instance != null)
             {
                 HandVaseVisual.Instance.HideAllHandVases();
-            }
-
-            if (HandVaseUIVisual.Instance != null)
-            {
-                HandVaseUIVisual.Instance.HideUI();
             }
         }
     }
