@@ -72,11 +72,16 @@ public class PutSphereInBase : MonoBehaviour, Interactor
         coll.enabled = false;
         isFlashingRed = false;
         DisableOutline();
+
         yield return new WaitForSeconds(0.5f);
+
         sphere.gameObject.SetActive(true);
         AudioManager.Instance.PlaySound("EsferaEncaja", 0.9f);
         sphereInHand.gameObject.SetActive(false);
+
+        HandInventory.hasObjInHand = false;
     }
+
 
     private IEnumerator CannotPick()
     {
