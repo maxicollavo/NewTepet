@@ -7,6 +7,9 @@ public class FollowMouseClick : MonoBehaviour
     public Transform emitterObject;
     LineRenderer lineRenderer;
 
+    [Header("Audio")]
+    [SerializeField] private AudioSource laserAudio;
+
     private Camera cam;
     Plane pared;
 
@@ -44,13 +47,23 @@ public class FollowMouseClick : MonoBehaviour
         if (particulas != null)
             Emitir(false);
 
+        if (laserAudio != null && laserAudio.isPlaying)
+            laserAudio.Stop();
+
         NewEventManager.OnPaused -= PauseTriggered;
     }
 
     private void PauseTriggered(bool state)
     {
         onPause = state;
-        Debug.Log(state);
+
+        if (laserAudio != null)
+        {
+            if (state && laserAudio.isPlaying)
+                laserAudio.Pause();
+            else if (!state && emitiendo)
+                laserAudio.UnPause();
+        }
     }
 
     private void Awake()
@@ -58,6 +71,9 @@ public class FollowMouseClick : MonoBehaviour
         lineRenderer = emitterObject.gameObject.GetComponent<LineRenderer>();
         particulas = GetComponentsInChildren<ParticleSystem>(true);
         trails = GetComponentsInChildren<TrailRenderer>(true);
+
+        if (laserAudio == null)
+            laserAudio = GetComponent<AudioSource>();
 
         cam = Camera.main;
         pared = new Plane(transform.forward, transform.position);
@@ -86,13 +102,30 @@ public class FollowMouseClick : MonoBehaviour
     {
         if (emitiendo == si) return;
         emitiendo = si;
+
         foreach (var p in particulas)
         {
             if (!p) continue;
             if (si) p.Play(true);
             else p.Stop(true, ParticleSystemStopBehavior.StopEmitting);
         }
-        foreach (var t in trails) if (t) t.emitting = si;
+
+        foreach (var t in trails)
+            if (t) t.emitting = si;
+
+        if (laserAudio != null)
+        {
+            if (si)
+            {
+                if (!laserAudio.isPlaying)
+                    laserAudio.Play();
+            }
+            else
+            {
+                if (laserAudio.isPlaying)
+                    laserAudio.Stop();
+            }
+        }
     }
 
     void Update()
