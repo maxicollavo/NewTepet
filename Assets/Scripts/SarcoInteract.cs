@@ -1,23 +1,49 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class SarcoInteract : MonoBehaviour, Interactor
 {
     Outline outline;
+    BoxCollider coll;
 
-    [SerializeField] Animator anim;
+    [SerializeField] Animator elevateAnim;
+    [SerializeField] Animator openAnim;
     [SerializeField] GameObject canvasBlackScreen;
+
+    [SerializeField] VasePuzzleManager vasePuzzleManager;
 
     public bool canInteract = true;
 
     private void Awake()
     {
         outline = GetComponent<Outline>();
+        coll = GetComponent<BoxCollider>();
     }
 
     private void Start()
     {
         outline.enabled = false;
+
+        vasePuzzleManager.OnWin += VasesOnWin;
+    }
+
+    private void OnDestroy()
+    {
+        vasePuzzleManager.OnWin -= VasesOnWin;
+    }
+
+    private void VasesOnWin(VasePuzzleManager manager)
+    {
+        StartCoroutine(VasesOnWinCoroutine());
+    }
+
+    private IEnumerator VasesOnWinCoroutine()
+    {
+        yield return new WaitForSeconds(1.5f);
+        elevateAnim.SetTrigger("GoUp");
+        yield return new WaitForSeconds(3.25f);
+        canInteract = true;
     }
 
     public void Interact()
@@ -29,22 +55,18 @@ public class SarcoInteract : MonoBehaviour, Interactor
 
     public IEnumerator OpenSarco()
     {
+        coll.enabled = false;
         canInteract = false;
         DisableOutline();
 
-        anim.SetTrigger("Open");
+        openAnim.SetTrigger("Open");
 
         canvasBlackScreen.SetActive(true);
 
         yield return new WaitForSeconds(1f);
         FadeBlackImage.Instance.StartFadeToBlack(2f);
-        yield return new WaitForSeconds(1f);
-        FadeBlackImage.Instance.StartFadeFromBlack(2f);
-
-        Vector3 teleportPosition = new Vector3(180.9959f, -13.98034f, -78.98776f);
-        Quaternion teleportRotation = Quaternion.Euler(0f, 538.999f, 0f);
-
-        NewEventManager.TriggerChangeRoom(teleportPosition, teleportRotation);
+        yield return new WaitForSeconds(2.5f);
+        SceneManager.LoadScene("Endgame");
     }
 
     public void DisableOutline()

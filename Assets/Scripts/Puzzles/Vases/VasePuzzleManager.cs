@@ -7,6 +7,8 @@ public class VasePuzzleManager : MonoBehaviour
 
     [SerializeField] private PressurePlateSpawnManager[] plates;
 
+    [SerializeField] private Animator[] anims;
+
     public bool HasWon { get; private set; }
 
     private void Start()
@@ -56,7 +58,10 @@ public class VasePuzzleManager : MonoBehaviour
     private void WinPuzzle()
     {
         HasWon = true;
-        Debug.Log("Todas las bases están confirmadas.");
+
+        foreach (var anim in anims)
+            anim.SetTrigger("Open");
+
         OnWin?.Invoke(this);
     }
 }
