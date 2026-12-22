@@ -9,6 +9,10 @@ public class FollowMouseClick : MonoBehaviour
 
     [Header("Audio")]
     [SerializeField] private AudioSource laserAudio;
+    [Tooltip("Segundos que tarda el sonido del laser en llegar a su volumen (arranca despacito)")]
+    [SerializeField] private float fadeInLaser = 1f;
+    private float volumenLaser = 1f;
+    private Coroutine fadeLaser;
 
     private Camera cam;
     Plane pared;
@@ -74,6 +78,8 @@ public class FollowMouseClick : MonoBehaviour
 
         if (laserAudio == null)
             laserAudio = GetComponent<AudioSource>();
+        if (laserAudio != null)
+            volumenLaser = laserAudio.volume; // el volumen que tiene en el Inspector es el final
 
         cam = Camera.main;
         pared = new Plane(transform.forward, transform.position);
@@ -118,14 +124,34 @@ public class FollowMouseClick : MonoBehaviour
             if (si)
             {
                 if (!laserAudio.isPlaying)
+                {
+                    laserAudio.volume = 0f;
                     laserAudio.Play();
+                    if (fadeLaser != null) StopCoroutine(fadeLaser);
+                    fadeLaser = StartCoroutine(SubirVolumenLaser());
+                }
             }
             else
             {
+                if (fadeLaser != null) { StopCoroutine(fadeLaser); fadeLaser = null; }
                 if (laserAudio.isPlaying)
                     laserAudio.Stop();
             }
         }
+    }
+
+    // sube el volumen del laser de 0 al del Inspector en fadeInLaser segundos
+    IEnumerator SubirVolumenLaser()
+    {
+        float t = 0f;
+        while (t < fadeInLaser)
+        {
+            if (!onPause) t += Time.unscaledDeltaTime;
+            laserAudio.volume = Mathf.Lerp(0f, volumenLaser, t / fadeInLaser);
+            yield return null;
+        }
+        laserAudio.volume = volumenLaser;
+        fadeLaser = null;
     }
 
     void Update()
